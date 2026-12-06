@@ -17,7 +17,7 @@ Every variable is described in [`.env.example`](../.env.example).
 
 - **Billing stays off.** Leave `BILLING=off`, so every workspace works without a plan or limits. The Dodo Payments variables are only for Folktender Cloud.
 - **Analytics stays off.** Without `POSTHOG_KEY`, nothing is sent anywhere.
-- **Use your own name and legal pages.** The landing page, pricing, privacy, terms and refund pages describe Folktender Cloud. Change the strings in [`web/lib/brand.ts`](../web/lib/brand.ts), the site address in [`web/lib/site.ts`](../web/lib/site.ts), `web/public/llms.txt`, and the pages under `web/app/privacy`, `web/app/terms` and `web/app/refunds` before you invite other people. The name "Folktender" and the mascot are trademarks, so a public copy needs its own name and logo.
+- **Use your own name and legal pages.** The landing page, pricing, privacy, terms and refund pages describe Folktender Cloud. Change the strings in [`web/lib/brand.ts`](../web/lib/brand.ts), the site address in [`web/lib/site.ts`](../web/lib/site.ts), `web/public/llms.txt`, and the pages under `web/app/privacy`, `web/app/terms` and `web/app/refunds` before you invite other people. The name "Folktender" and the mascot are trademarks, so a public copy needs its own name and logo. For details, see [`TRADEMARK.md`](../TRADEMARK.md).
 - **Point the source link at your code.** The AGPL requires a changed copy that serves other people to offer them its source. Set `sourceUrl` in `web/lib/brand.ts` to your repository; the landing page footer links to it.
 - **Set a daily AI spending limit if you want one.** No limit applies unless a workspace's `dailyBudgetUsd` setting is set.
 

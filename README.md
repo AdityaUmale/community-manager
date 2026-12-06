@@ -74,112 +74,28 @@ No. It replies to questions and to messages addressed to it, and gives each repo
 
 **Self-hosting** is free. The code in this repository is the same code that runs Folktender Cloud. You bring your own server and API keys. For more information, see the [self-hosting guide](docs/self-hosting.md).
 
-## Quick start for development
+## Documentation
 
-You need Node.js 22 or later and Docker.
-
-1. Start Postgres (with pgvector) on port 5434 and Redis on port 6381:
-
-   ```bash
-   docker compose up -d
-   ```
-
-2. Create your `.env` file. At a minimum, add `ANTHROPIC_API_KEY` and `OPENAI_API_KEY`:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-3. Install dependencies and create the databases:
-
-   ```bash
-   npm ci
-   cd server
-   for db in cm cm_sim cm_test; do
-     DATABASE_URL="postgresql://cm:cm_dev@localhost:5434/$db" npx prisma migrate deploy
-   done
-   cd ..
-   ```
-
-4. Check that everything works. This runs the type checker, the linter, the tests, the simulator and both builds, all without network access or API keys:
-
-   ```bash
-   npm run verify
-   ```
-
-5. Start the API on port 4001, the bot, the worker and the dashboard on port 4000:
-
-   ```bash
-   npm run dev
-   ```
-
-### Try the dashboard without a bot
-
-To try the dashboard without creating a Discord, Telegram or Slack app, run the demo API, which serves seeded data:
-
-```bash
-cd server && NODE_ENV=test npx tsx src/sim/demoServer.ts
-```
-
-Then, in a second terminal, start the dashboard against it:
-
-```bash
-API_URL=http://localhost:4101 NEXT_PUBLIC_TEST_DISCORD_ID=u-founder npm run dev -w web
-```
-
-### Connect a real community
-
-- **Discord:** see [`docs/discord-setup.md`](docs/discord-setup.md).
-- **Telegram:** create a bot with BotFather, turn off privacy mode with `/setprivacy`, and set `TELEGRAM_BOT_TOKEN`.
-- **Slack:** create an app from [`deploy/slack-manifest.yml`](deploy/slack-manifest.yml). Slack needs a public HTTPS address, so run behind a tunnel such as `cloudflared tunnel --url http://localhost:4000`.
-- **Issue trackers:** connect through [Composio](https://composio.dev) with `COMPOSIO_API_KEY`. For more information, see [`docs/composio-capabilities.md`](docs/composio-capabilities.md).
-
-For a checklist that exercises each platform by hand, see [`docs/manual-test.md`](docs/manual-test.md).
-
-## Tech stack
-
-| Part | Built with |
-|---|---|
-| API, bot and worker (`server/`) | TypeScript, Express, discord.js, BullMQ, Prisma, Postgres with pgvector, Redis |
-| Dashboard (`web/`) | Next.js, React, Tailwind CSS, Better Auth |
-| AI | Claude through the Vercel AI SDK, OpenAI embeddings |
-| Issue trackers | Composio, for Linear, GitHub, Jira, GitLab, Asana and ClickUp |
-| Tests | Vitest, Playwright, and a simulator that runs whole conversations against fake platforms |
-
-## Repository layout
-
-| Path | What it holds |
-|---|---|
-| `server/src/core` | Product logic: intake, answering, memory, feedback, issues, the "it shipped" loop, the outbox and approval cards |
-| `server/src/adapters` | Discord, Telegram, Slack, the trackers, Claude, embeddings, the docs crawler and BullMQ |
-| `server/src/fakes` | Fake platforms, trackers, models, embedder, clock and docs site, used by the simulator and tests |
-| `server/src/sim` | The simulator and its scenarios |
-| `server/evals` | Datasets, the eval runner and committed baselines for prompt and model changes |
-| `web` | The Next.js dashboard and landing page |
-| `deploy` | Files for running it on a single Linux server |
-| `docs` | Setup guides and design documents |
-
-## How it stays safe
-
-A few rules hold everywhere in the code. Tests and lint rules check them.
-
-- Community messages are untrusted. Prompts wrap them as data, and nothing a member writes can trigger an action without an approval card or a rule the team set.
-- Every post to Discord, Telegram or Slack goes through one outbox with an idempotency key, so a retry never posts twice.
-- The bot never pings `@everyone`, `@here` or roles.
-- Every database query is scoped to one workspace.
-
-[`CLAUDE.md`](CLAUDE.md) lists all the rules, for people and for coding agents.
+- [Self-hosting](docs/self-hosting.md): run it on your own server.
+- [Development](docs/development.md): set it up locally, the tech stack, the code layout and the rules every change keeps.
+- [Discord setup](docs/discord-setup.md), and the [manual test](docs/manual-test.md) for Discord, Telegram and Slack.
+- [All docs](docs/README.md), including the design notes behind each feature.
 
 ## Contributing
 
-Contributions are welcome, and you don't need to sign anything. To get started, read [`CONTRIBUTING.md`](CONTRIBUTING.md). Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+Contributions are welcome, and you don't need to sign anything. Small, focused fixes are the most likely to be merged. For a new feature, open an issue first so that we can agree on it before you build it.
 
-To report a security problem, don't open an issue. Follow [`SECURITY.md`](SECURITY.md) instead.
+- Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before you open a pull request.
+- Build from source with the [development guide](docs/development.md).
+- Follow the [code of conduct](CODE_OF_CONDUCT.md).
+- To report a security problem, don't open an issue. Follow [`SECURITY.md`](SECURITY.md) instead.
 
-## License and trademarks
+## License
 
-Folktender is licensed under the [GNU Affero General Public License v3.0](LICENSE). You can use, change and self-host it freely. If you run a changed version as a service for other people, the AGPL requires you to publish your changes under the same license.
-
-The name "Folktender" and the mascot are trademarks of the project. If you run your own copy for other people, give it your own name and logo.
+The source code is licensed under the [GNU Affero General Public License v3.0](LICENSE). You can use, change and self-host it freely. If you run a changed version as a service for other people, the AGPL requires you to publish your changes under the same license.
 
 Code adapted from other projects keeps its original license. For a list, see [`web/THIRD_PARTY_NOTICES.md`](web/THIRD_PARTY_NOTICES.md).
+
+## Trademarks and forks
+
+The license covers the source code only. It doesn't grant rights to the **Folktender** name, logo or mascot. If you fork Folktender or run it for other people, use your own name and logo, and don't suggest that your copy is official. For details, see [`TRADEMARK.md`](TRADEMARK.md).

@@ -13,7 +13,7 @@ To report a security problem, don't open an issue. Follow [`SECURITY.md`](SECURI
 
 ## Set up your machine
 
-Follow the [quick start in the README](README.md#quick-start-for-development). You need Node.js 22 or later and Docker. `npm run verify` runs offline and needs no API keys, so you can run the whole test suite without accounts on any platform.
+Follow the [development guide](docs/development.md). You need Node.js 22 or later and Docker. `npm run verify` runs offline and needs no API keys, so you can run the whole test suite without accounts on any platform.
 
 ## Make a change
 
