@@ -6,7 +6,7 @@ export const brand = {
   approvalChannel: '#cm-approvals',
   contactEmail: 'aditya.umale17@gmail.com',
   /** The public repository. The AGPL asks a hosted copy to offer its source; keep this pointing at yours. */
-  sourceUrl: 'https://github.com/AdityaUmale/community-manager',
+  sourceUrl: 'https://github.com/AdityaUmale/folktender',
 } as const;
 
 /** Where approval cards go on each platform, for sentences like "the same cards are in …". */

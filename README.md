@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0"></a>
-  <a href="https://github.com/AdityaUmale/community-manager/actions/workflows/ci.yml"><img src="https://github.com/AdityaUmale/community-manager/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/AdityaUmale/folktender/actions/workflows/ci.yml"><img src="https://github.com/AdityaUmale/folktender/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 </p>
 
 <p align="center">
