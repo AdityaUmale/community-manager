@@ -25,17 +25,48 @@
   <img src="docs/images/dashboard-inbox.png" alt="The Folktender dashboard's Inbox: a member's bug report from Telegram, ready to become an issue in Linear" width="900">
 </p>
 
-## About Folktender
+## Your team can't be online all day. Your members are.
 
-Folktender is a bot and a small dashboard for founders who run a Discord, Telegram or Slack community and haven't hired a community manager. It does the following:
+People who took the time to report a problem deserve to hear back. Set it up in about 10 minutes, and it answers, sorts and follows up while you're away.
 
-- **Answers questions from your docs.** It reads your docs site, PDFs and notes you add, and what your team says in chat, then replies in the member's thread. When your docs don't cover a question, it asks your team instead of guessing.
-- **Learns from your team.** When a teammate answers a question, Folktender saves the answer and uses it next time. Your team can correct it from the dashboard or by chatting with it.
-- **Tracks every problem members raise.** It turns bug reports and feature requests into issues in Linear, GitHub, Jira, GitLab, Asana or ClickUp. Reports of the same problem are merged into one issue, with a count of everyone who raised it.
-- **Tells members when it's resolved.** When the issue is closed or the fix ships in a release, it replies in each original thread.
-- **Keeps your team in control.** Nothing a member writes can make it act without your approval, or without a rule you set, such as "always file bugs for this tracker". Approval cards go to a private channel.
+It works with Discord, Telegram and Slack for your community, and Linear, GitHub, Jira, GitLab, Asana or ClickUp for issues. It's built for gaming servers, creator memberships, courses and clubs too, not only software products.
 
-It works for software products, games, courses, creators, web3 projects and clubs.
+## How it works
+
+1. **You connect your docs.** Point it at your docs site or repo, then pick the channels it should watch.
+2. **It answers from your docs.** It answers in the thread. When your docs don't cover the question, it asks you instead of guessing.
+3. **It tracks every issue.** Every report and request becomes a card you can follow. It files the issue in your issue tracker on its own, or waits for your yes if you'd rather decide.
+4. **It tells everyone it's fixed.** When the issue closes, it drafts a reply to every reporter. Approve it, and it posts in their original threads.
+
+## Know what your community is asking. Just ask.
+
+Ask the bot in your team chat what members asked most this week. Open the dashboard when you want the detail.
+
+- **Approve or skip each card.** Grouped reports and the questions it wasn't sure about wait here as cards. Turn on rules and routine ones stop asking.
+- **Check what it said.** Read every automated answer and fix the ones that missed.
+- **Teach it once.** What you fix becomes a fact it uses next time. Add what the team knows but never wrote down, and see which docs it reads.
+- **Follow every report to "shipped".** Each report keeps its full story, from the first message in your community to the reply that told everyone it was fixed. Status follows your issue tracker on its own.
+- **Know what your community asks about most.** Overview groups the same questions into topics and ranks issues by how many people reported them.
+
+## Questions founders ask first
+
+**Will my community feel like it's run by a robot?**
+No. It talks like a friendly person on your team, and you give it your own name and picture. It replies only to questions and to messages addressed to it. When it isn't sure, it asks you instead of guessing.
+
+**Do you use it yourselves?**
+Yes. We built it for our own community. Our Discord had 3,000 members and we couldn't keep up, so it started answering their questions, filing their bug reports to GitHub, and replying to each person when the fix was released. That community now has 10,000 members.
+
+**Does it post anything without my OK?**
+It answers questions on its own, from your docs, with a link to the page it used. Once you connect an issue tracker, it files new bug reports and requests there itself, adds to the existing issue when it's the same problem, and tells your team what it filed. To OK each one first, turn off "File new bug reports and requests automatically" in Settings. "It's fixed" replies post only after you approve them. It never pings @everyone, @here or roles.
+
+**What happens when it doesn't know the answer?**
+It doesn't guess. The question lands in your Inbox as a card, and your answer goes back to the member in their thread. Save it to Knowledge and it can answer the next one itself.
+
+**What can it learn from?**
+Your docs site, a GitHub repo, or text you paste in. It also reads PDFs members attach to their messages, up to 20 pages, and the corrections you make in the dashboard.
+
+**Will it flood my channels?**
+No. It replies to questions and to messages addressed to it, and gives each report a one-line reply. It stays quiet in read-only channels, and limits how often it replies to any one member.
 
 ## Cloud or self-hosting
 
