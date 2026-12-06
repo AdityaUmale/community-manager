@@ -1,0 +1,518 @@
+{
+ "slug": "GITLAB_GET_ISSUE",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "description": "Project identifier: numeric ID (e.g., 123) or namespace path in format 'namespace/project-name' (e.g., 'my-group/my-project'). Path must use forward slash / as separator. URL-encoding is handled automatically.",
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "title": "Id",
+    "examples": [
+     123,
+     "my-group/my-project"
+    ]
+   },
+   "issue_iid": {
+    "type": "integer",
+    "description": "The internal ID of the project's issue.",
+    "title": "Issue Iid",
+    "examples": [
+     42
+    ]
+   }
+  },
+  "required": [
+   "id",
+   "issue_iid"
+  ],
+  "title": "GetIssueRequest"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetIssueResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetIssueResponseWrapper",
+  "$defs": {
+   "User": {
+    "type": "object",
+    "title": "User",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "User ID.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "User name.",
+      "title": "Name"
+     },
+     "state": {
+      "type": "string",
+      "description": "User state (e.g., active, blocked).",
+      "title": "State"
+     },
+     "web_url": {
+      "type": "string",
+      "description": "URL to user's profile.",
+      "title": "Web Url"
+     },
+     "username": {
+      "type": "string",
+      "description": "Username.",
+      "title": "Username"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "URL to user's avatar.",
+      "title": "Avatar Url"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "username",
+     "state",
+     "web_url"
+    ]
+   },
+   "Milestone": {
+    "type": "object",
+    "title": "Milestone",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Milestone ID.",
+      "title": "Id"
+     },
+     "iid": {
+      "type": "integer",
+      "description": "Milestone internal ID.",
+      "title": "Iid"
+     },
+     "state": {
+      "type": "string",
+      "description": "Milestone state.",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "Milestone title.",
+      "title": "Title"
+     },
+     "web_url": {
+      "type": "string",
+      "description": "URL to the milestone.",
+      "title": "Web Url"
+     },
+     "due_date": {
+      "type": "string",
+      "description": "Milestone due date.",
+      "title": "Due Date"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Milestone creation timestamp.",
+      "title": "Created At"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID.",
+      "title": "Project Id"
+     },
+     "start_date": {
+      "type": "string",
+      "description": "Milestone start date.",
+      "title": "Start Date"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Milestone update timestamp.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Milestone description.",
+      "title": "Description"
+     }
+    },
+    "required": [
+     "id",
+     "iid",
+     "project_id",
+     "title",
+     "state",
+     "created_at",
+     "updated_at",
+     "web_url"
+    ]
+   },
+   "TimeStats": {
+    "type": "object",
+    "title": "TimeStats",
+    "properties": {
+     "time_estimate": {
+      "type": "integer",
+      "description": "Time estimate in seconds.",
+      "title": "Time Estimate"
+     },
+     "total_time_spent": {
+      "type": "integer",
+      "description": "Total time spent in seconds.",
+      "title": "Total Time Spent"
+     },
+     "human_time_estimate": {
+      "type": "string",
+      "description": "Human-readable time estimate.",
+      "title": "Human Time Estimate"
+     },
+     "human_total_time_spent": {
+      "type": "string",
+      "description": "Human-readable total time spent.",
+      "title": "Human Total Time Spent"
+     }
+    },
+    "required": [
+     "time_estimate",
+     "total_time_spent"
+    ]
+   },
+   "IssueLinks": {
+    "type": "object",
+    "title": "IssueLinks",
+    "properties": {
+     "self": {
+      "type": "string",
+      "description": "Link to the issue.",
+      "title": "Self"
+     },
+     "notes": {
+      "type": "string",
+      "description": "Link to issue notes.",
+      "title": "Notes"
+     },
+     "project": {
+      "type": "string",
+      "description": "Link to the project.",
+      "title": "Project"
+     },
+     "award_emoji": {
+      "type": "string",
+      "description": "Link to award emoji.",
+      "title": "Award Emoji"
+     },
+     "closed_as_duplicate_of": {
+      "type": "string",
+      "description": "Link to duplicate issue.",
+      "title": "Closed As Duplicate Of"
+     }
+    },
+    "required": [
+     "self",
+     "notes",
+     "award_emoji",
+     "project"
+    ]
+   },
+   "References": {
+    "type": "object",
+    "title": "References",
+    "properties": {
+     "full": {
+      "type": "string",
+      "description": "Full reference.",
+      "title": "Full"
+     },
+     "short": {
+      "type": "string",
+      "description": "Short reference.",
+      "title": "Short"
+     },
+     "relative": {
+      "type": "string",
+      "description": "Relative reference.",
+      "title": "Relative"
+     }
+    },
+    "required": [
+     "short",
+     "relative",
+     "full"
+    ]
+   },
+   "GetIssueResponse": {
+    "type": "object",
+    "title": "GetIssueResponse",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Issue ID.",
+      "title": "Id"
+     },
+     "iid": {
+      "type": "integer",
+      "description": "Issue internal ID.",
+      "title": "Iid"
+     },
+     "epic": {
+      "type": "object",
+      "description": "Epic associated with the issue. Premium/Ultimate only.",
+      "title": "Epic",
+      "additionalProperties": true
+     },
+     "state": {
+      "type": "string",
+      "description": "Issue state (e.g., opened, closed).",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "Issue title.",
+      "title": "Title"
+     },
+     "_links": {
+      "description": "Links related to the issue.",
+      "title": " Links",
+      "$ref": "#/$defs/IssueLinks"
+     },
+     "author": {
+      "description": "Issue author.",
+      "title": "Author",
+      "$ref": "#/$defs/User"
+     },
+     "labels": {
+      "type": "array",
+      "description": "List of labels.",
+      "title": "Labels",
+      "items": {
+       "type": "string"
+      }
+     },
+     "weight": {
+      "type": "integer",
+      "description": "Issue weight. Premium/Ultimate only.",
+      "title": "Weight"
+     },
+     "upvotes": {
+      "type": "integer",
+      "description": "Number of upvotes.",
+      "title": "Upvotes"
+     },
+     "web_url": {
+      "type": "string",
+      "description": "URL to the issue.",
+      "title": "Web Url"
+     },
+     "assignee": {
+      "description": "Single assignee (deprecated, use assignees).",
+      "title": "Assignee",
+      "$ref": "#/$defs/User"
+     },
+     "due_date": {
+      "type": "string",
+      "description": "Due date.",
+      "title": "Due Date"
+     },
+     "imported": {
+      "type": "boolean",
+      "description": "Whether imported from another system.",
+      "title": "Imported"
+     },
+     "severity": {
+      "type": "string",
+      "description": "Issue severity.",
+      "title": "Severity"
+     },
+     "assignees": {
+      "type": "array",
+      "description": "List of assignees.",
+      "title": "Assignees",
+      "items": {
+       "$ref": "#/$defs/User"
+      }
+     },
+     "closed_at": {
+      "type": "string",
+      "description": "Issue closure timestamp.",
+      "title": "Closed At"
+     },
+     "closed_by": {
+      "description": "User who closed the issue.",
+      "title": "Closed By",
+      "$ref": "#/$defs/User"
+     },
+     "downvotes": {
+      "type": "integer",
+      "description": "Number of downvotes.",
+      "title": "Downvotes"
+     },
+     "has_tasks": {
+      "type": "boolean",
+      "description": "Whether the issue has tasks.",
+      "title": "Has Tasks"
+     },
+     "milestone": {
+      "description": "Milestone assigned to the issue.",
+      "title": "Milestone",
+      "$ref": "#/$defs/Milestone"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Issue creation timestamp.",
+      "title": "Created At"
+     },
+     "issue_type": {
+      "type": "string",
+      "description": "Issue type (e.g., issue, incident, test_case, task).",
+      "title": "Issue Type"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID.",
+      "title": "Project Id"
+     },
+     "references": {
+      "description": "References related to the issue.",
+      "title": "References",
+      "$ref": "#/$defs/References"
+     },
+     "subscribed": {
+      "type": "boolean",
+      "description": "Whether authenticated user is subscribed to the issue.",
+      "title": "Subscribed"
+     },
+     "time_stats": {
+      "description": "Time tracking statistics.",
+      "title": "Time Stats",
+      "$ref": "#/$defs/TimeStats"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Issue update timestamp.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Issue description.",
+      "title": "Description"
+     },
+     "moved_to_id": {
+      "type": "integer",
+      "description": "ID if issue was moved to another project.",
+      "title": "Moved To Id"
+     },
+     "task_status": {
+      "type": "string",
+      "description": "Task status string.",
+      "title": "Task Status"
+     },
+     "confidential": {
+      "type": "boolean",
+      "description": "Whether the issue is confidential.",
+      "title": "Confidential"
+     },
+     "health_status": {
+      "type": "string",
+      "description": "Health status. Premium/Ultimate only.",
+      "title": "Health Status"
+     },
+     "imported_from": {
+      "type": "string",
+      "description": "Source of import.",
+      "title": "Imported From"
+     },
+     "user_notes_count": {
+      "type": "integer",
+      "description": "Number of user notes.",
+      "title": "User Notes Count"
+     },
+     "discussion_locked": {
+      "type": "boolean",
+      "description": "Whether discussion is locked.",
+      "title": "Discussion Locked"
+     },
+     "merge_requests_count": {
+      "type": "integer",
+      "description": "Number of related merge requests.",
+      "title": "Merge Requests Count"
+     },
+     "service_desk_reply_to": {
+      "type": "string",
+      "description": "Service Desk reply address, if applicable.",
+      "title": "Service Desk Reply To"
+     },
+     "task_completion_status": {
+      "description": "Task completion status.",
+      "title": "Task Completion Status",
+      "$ref": "#/$defs/TaskCompletionStatus"
+     }
+    },
+    "required": [
+     "id",
+     "iid",
+     "project_id",
+     "title",
+     "state",
+     "created_at",
+     "updated_at",
+     "labels",
+     "author",
+     "user_notes_count",
+     "upvotes",
+     "downvotes",
+     "confidential",
+     "web_url"
+    ]
+   },
+   "TaskCompletionStatus": {
+    "type": "object",
+    "title": "TaskCompletionStatus",
+    "properties": {
+     "count": {
+      "type": "integer",
+      "description": "Total task count.",
+      "title": "Count"
+     },
+     "completed_count": {
+      "type": "integer",
+      "description": "Completed task count.",
+      "title": "Completed Count"
+     }
+    },
+    "required": [
+     "count",
+     "completed_count"
+    ]
+   }
+  }
+ }
+}

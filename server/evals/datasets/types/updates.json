@@ -1,0 +1,92 @@
+[
+ {
+  "id": "u01",
+  "item": {
+   "title": "Share the slides before each live call",
+   "summary": "Members want the slides before the call so they can follow along."
+  },
+  "update": "From this week, slides go up in the portal an hour before every live call.",
+  "done": true
+ },
+ {
+  "id": "u02",
+  "item": {
+   "title": "Week 2 replay has no audio after 10 minutes",
+   "summary": "The replay for the week 2 call loses its audio partway through."
+  },
+  "update": "Fixed the week 2 replay, the audio is back for the whole call. Thanks for flagging it!",
+  "done": true
+ },
+ {
+  "id": "u03",
+  "item": {
+   "title": "Fishing rod disappears from the hotbar after logging back in",
+   "summary": "The fishing rod vanishes from the hotbar on relog."
+  },
+  "update": "Hotfix 1.4.3 is out on PC: the fishing rod no longer disappears from the hotbar when you log back in.",
+  "done": true
+ },
+ {
+  "id": "u04",
+  "item": {
+   "title": "Add a slower Saturday pace group",
+   "summary": "Runners ask for a 7:30 to 8:00 per km group on Saturdays."
+  },
+  "update": "Good news: starting this Saturday we have a new 7:45 min/km group, led by Dana.",
+  "done": true
+ },
+ {
+  "id": "u05",
+  "item": {
+   "title": "Recipe PDF has the dal recipe twice and no dessert page",
+   "summary": "This week's recipe PDF repeats one recipe and is missing the dessert."
+  },
+  "update": "Uploaded a corrected recipe PDF for this week, dessert page included.",
+  "done": true
+ },
+ {
+  "id": "u06",
+  "item": {
+   "title": "Share the slides before each live call",
+   "summary": "Members want the slides before the call so they can follow along."
+  },
+  "update": "We're looking into sharing slides before calls, hopefully from next month.",
+  "done": false
+ },
+ {
+  "id": "u07",
+  "item": {
+   "title": "Add Optimism to the bridge",
+   "summary": "Members want to bridge to and from Optimism."
+  },
+  "update": "Base bridging is back after maintenance. Optimism support is planned for Q1.",
+  "done": false
+ },
+ {
+  "id": "u08",
+  "item": {
+   "title": "Week 2 replay has no audio after 10 minutes",
+   "summary": "The replay for the week 2 call loses its audio partway through."
+  },
+  "update": "The week 3 replay is up in the portal.",
+  "done": false
+ },
+ {
+  "id": "u09",
+  "item": {
+   "title": "Women's cut club shirts",
+   "summary": "Members ask for club shirts in a women's cut."
+  },
+  "update": "New club shirts are in! Same design, now in navy. Pick yours up on Saturday.",
+  "done": false
+ },
+ {
+  "id": "u10",
+  "item": {
+   "title": "Photo mode",
+   "summary": "Players want a photo mode to take screenshots of the scenery."
+  },
+  "update": "Patch 1.4.3 improves performance in the Ashlands and fixes a crash on load.",
+  "done": false
+ }
+]

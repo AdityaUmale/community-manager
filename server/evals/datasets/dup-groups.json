@@ -1,0 +1,407 @@
+{
+  "groups": [
+    {
+      "id": "g01",
+      "kind": "bug",
+      "messages": [
+        "selected all 340 dead-lettered `sync-crm` jobs in the dashboard and clicked replay. toast said \"replaying 340 jobs\" but only 100 actually went back to the queue, the rest are still sitting in Dead letter not marked as replayed",
+        "Bulk replay from the DLQ page seems to be capped at 100? Had ~250 failures after the Stripe outage yesterday, picked them all, and had to repeat it 3 times to clear them. The docs say up to 1,000 at once.",
+        "hmm the multi-select retry thing on the dead letter page only does part of what I tick for me. like a third of them"
+      ]
+    },
+    {
+      "id": "g02",
+      "kind": "bug",
+      "messages": [
+        "running `hopper dev --persist`, enqueued a few jobs with `delay: \"1h\"`, restarted the dev server and the delayed ones are gone. completed and queued runs survived the restart fine, only the delayed ones disappear",
+        "Is .hopper/dev.db supposed to keep jobs that are scheduled for later? Every time I restart the local server my runAt jobs vanish but everything else is still there.",
+        "local emulator forgets future jobs whenever I bounce it, even with persistence on 😩"
+      ]
+    },
+    {
+      "id": "g03",
+      "kind": "bug",
+      "messages": [
+        "Our `30 1 * * *` schedule with timezone Australia/Sydney ran twice on April 5 — once at 01:30 AEDT and again at 01:30 AEST. The timezone docs say the repeated hour only runs once, on the first occurrence.",
+        "nightly billing schedule in Pacific/Auckland double-charged a bunch of customers when clocks went back in April. two runs exactly an hour apart, both with the same local scheduledAt",
+        "dst fallback = duplicate cron execution. pls fix before the northern hemisphere switch at the end of the month lol",
+        "we saw two runs of the same schedule in one night when daylight saving ended, overlap was set to skip but the first one had already finished so both went through"
+      ]
+    },
+    {
+      "id": "g04",
+      "kind": "bug",
+      "messages": [
+        "After clicking Roll secret on our webhook endpoint, every delivery fails verification with HOPPER_E_SIGNATURE_INVALID, even with the NEW whsec_. Header looks like `t=1760301122,v1=ab12...,v1=9fe0...` — I think verifyWebhook only checks the first v1 value.",
+        "python verify_webhook raising on every event since we rotated the signing secret this morning. tried old and new secret, neither passes.\n```\nTraceback (most recent call last):\n  File \"/app/hooks.py\", line 22, in hopper_events\n    event = verify_webhook(request.body, sig, WEBHOOK_SECRET)\n  File \"/usr/local/lib/python3.12/site-packages/hopper/webhooks.py\", line 61, in verify_webhook\n    raise HopperError(\"HOPPER_E_SIGNATURE_INVALID\", \"signature mismatch\")\nhopper.errors.HopperError: HOPPER_E_SIGNATURE_INVALID: signature mismatch\n```",
+        "rotating the webhook secret broke our receiver for the whole 24h overlap window, events piled up in retries until the old one expired"
+      ]
+    },
+    {
+      "id": "g05",
+      "kind": "bug",
+      "messages": [
+        "concurrency key with `limit: 1` per tenantId, but I can see two `import-contacts` runs for tenant_42 overlapping in the dashboard. Seems to happen when an attempt is retried — the retry starts while the next job for that tenant is already running.",
+        "Getting deadlocks in postgres because hopper runs 2 jobs for the same account at once, even with concurrency_limit=1 and concurrency_key=lambda p: p['account_id']. Only happens after a failure as far as I can tell.",
+        "per-key one-at-a-time isn't holding. when something fails, its retry jumps in alongside the following job for the same customer"
+      ]
+    },
+    {
+      "id": "g06",
+      "kind": "bug",
+      "messages": [
+        "`enqueueMany` seems to ignore idempotencyKey per item. Ran the same batch of 500 twice (our cron retried) and got 1,000 jobs, every result says `deduplicated: false`. Single `enqueue` with the same keys dedupes correctly.",
+        "python `resize_image.enqueue_many([{\"payload\": p, \"idempotency_key\": f\"inv:{p['id']}\"} for p in rows])` → duplicates. every invoice email went out twice yesterday",
+        "batch enqueue + idempotency key = no dedup at all?"
+      ]
+    },
+    {
+      "id": "g07",
+      "kind": "bug",
+      "messages": [
+        "FastAPI + `uvicorn --reload`: after the first hot reload, every `await job.enqueue_async(...)` throws\n```\n  File \".../site-packages/hopper/_http.py\", line 212, in _send\n    resp = await self._client.post(url, json=body)\nRuntimeError: Event loop is closed\n```",
+        "enqueue_async works on the first request but breaks after uvicorn reloads my code. I have to kill the server completely to get it working again",
+        "hopper-py async client seems to cache its http client bound to the first event loop. pytest-asyncio tests that each get a fresh loop fail from the second test onwards with a closed-loop error"
+      ]
+    },
+    {
+      "id": "g08",
+      "kind": "bug",
+      "messages": [
+        "Dashboard search doesn't find runs by tag when the tag contains a colon, e.g. `customer:acme`. Tags without a colon work fine.",
+        "we tag every job with `tenant:<id>` and searching for that in Runs returns zero results, but the tag is clearly visible on the run detail page",
+        "runs search broken for namespaced tags?"
+      ]
+    },
+    {
+      "id": "g09",
+      "kind": "bug",
+      "messages": [
+        "`hopper login --region eu-west` then `hopper runs list` → HOPPER_E_UNAUTHORIZED. With --verbose it's still calling api.hopper.dev. Our project is in eu-west.",
+        "CLI can't talk to my EU project at all. whoami shows the right org but every other command 401s. Setting HOPPER_REGION=eu-west in my shell doesn't change anything.",
+        "anyone using the hopper cli with an eu-west project? it keeps pointing at the US api for me"
+      ]
+    },
+    {
+      "id": "g10",
+      "kind": "bug",
+      "messages": [
+        "rateLimit with `key: (p) => p.shopId` and 10/s is throttling ALL shops together — total throughput across shops never goes above 10/s. Upgraded to 2.8 specifically for this.",
+        "per-customer rate limiting behaves like one global limit. one big customer slows down everyone else, which is exactly the thing it's supposed to prevent",
+        "the key lambda in rate_limit doesn't seem to do anything in python, still looks like a single bucket for every merchant"
+      ]
+    },
+    {
+      "id": "g11",
+      "kind": "bug",
+      "messages": [
+        "Slack alerts fire fine but never post the \"resolved\" message. The email channel on the same rule does get the resolve notification.",
+        "our #ops-alerts channel has 12 firing notifications from hopper and zero all-clears, even though the dashboard shows those alerts as resolved hours ago"
+      ]
+    },
+    {
+      "id": "g12",
+      "kind": "bug",
+      "messages": [
+        "Getting HOPPER_E_WORKER_HEARTBEAT_LOST on jobs that just await a slow HTTP call (~3 min). No CPU work at all, event loop isn't blocked. Node 20, @hopper/sdk 2.9.1.",
+        "jobs that wait on an external API for a couple of minutes get killed as \"heartbeat lost\" and retried, so we end up calling the partner API twice. they're pure awaits, nothing synchronous",
+        "```\nHopperError: HOPPER_E_WORKER_HEARTBEAT_LOST attempt 1 of job_01JB4KQ2M7 (no heartbeat for 60s)\n    at Worker.handleLease (node_modules/@hopper/sdk/dist/worker/index.js:418:15)\n```\nworker is healthy, /healthz returns 200 the whole time. the job is just sitting on an S3 multipart upload",
+        "long io-bound tasks keep getting marked dead by hopper while the process is totally fine"
+      ]
+    },
+    {
+      "id": "g13",
+      "kind": "bug",
+      "messages": [
+        "`send_receipt.enqueue_on_commit({...})` still enqueues the job when the transaction rolls back. The worker then crashes with `Order.DoesNotExist`.",
+        "django: job gets queued even though the atomic block raised and was rolled back. I thought waiting for commit was the whole point of that helper"
+      ]
+    },
+    {
+      "id": "g14",
+      "kind": "bug",
+      "messages": [
+        "Set a $50 spend cap on our Pro plan and this month's invoice has $112 of overage. Enqueues never failed with HOPPER_E_QUOTA_EXCEEDED.",
+        "spend cap does nothing?? a runaway retry loop burned 4M runs over the weekend and nothing stopped it",
+        "Usage page literally says we're over our cap, but jobs keep enqueueing fine"
+      ]
+    },
+    {
+      "id": "g15",
+      "kind": "request",
+      "messages": [
+        "any chance of a ruby sdk? our main app is rails and right now we hit the REST api with faraday which is meh",
+        "Would love to run Hopper workers in Ruby. We'd move off Sidekiq tomorrow if that existed.",
+        "+1 for ruby. enqueueing over http works but we need the worker side"
+      ]
+    },
+    {
+      "id": "g16",
+      "kind": "request",
+      "messages": [
+        "Feature request: a /metrics endpoint we can scrape with Prometheus. Running an OTel collector just to translate formats is a lot of extra infra.",
+        "can hopper expose metrics in prometheus format directly? we're on Pro so OTLP export isn't even available to us, and all we want is queue depth in our grafana",
+        "pls native prom scraping 🙏"
+      ]
+    },
+    {
+      "id": "g17",
+      "kind": "request",
+      "messages": [
+        "Is Cloudflare Workers support coming? We're all-in on CF and the SDK throws HOPPER_E_UNSUPPORTED_RUNTIME as soon as it loads.",
+        "would love to be able to serve hopper jobs from a cloudflare worker as a push endpoint",
+        "Request: make @hopper/sdk work on workerd. Even enqueue-only would unblock us."
+      ]
+    },
+    {
+      "id": "g18",
+      "kind": "request",
+      "messages": [
+        "It'd be super useful to search runs by a field inside the payload, like orderId. Right now I have to tag everything just to be able to find it later.",
+        "feature req: let me look up jobs by payload contents in the Runs view. support asks \"what happened to order 8812\" and I have no way to find the job"
+      ]
+    },
+    {
+      "id": "g19",
+      "kind": "request",
+      "messages": [
+        "Request: a way for a parent job to wait for its children to finish (like BullMQ flows). Building fan-in ourselves with a counter in postgres is painful.",
+        "we need \"run X once all of these 200 jobs complete\". some kind of batch completion callback would be perfect",
+        "celery chord equivalent pls"
+      ]
+    },
+    {
+      "id": "g20",
+      "kind": "request",
+      "messages": [
+        "Can you add Microsoft Teams as an alert channel? We don't use Slack, and piping the webhook into Teams needs a Power Automate flow.",
+        "native ms teams integration for alerts would be great, our company is microsoft-only"
+      ]
+    },
+    {
+      "id": "g21",
+      "kind": "request",
+      "messages": [
+        "Is there a Terraform provider planned? We want alert rules, webhooks and API keys in code next to the rest of our infra.",
+        "feature request: manage hopper config through IaC (terraform / opentofu). clicking alerts together by hand for 3 environments is error prone",
+        "tf provider when 👀"
+      ]
+    },
+    {
+      "id": "g22",
+      "kind": "request",
+      "messages": [
+        "512 KB payload limit is tight for us, we pass rendered HTML for emails. any plans to raise it to a few MB?",
+        "Please bump the max payload size. Shuffling everything through S3 just to pass ~1.5 MB of JSON adds latency and another thing that can fail.",
+        "hit HOPPER_E_PAYLOAD_TOO_LARGE on a 700kb payload again. would happily pay more for a bigger limit"
+      ]
+    },
+    {
+      "id": "g23",
+      "kind": "request",
+      "messages": [
+        "Request: let us migrate an existing project from us-east to eu-west. Recreating the project means new keys, new schedules and new webhooks for everything.",
+        "We have to move our data to the EU for a German customer and the docs say a project's region is fixed. A move tool would save us days of work."
+      ]
+    },
+    {
+      "id": "g24",
+      "kind": "request",
+      "messages": [
+        "SAML SSO only on Enterprise is rough for a 15-person startup. Could you put SSO on the Team plan?",
+        "our security review requires okta login for every vendor, but we don't need anything else from Enterprise. any chance of SSO as an add-on for Team?",
+        "sso tax 😢 please make it available on cheaper tiers"
+      ]
+    },
+    {
+      "id": "g25",
+      "kind": "request",
+      "messages": [
+        "Feature request: report progress from inside a job (e.g. `ctx.progress(0.4)`) and show a progress bar in the dashboard. We used job.updateProgress a lot in BullMQ.",
+        "would be nice to poll percent complete for long imports so our UI can show it to users. logging it and parsing the logs isn't great"
+      ]
+    }
+  ],
+  "nearMisses": [
+    {
+      "a": "Our `30 1 * * *` schedule with timezone Australia/Sydney ran twice on April 5 — once at 01:30 AEDT and again at 01:30 AEST.",
+      "b": "Schedule `30 2 * * *` in America/New_York didn't run at all on the day clocks sprang forward. Docs say it should run at 03:00 instead, but there's nothing in the Runs list and no skipped entry either.",
+      "kind": "bug",
+      "note": "both cron + DST, but one is a duplicate run on fall-back and the other is a missing run on spring-forward"
+    },
+    {
+      "a": "After clicking Roll secret on our webhook endpoint, every delivery fails verification with HOPPER_E_SIGNATURE_INVALID, even with the new whsec_.",
+      "b": "Our webhook endpoint returns 200 in under a second, but Hopper keeps redelivering the same job.failed event (same evt_ id) like 20 times over the day. Docs say max 8 retries and only on failure.",
+      "kind": "bug",
+      "note": "both webhooks; signature verification failure vs redelivery of successfully acknowledged events"
+    },
+    {
+      "a": "selected all 340 dead-lettered jobs in the dashboard and clicked replay, only 100 actually went back to the queue",
+      "b": "Filtering the Dead letter page by job name `sync-crm` also shows `sync-billing` jobs. Looks like it's doing a prefix match instead of an exact one.",
+      "kind": "bug",
+      "note": "both DLQ dashboard; bulk replay truncation vs wrong filter matching"
+    },
+    {
+      "a": "running `hopper dev --persist`, enqueued jobs with a 1h delay, restarted the dev server and the delayed ones are gone",
+      "b": "`hopper dev --cron-speed 60` doesn't seem to speed anything up, my every-hour schedule still fires once per real hour locally",
+      "kind": "bug",
+      "note": "both local dev server flags; persistence of delayed jobs vs cron speed flag ignored"
+    },
+    {
+      "a": "concurrency key with limit 1 per tenantId, but two runs for the same tenant overlap when one is a retry",
+      "b": "Set `hopper queues set emails --concurrency 20` from the CLI, it printed OK, but the Queues page in the dashboard still shows the limit as unlimited and we're clearly running more than 20 at a time.",
+      "kind": "bug",
+      "note": "both concurrency limits; per-key limit violated on retries vs queue-level limit from CLI not applied"
+    },
+    {
+      "a": "`enqueueMany` ignores idempotencyKey per item, same batch twice gives 1,000 jobs",
+      "b": "Single `enqueue` with an idempotency key still returns `deduplicated: true` three days later. The docs say the window is 24 hours, so a new job should be created after that.",
+      "kind": "bug",
+      "note": "both idempotency; batch not deduplicating at all vs dedup window lasting longer than 24h"
+    },
+    {
+      "a": "FastAPI + uvicorn --reload: after the first reload every `await job.enqueue_async(...)` throws RuntimeError: Event loop is closed",
+      "b": "FastAPI `hopper_router` mounted with `prefix=\"/api/hopper/\"` (trailing slash) returns 404 to every push request from Hopper. Without the slash it works.",
+      "kind": "bug",
+      "note": "both FastAPI integration; async client loop bug vs router path matching"
+    },
+    {
+      "a": "getting HOPPER_E_PAYLOAD_TOO_LARGE when enqueueing a ~300 KB payload, well under the 512 KB limit. Looks like it measures size after escaping unicode",
+      "b": "enqueue works fine but the job fails at the very end with HOPPER_E_PAYLOAD_TOO_LARGE because the handler returns a big report object. The whole job reruns every retry for nothing.",
+      "kind": "bug",
+      "note": "same error code; payload mis-measured at enqueue vs oversized return value failing the run"
+    },
+    {
+      "a": "Dashboard search doesn't find runs by tag when the tag contains a colon, e.g. `customer:acme`",
+      "b": "Searching Runs by idempotency key only works if I type the exact case. `Charge:INV_881` finds nothing even though the key is `charge:inv_881`.",
+      "kind": "bug",
+      "note": "both Runs search; colon in tags breaks search vs case sensitivity of idempotency key search"
+    },
+    {
+      "a": "`hopper login --region eu-west` then `hopper runs list` → HOPPER_E_UNAUTHORIZED, it's still calling api.hopper.dev",
+      "b": "The \"view run\" links in our Slack alerts for an eu-west project go to app.hopper.dev and show a 404. Opening the same run from app.eu-west.hopper.dev works.",
+      "kind": "bug",
+      "note": "both eu-west routing to US; CLI API base URL vs alert deep links pointing at wrong dashboard"
+    },
+    {
+      "a": "rateLimit with a key per shopId at 10/s is throttling all shops together, total never goes above 10/s",
+      "b": "`rateLimit: { limit: 1000, period: \"24h\" }` gets rejected with HOPPER_E_INVALID_OPTIONS when the worker registers. Docs say period can go up to 24h.",
+      "kind": "bug",
+      "note": "both rate limits; per-key buckets merged vs valid max period rejected"
+    },
+    {
+      "a": "Slack alerts fire fine but never post the resolved message, email gets it",
+      "b": "Clicking \"Snooze 4h\" on a Hopper alert in Slack shows \"This app responded with an error\" and the alert keeps notifying every 30 minutes.",
+      "kind": "bug",
+      "note": "both Slack alerts; missing resolve notifications vs broken snooze button"
+    },
+    {
+      "a": "Getting HOPPER_E_WORKER_HEARTBEAT_LOST on jobs that just await a slow HTTP call (~3 min), event loop not blocked",
+      "b": "On deploy our TS worker gets SIGTERM and running jobs are killed instantly instead of getting the 30 second grace period. shutdownTimeout is set to 60000 but it doesn't wait at all.",
+      "kind": "bug",
+      "note": "both workers losing in-flight jobs; heartbeat false positive during I/O vs graceful shutdown not waiting"
+    },
+    {
+      "a": "`send_receipt.enqueue_on_commit()` still enqueues when the transaction rolls back",
+      "b": "`manage.py hopper_worker` leaks postgres connections — after a few hours we hit \"FATAL: sorry, too many clients already\". Docs say connections are closed after each job.",
+      "kind": "bug",
+      "note": "both Django integration; on-commit enqueue on rollback vs DB connection leak in worker"
+    },
+    {
+      "a": "Set a $50 spend cap on Pro and still got $112 of overage, enqueues never failed",
+      "b": "Our invoices still show the old VAT ID even though I updated Billing details two months ago. Need corrected invoices for accounting.",
+      "kind": "bug",
+      "note": "both billing; spend cap not enforced vs stale VAT ID on invoices"
+    },
+    {
+      "a": "Jobs with `timeout: \"2h\"` on a Docker pull worker are failing with HOPPER_E_TIMEOUT at exactly 15 minutes, like the option is ignored. We're on Team.",
+      "b": "On Vercel with maxDuration 300 our jobs fail with HOPPER_E_ENDPOINT_TIMEOUT after about 60 seconds, way before the function limit.",
+      "kind": "bug",
+      "note": "both timeouts; job timeout option ignored on pull worker vs push endpoint cut off early on Vercel"
+    },
+    {
+      "a": "We ran `hopper queues set newsletters --no-priority-aging` but low-priority newsletter jobs still climb to priority 10 after waiting.",
+      "b": "Priority looks inverted on the `emails` queue: jobs enqueued with priority 1 start before priority 9 password resets.",
+      "kind": "bug",
+      "note": "both priorities; aging not turned off vs ordering inverted"
+    },
+    {
+      "a": "Revoked a leaked prod key and it was still accepted for over 2 hours. Docs say revocation takes effect within 60 seconds.",
+      "b": "I'm an Admin but the Create key button is greyed out for the prod environment. Only our Owner can create hp_live_ keys.",
+      "kind": "bug",
+      "note": "both API keys; revocation delay vs role permission for prod keys"
+    },
+    {
+      "a": "any chance of a ruby sdk? our main app is rails",
+      "b": "Would love an official Go SDK so our Go services can run workers, not just hit the REST API.",
+      "kind": "request",
+      "note": "both new-language SDK requests, but different languages are separate requests"
+    },
+    {
+      "a": "Feature request: a /metrics endpoint we can scrape with Prometheus.",
+      "b": "Could the OpenTelemetry export support OTLP over gRPC? Our collector only accepts gRPC and HTTP/protobuf is all Hopper offers.",
+      "kind": "request",
+      "note": "both metrics export; Prometheus scrape endpoint vs gRPC transport for existing OTLP export"
+    },
+    {
+      "a": "Is Cloudflare Workers support coming? We're all-in on CF.",
+      "b": "Please support Deno Deploy. We'd like to run push endpoints there.",
+      "kind": "request",
+      "note": "both new runtime support; Cloudflare Workers vs Deno"
+    },
+    {
+      "a": "It'd be super useful to search runs by a field inside the payload, like orderId.",
+      "b": "Can we get a CSV export of the Runs list with status, duration and error? Need it for a monthly report.",
+      "kind": "request",
+      "note": "both Runs view improvements; payload search vs CSV export"
+    },
+    {
+      "a": "Request: a way for a parent job to wait for its children to finish, like BullMQ flows.",
+      "b": "When I cancel a parent job, the children it enqueued with ctx.enqueue keep running. Could cancel cascade to child jobs as an option?",
+      "kind": "request",
+      "note": "both parent/child jobs; fan-in waiting vs cascading cancellation"
+    },
+    {
+      "a": "Can you add Microsoft Teams as an alert channel?",
+      "b": "Would be great to have Discord as a built-in alert channel, our whole team lives in Discord.",
+      "kind": "request",
+      "note": "both new alert channels, but Teams and Discord are different integrations"
+    },
+    {
+      "a": "Is there a Terraform provider planned? We want alert rules and webhooks in code.",
+      "b": "An official Helm chart for running Hopper workers on Kubernetes would save us some boilerplate.",
+      "kind": "request",
+      "note": "both infra tooling; Terraform provider for Hopper config vs Helm chart for deploying workers"
+    },
+    {
+      "a": "512 KB payload limit is tight for us, any plans to raise it to a few MB?",
+      "b": "Could the max delay go beyond 30 days? We have trial-ending reminders 45 days out.",
+      "kind": "request",
+      "note": "both raising a documented job limit; payload size vs max delay"
+    },
+    {
+      "a": "Request: let us migrate an existing project from us-east to eu-west.",
+      "b": "Any plans for an Asia-Pacific region? Most of our users are in Singapore and latency to us-east hurts.",
+      "kind": "request",
+      "note": "both regions; moving a project between existing regions vs a new region"
+    },
+    {
+      "a": "SAML SSO only on Enterprise is rough for a 15-person startup. Could you put SSO on the Team plan?",
+      "b": "Could audit logs be offered on the Team plan? We need a record of who replayed or purged jobs for our ISO audit, but don't need SSO.",
+      "kind": "request",
+      "note": "both Enterprise-only features wanted on Team; SSO vs audit logs"
+    },
+    {
+      "a": "Feature request: report progress from inside a job (ctx.progress(0.4)) and show a progress bar in the dashboard.",
+      "b": "Can the run page stream logs live while a job is running? Right now I have to refresh to see new ctx.log lines.",
+      "kind": "request",
+      "note": "both visibility into running jobs; structured progress reporting vs live log streaming"
+    },
+    {
+      "a": "Pro's 5 member limit is too low, can we buy extra seats without jumping to Team?",
+      "b": "Could Viewer seats be free on Pro like they are on Team? Our support folks only need read access.",
+      "kind": "request",
+      "note": "both seats on Pro; paid extra seats vs free viewer seats"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: cm-postgres-local
+    restart: unless-stopped
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_USER: cm
+      POSTGRES_PASSWORD: cm_dev
+      POSTGRES_DB: cm
+    volumes:
+      - cm-postgres-local-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cm -d cm"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: cm-redis-local
+    restart: unless-stopped
+    ports:
+      - "6381:6379"
+    volumes:
+      - cm-redis-local-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  cm-postgres-local-data:
+  cm-redis-local-data:

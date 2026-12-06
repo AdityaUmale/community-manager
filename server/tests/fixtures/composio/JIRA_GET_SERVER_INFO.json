@@ -1,0 +1,166 @@
+{
+ "slug": "JIRA_GET_SERVER_INFO",
+ "fetchedAt": "2026-11-27",
+ "version": "20261120_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {},
+  "title": "GetServerInfoRequest",
+  "description": "Request model for getting Jira server information. This endpoint requires no parameters."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetServerInfoResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetServerInfoResponseWrapper",
+  "$defs": {
+   "HealthCheck": {
+    "type": "object",
+    "description": "Jira instance health check result. Deprecated and no longer returned.",
+    "title": "HealthCheck",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the health check.",
+      "title": "Name"
+     },
+     "passed": {
+      "type": "boolean",
+      "description": "Whether the health check passed.",
+      "title": "Passed"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the health check.",
+      "title": "Description"
+     }
+    },
+    "additionalProperties": true
+   },
+   "ServerTimeZone": {
+    "type": "object",
+    "description": "Information about the server's timezone.",
+    "title": "ServerTimeZone",
+    "properties": {
+     "timeZoneId": {
+      "type": "string",
+      "description": "The IANA timezone ID.",
+      "title": "Time Zone Id"
+     }
+    },
+    "additionalProperties": true
+   },
+   "GetServerInfoResponse": {
+    "type": "object",
+    "description": "Response containing detailed information about the Jira instance.",
+    "title": "GetServerInfoResponse",
+    "properties": {
+     "baseUrl": {
+      "type": "string",
+      "description": "The base URL of the Jira instance.",
+      "title": "Base Url"
+     },
+     "scmInfo": {
+      "type": "string",
+      "description": "The unique identifier of the Jira version.",
+      "title": "Scm Info"
+     },
+     "version": {
+      "type": "string",
+      "description": "The version of Jira.",
+      "title": "Version"
+     },
+     "buildDate": {
+      "type": "string",
+      "description": "The timestamp when the Jira version was built.",
+      "title": "Build Date"
+     },
+     "displayUrl": {
+      "type": "string",
+      "description": "The display URL of the Jira instance.",
+      "title": "Display Url"
+     },
+     "serverTime": {
+      "type": "string",
+      "description": "The time in Jira when this request was responded to.",
+      "title": "Server Time"
+     },
+     "buildNumber": {
+      "type": "integer",
+      "description": "The build number of the Jira version.",
+      "title": "Build Number"
+     },
+     "serverTitle": {
+      "type": "string",
+      "description": "The name of the Jira instance.",
+      "title": "Server Title"
+     },
+     "healthChecks": {
+      "type": "array",
+      "description": "Jira instance health check results. Deprecated and no longer returned.",
+      "title": "Health Checks",
+      "items": {
+       "$ref": "#/$defs/HealthCheck"
+      }
+     },
+     "deploymentType": {
+      "type": "string",
+      "description": "The type of server deployment. This is always returned as 'Cloud' for Jira Cloud.",
+      "title": "Deployment Type"
+     },
+     "serverTimeZone": {
+      "description": "The default timezone of the Jira server. In a format known as Olson Time Zones, IANA Time Zones or TZ Database Time Zones.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "$ref": "#/$defs/ServerTimeZone"
+       }
+      ],
+      "title": "Server Time Zone"
+     },
+     "versionNumbers": {
+      "type": "array",
+      "description": "The major, minor, and revision version numbers of the Jira version.",
+      "title": "Version Numbers",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "displayUrlConfluence": {
+      "type": "string",
+      "description": "The display URL of Confluence.",
+      "title": "Display Url Confluence"
+     },
+     "displayUrlServicedeskHelpCenter": {
+      "type": "string",
+      "description": "The display URL of the Servicedesk Help Center.",
+      "title": "Display Url Servicedesk Help Center"
+     }
+    },
+    "additionalProperties": true
+   }
+  }
+ }
+}

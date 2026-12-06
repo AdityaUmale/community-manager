@@ -1,0 +1,169 @@
+{
+ "slug": "ASANA_GET_MULTIPLE_WORKSPACES",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_01",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "limit": {
+    "type": "integer",
+    "description": "The maximum number of workspace objects to return per page. Must be an integer between 1 and 100, inclusive. ",
+    "title": "Limit",
+    "examples": [
+     20
+    ]
+   },
+   "offset": {
+    "type": "string",
+    "description": "An opaque token used for pagination, obtained from the 'next_page' object in a previous response. If not provided, the first page of results is returned. Note: Pass only an offset token from a previous paginated request for this endpoint. ",
+    "title": "Offset",
+    "examples": [
+     "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+    ]
+   },
+   "opt_fields": {
+    "type": "array",
+    "description": "A comma-separated list of optional properties to include in the response. By default, only a compact representation of the resource is returned. Available options: 'email_domains', 'is_organization', 'name', 'offset', 'path', 'uri'.",
+    "title": "Opt Fields",
+    "items": {
+     "type": "string",
+     "title": "OptFieldsEnm0",
+     "enum": [
+      "email_domains",
+      "is_organization",
+      "name",
+      "offset",
+      "path",
+      "uri"
+     ]
+    },
+    "examples": [
+     [
+      "email_domains",
+      "is_organization"
+     ]
+    ]
+   },
+   "opt_pretty": {
+    "type": "boolean",
+    "description": "Set to true to receive the response in a human-readable JSON format with proper line breaking and indentation. Useful for debugging, but may increase response time and size. ",
+    "title": "Opt Pretty"
+   }
+  },
+  "title": "GetMultipleWorkspacesRequest",
+  "description": "Request schema for `GetMultipleWorkspaces`"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetMultipleWorkspacesResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetMultipleWorkspacesResponseWrapper",
+  "$defs": {
+   "Datum": {
+    "type": "object",
+    "title": "Datum",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the workspace, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the workspace.",
+      "title": "Name",
+      "examples": [
+       "My Company Workspace"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource. For a workspace, this will be 'workspace'.",
+      "title": "Resource Type",
+      "examples": [
+       "workspace"
+      ]
+     }
+    }
+   },
+   "NextPage": {
+    "type": "object",
+    "title": "NextPage",
+    "properties": {
+     "uri": {
+      "type": "string",
+      "description": "The absolute URI to fetch the next page of results.",
+      "title": "Uri",
+      "minLength": 1,
+      "format": "uri",
+      "examples": [
+       "https://app.asana.com/api/1.0/workspaces?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      ]
+     },
+     "path": {
+      "type": "string",
+      "description": "The relative API path to fetch the next page of results.",
+      "title": "Path",
+      "examples": [
+       "/workspaces?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      ]
+     },
+     "offset": {
+      "type": "string",
+      "description": "The opaque string token to use for fetching the next page of results.",
+      "title": "Offset",
+      "examples": [
+       "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      ]
+     }
+    }
+   },
+   "GetMultipleWorkspacesResponse": {
+    "type": "object",
+    "description": "Response schema for `GetMultipleWorkspaces`",
+    "title": "GetMultipleWorkspacesResponse",
+    "properties": {
+     "data": {
+      "type": "array",
+      "description": "A list of workspace objects.",
+      "title": "Data",
+      "items": {
+       "$ref": "#/$defs/Datum"
+      }
+     },
+     "next_page": {
+      "description": "Pagination information for retrieving the next set of results. This property is present only if a 'limit' query parameter was provided and more results exist. It contains an 'offset' token and 'path'/'uri' for the next page. If no more pages are available, 'next_page' will be null. Offset tokens expire after a certain period.",
+      "title": "Next Page",
+      "$ref": "#/$defs/NextPage"
+     }
+    },
+    "required": [
+     "data"
+    ]
+   }
+  }
+ }
+}

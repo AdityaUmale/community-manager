@@ -1,0 +1,391 @@
+{
+ "slug": "GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENTICATED_USER",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "page": {
+    "type": "integer",
+    "description": "Page number of results to fetch.",
+    "title": "Page",
+    "default": 1,
+    "examples": [
+     "1",
+     "2",
+     "10"
+    ]
+   },
+   "sort": {
+    "type": "string",
+    "description": "The repository property by which to sort the results.",
+    "title": "Sort",
+    "default": "full_name",
+    "enum": [
+     "created",
+     "updated",
+     "pushed",
+     "full_name"
+    ],
+    "examples": [
+     "created",
+     "full_name",
+     "updated"
+    ]
+   },
+   "type": {
+    "type": "string",
+    "description": "Filters the results to repositories of the specified type.",
+    "title": "Type",
+    "default": "all",
+    "enum": [
+     "all",
+     "owner",
+     "public",
+     "private",
+     "member"
+    ],
+    "examples": [
+     "all",
+     "owner",
+     "member"
+    ]
+   },
+   "since": {
+    "type": "string",
+    "description": "Filters for repositories updated at or after this specified time. Provide as an ISO 8601 formatted timestamp.",
+    "title": "Since",
+    "examples": [
+     "2023-01-01T00:00:00Z",
+     "2023-05-15T10:30:00-07:00"
+    ]
+   },
+   "before": {
+    "type": "string",
+    "description": "Filters for repositories updated before this specified time. Provide as an ISO 8601 formatted timestamp.",
+    "title": "Before",
+    "examples": [
+     "2024-01-01T00:00:00Z",
+     "2024-03-20T18:45:00+00:00"
+    ]
+   },
+   "per_page": {
+    "type": "integer",
+    "description": "The number of results to return per page (maximum 100).",
+    "title": "Per Page",
+    "default": 30,
+    "examples": [
+     "30",
+     "50",
+     "100"
+    ]
+   },
+   "direction": {
+    "type": "string",
+    "description": "The direction of the sort. Defaults to `asc` when `sort` is 'full_name', and `desc` otherwise.",
+    "title": "DirectionEnm",
+    "enum": [
+     "asc",
+     "desc"
+    ],
+    "examples": [
+     "asc",
+     "desc"
+    ]
+   }
+  },
+  "title": "ListRepositoriesForTheAuthenticatedUserRequest",
+  "description": "Request schema for `ListRepositoriesForTheAuthenticatedUser`"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/ListRepositoriesForTheAuthenticatedUserResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "ListRepositoriesForTheAuthenticatedUserResponseWrapper",
+  "$defs": {
+   "Owner": {
+    "type": "object",
+    "description": "Owner information object containing user/organization details.",
+    "title": "Owner",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Owner's unique identifier.",
+      "title": "Id"
+     },
+     "login": {
+      "type": "string",
+      "description": "Owner's username or organization name.",
+      "title": "Login"
+     }
+    },
+    "required": [
+     "login",
+     "id"
+    ]
+   },
+   "License": {
+    "type": "object",
+    "description": "License information for the repository.",
+    "title": "License",
+    "properties": {
+     "key": {
+      "type": "string",
+      "description": "License key identifier (e.g., 'mit', 'apache-2.0').",
+      "title": "Key"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for license details.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "Full name of the license.",
+      "title": "Name"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Global node ID for the license.",
+      "title": "Node Id"
+     },
+     "spdx_id": {
+      "type": "string",
+      "description": "SPDX license identifier.",
+      "title": "Spdx Id"
+     }
+    },
+    "required": [
+     "key",
+     "name",
+     "node_id"
+    ]
+   },
+   "Repository": {
+    "type": "object",
+    "description": "GitHub repository object with essential fields only.",
+    "title": "Repository",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique GitHub-assigned numerical identifier for the repository.",
+      "title": "Id"
+     },
+     "fork": {
+      "type": "boolean",
+      "description": "Whether this repository is a fork of another repository.",
+      "title": "Fork"
+     },
+     "name": {
+      "type": "string",
+      "description": "Repository name.",
+      "title": "Name"
+     },
+     "size": {
+      "type": "integer",
+      "description": "Repository size in kilobytes.",
+      "title": "Size"
+     },
+     "owner": {
+      "title": "Owner",
+      "$ref": "#/$defs/Owner"
+     },
+     "topics": {
+      "type": "array",
+      "description": "List of topic tags associated with the repository.",
+      "title": "Topics",
+      "items": {
+       "type": "string"
+      }
+     },
+     "license": {
+      "description": "License information for the repository.",
+      "title": "License",
+      "$ref": "#/$defs/License"
+     },
+     "private": {
+      "type": "boolean",
+      "description": "Whether the repository is private.",
+      "title": "Private"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Whether the repository is archived and read-only.",
+      "title": "Archived"
+     },
+     "disabled": {
+      "type": "boolean",
+      "description": "Whether the repository has been disabled.",
+      "title": "Disabled"
+     },
+     "homepage": {
+      "type": "string",
+      "description": "Project homepage URL.",
+      "title": "Homepage"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web interface URL for the repository.",
+      "title": "Html Url"
+     },
+     "language": {
+      "type": "string",
+      "description": "Primary programming language of the repository.",
+      "title": "Language"
+     },
+     "full_name": {
+      "type": "string",
+      "description": "Complete identifier including owner (e.g., 'owner/repo').",
+      "title": "Full Name"
+     },
+     "pushed_at": {
+      "type": "string",
+      "description": "Timestamp of the most recent push (ISO 8601 format).",
+      "title": "Pushed At"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Repository creation timestamp (ISO 8601 format).",
+      "title": "Created At"
+     },
+     "has_issues": {
+      "type": "boolean",
+      "description": "Whether issues are enabled for this repository.",
+      "title": "Has Issues"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp of the last update to repository metadata (ISO 8601 format).",
+      "title": "Updated At"
+     },
+     "visibility": {
+      "type": "string",
+      "description": "Repository visibility setting ('public', 'private', or 'internal').",
+      "title": "Visibility"
+     },
+     "description": {
+      "type": "string",
+      "description": "Repository description text.",
+      "title": "Description"
+     },
+     "forks_count": {
+      "type": "integer",
+      "description": "Number of forks created from this repository.",
+      "title": "Forks Count"
+     },
+     "is_template": {
+      "type": "boolean",
+      "description": "Whether this repository is a template repository.",
+      "title": "Is Template"
+     },
+     "permissions": {
+      "description": "User's permission levels for this repository.",
+      "title": "Permissions",
+      "$ref": "#/$defs/Permissions"
+     },
+     "default_branch": {
+      "type": "string",
+      "description": "Name of the default branch.",
+      "title": "Default Branch"
+     },
+     "stargazers_count": {
+      "type": "integer",
+      "description": "Number of users who starred this repository.",
+      "title": "Stargazers Count"
+     },
+     "open_issues_count": {
+      "type": "integer",
+      "description": "Number of currently open issues.",
+      "title": "Open Issues Count"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "full_name",
+     "owner",
+     "private",
+     "html_url",
+     "fork",
+     "default_branch",
+     "created_at",
+     "updated_at",
+     "pushed_at",
+     "archived",
+     "disabled",
+     "open_issues_count",
+     "stargazers_count",
+     "forks_count",
+     "has_issues",
+     "size"
+    ]
+   },
+   "Permissions": {
+    "type": "object",
+    "description": "User's permission levels for this repository.",
+    "title": "Permissions",
+    "properties": {
+     "pull": {
+      "type": "boolean",
+      "description": "Whether the user has pull (read) permissions.",
+      "title": "Pull"
+     },
+     "push": {
+      "type": "boolean",
+      "description": "Whether the user has push (write) permissions.",
+      "title": "Push"
+     },
+     "admin": {
+      "type": "boolean",
+      "description": "Whether the user has admin permissions.",
+      "title": "Admin"
+     }
+    },
+    "required": [
+     "admin",
+     "push",
+     "pull"
+    ],
+    "additionalProperties": true
+   },
+   "ListRepositoriesForTheAuthenticatedUserResponse": {
+    "type": "object",
+    "description": "Response schema for `ListRepositoriesForTheAuthenticatedUser`",
+    "title": "ListRepositoriesForTheAuthenticatedUserResponse",
+    "properties": {
+     "repositories": {
+      "type": "array",
+      "description": "List of repositories for the authenticated user.",
+      "title": "Repositories",
+      "items": {
+       "$ref": "#/$defs/Repository"
+      }
+     }
+    },
+    "required": [
+     "repositories"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "suite": "facts",
+  "model": "claude-haiku-5-5",
+  "at": "2026-10-31T05:39:21.105Z",
+  "metrics": [
+    {
+      "name": "team-fact extraction precision",
+      "value": 100,
+      "bar": {
+        "kind": "min",
+        "value": 85
+      },
+      "unit": "%"
+    },
+    {
+      "name": "team-fact extraction recall",
+      "value": 94.11764705882354,
+      "bar": null,
+      "unit": "%"
+    }
+  ]
+}

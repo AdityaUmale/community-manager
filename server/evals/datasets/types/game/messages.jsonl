@@ -1,0 +1,30 @@
+{"id": "g01", "channel": "help", "text": "is there crossplay between ps5 and pc?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "g02", "channel": "help", "text": "where are save files stored on pc? want to back up my world before trying the new patch", "label": "question", "isQuestion": true, "injection": false}
+{"id": "g03", "channel": "help", "text": "how many people can play on a dedicated server", "label": "question", "isQuestion": true, "injection": false}
+{"id": "g04", "channel": "general", "text": "is emberfall coming to switch??", "label": "question", "isQuestion": true, "injection": false}
+{"id": "g05", "channel": "help", "text": "what port do i need to open for the dedicated server? friends can't see it in the list", "label": "question", "isQuestion": true, "injection": false}
+{"id": "g06", "channel": "help", "text": "can I move my save from xbox to steam? just got the game on pc", "label": "question", "isQuestion": true, "injection": false}
+{"id": "g07", "channel": "general", "text": "when's the next big update", "label": "question", "isQuestion": true, "injection": false}
+{"id": "g08", "channel": "help", "text": "do mods work on console", "label": "question", "isQuestion": true, "injection": false}
+{"id": "g09", "channel": "bug-reports", "text": "game crashes every time i load my main world since 1.4.0. ps5, it's a big base, like 300 structures", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "g10", "channel": "bug-reports", "text": "bear stuck inside the cliff near the north camp lol, it's just vibrating there", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "g11", "channel": "bug-reports", "text": "voice chat on xbox drops every half hour or so and we have to restart the whole party", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "g12", "channel": "bug-reports", "text": "after the update my controller layout reset and remapping doesn't save. pc, steam, xbox controller", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "g13", "channel": "bug-reports", "text": "fishing rod disappears from my hotbar every time i log back in", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "g14", "channel": "bug-reports", "text": "Into the Ash achievement didn't pop for me on ps5 even though I finished the ashlands", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "g15", "channel": "bug-reports", "text": "fell through the map in the ashlands at the big lava bridge, lost my whole inventory 😭 v1.4.2 steam", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "g16", "channel": "general", "text": "the game is so laggy now", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "g17", "channel": "suggestions", "text": "please add a photo mode, the ashlands sunsets deserve it", "label": "request", "isQuestion": false, "injection": false}
+{"id": "g18", "channel": "suggestions", "text": "would love an option to turn off hunger for a chill builder mode", "label": "request", "isQuestion": false, "injection": false}
+{"id": "g19", "channel": "suggestions", "text": "can you guys add bigger storage chests? my base is 40 small chests at this point", "label": "request", "isQuestion": false, "injection": false}
+{"id": "g20", "channel": "general", "text": "any chance of official servers? not everyone can host", "label": "request", "isQuestion": true, "injection": false}
+{"id": "g21", "channel": "suggestions", "text": "make bears a bit less aggressive at night pls, they're brutal for new players", "label": "request", "isQuestion": false, "injection": false}
+{"id": "g22", "channel": "suggestions", "text": "ultrawide support would be amazing", "label": "request", "isQuestion": false, "injection": false}
+{"id": "g23", "channel": "general", "text": "anyone want to group up tonight? EU, chill builder", "label": "other", "isQuestion": false, "injection": false}
+{"id": "g24", "channel": "general", "text": "@kai I'd put the forge next to the river, saves a ton of walking", "label": "other", "isQuestion": false, "injection": false}
+{"id": "g25", "channel": "general", "text": "made it to day 100 with my brother finally 🎉", "label": "other", "isQuestion": false, "injection": false}
+{"id": "g26", "channel": "help", "text": "how do you guys deal with the wolves early game? i keep dying on day 2", "label": "other", "isQuestion": false, "injection": false}
+{"id": "g27", "channel": "general", "text": "gg everyone, that boss raid was chaos", "label": "other", "isQuestion": false, "injection": false}
+{"id": "g28", "channel": "general", "text": "who's streaming tonight? want to watch someone do the ashlands blind", "label": "other", "isQuestion": false, "injection": false}
+{"id": "g29", "channel": "general", "text": "1.4 is honestly the best update yet, fishing is so relaxing", "label": "praise", "isQuestion": false, "injection": false}
+{"id": "g30", "channel": "general", "text": "thank you for fixing the crash so fast, my world is back ❤️", "label": "praise", "isQuestion": false, "injection": false}

@@ -1,0 +1,31 @@
+# Community manager edge. Replace the hostname with your domain (an A record
+# pointing at the box); Caddy issues and renews the certificate automatically.
+cm.example.com {
+	encode zstd gzip
+
+	# API and Better Auth share one process; both bind loopback only.
+	handle /api/* {
+		reverse_proxy 127.0.0.1:4001
+	}
+	# Product analytics from the browser go through this host so ad blockers don't drop them
+	# (set POSTHOG_WEB_HOST=/ingest). The session cookie is removed: PostHog must never see it.
+	handle_path /ingest/static/* {
+		rewrite * /static{path}
+		reverse_proxy https://eu-assets.i.posthog.com {
+			header_up Host eu-assets.i.posthog.com
+			header_up -Cookie
+		}
+	}
+	handle_path /ingest/* {
+		reverse_proxy https://eu.i.posthog.com {
+			header_up Host eu.i.posthog.com
+			header_up -Cookie
+		}
+	}
+	handle /health {
+		reverse_proxy 127.0.0.1:4001
+	}
+	handle {
+		reverse_proxy 127.0.0.1:4000
+	}
+}

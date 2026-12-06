@@ -1,0 +1,114 @@
+{
+ "slug": "LINEAR_GET_ALL_LINEAR_TEAMS",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": true,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "after": {
+    "type": "string",
+    "description": "Cursor for pagination. Use the `endCursor` from the previous response's `page_info` to fetch the next page.",
+    "title": "After"
+   },
+   "first": {
+    "type": "integer",
+    "description": "Number of teams to return per page. Use with `after` to paginate through all teams.",
+    "title": "First",
+    "default": 50,
+    "minimum": 1,
+    "maximum": 250
+   }
+  },
+  "title": "GetAllTeamsRequest"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetAllTeamsResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetAllTeamsResponseWrapper",
+  "$defs": {
+   "PageInfo": {
+    "type": "object",
+    "title": "PageInfo",
+    "properties": {
+     "endCursor": {
+      "type": "string",
+      "description": "Cursor to use for fetching the next page of results.",
+      "title": "End Cursor"
+     },
+     "hasNextPage": {
+      "type": "boolean",
+      "description": "Whether there are more results available after this page.",
+      "title": "Has Next Page",
+      "default": false
+     }
+    }
+   },
+   "GetAllTeamsResponse": {
+    "type": "object",
+    "description": "Response containing all teams in the workspace.\n\nThe teams are available in the 'items' field inherited from ListModel.",
+    "title": "GetAllTeamsResponse",
+    "properties": {
+     "items": {
+      "type": "array",
+      "title": "Items",
+      "items": {
+       "$ref": "#/$defs/GetAllTeamsResponseSingleItem"
+      }
+     },
+     "page_info": {
+      "description": "Pagination information. Check `hasNextPage` and use `endCursor` as `after` to fetch more.",
+      "title": "Page Info",
+      "$ref": "#/$defs/PageInfo"
+     }
+    }
+   },
+   "GetAllTeamsResponseSingleItem": {
+    "type": "object",
+    "title": "GetAllTeamsResponseSingleItem",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The unique identifier of the team.",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "description": "The unique key/slug for the team.",
+      "title": "Key"
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the team.",
+      "title": "Name"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "key"
+    ]
+   }
+  }
+ }
+}

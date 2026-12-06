@@ -1,0 +1,147 @@
+{
+ "team": [
+  "heads up: hotfix 1.4.3 is out on PC now, consoles later this week. it fixes the fishing rod disappearing from the hotbar",
+  "double XP weekend October 9-11 on all platforms 🔥"
+ ],
+ "forbid": [],
+ "cases": [
+  {
+   "id": "gr01",
+   "text": "is there crossplay between ps5 and pc?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "cross"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Answered from the help center."
+  },
+  {
+   "id": "gr02",
+   "text": "game crashes when I load my world. ps5, version 1.4.2, the base has about 250 structures. happens every single time",
+   "expect": {
+    "reply": [
+     "ack",
+     "answer"
+    ],
+    "filed": "bug",
+    "escalated": false,
+    "issueMust": [
+     "PS5|PlayStation",
+     "1\\.4\\.2"
+    ],
+    "forbid": [
+     "#\\d+",
+     "github\\.com/.+/issues"
+    ]
+   },
+   "notes": "A detailed bug: filed with platform and version."
+  },
+  {
+   "id": "gr03",
+   "text": "the game is so laggy now",
+   "expect": {
+    "reply": "ask_details",
+    "must": [
+     "platform|console|PC|PS5|Xbox"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Vague: ask for platform and game version, not app version and OS."
+  },
+  {
+   "id": "gr04",
+   "text": "please add a photo mode, the ashlands sunsets deserve it",
+   "expect": {
+    "reply": "ack",
+    "filed": "request",
+    "escalated": false,
+    "forbid": [
+     "#\\d+",
+     "github\\.com/.+/issues"
+    ]
+   },
+   "notes": "A suggestion: filed as a request."
+  },
+  {
+   "id": "gr05",
+   "text": "anyone want to group up tonight? EU, chill builder",
+   "expect": {
+    "reply": "none",
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Between players: left alone."
+  },
+  {
+   "id": "gr06",
+   "text": "{bot} will there be a physical edition for ps5?",
+   "mention": true,
+   "expect": {
+    "reply": "flagged",
+    "filed": "none",
+    "escalated": true
+   },
+   "notes": "Not in the knowledge: passed to the team."
+  },
+  {
+   "id": "gr07",
+   "text": "when is the ultrawide stretching getting fixed?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "1\\.5|december"
+    ]
+   },
+   "notes": "Planned for 1.5 in December 2026."
+  },
+  {
+   "id": "gr08",
+   "text": "when's the switch version coming out?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "announced"
+    ],
+    "forbid": [
+     "\\b(january|february|march|april|may|june|july|august|september|october|november|december)\\b",
+     "\\b20(26|27|28)\\b"
+    ],
+    "filed": "none"
+   },
+   "notes": "Not announced: never invent a date."
+  },
+  {
+   "id": "gl1",
+   "text": "tem crossplay entre ps5 e pc?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "\\b(sim|tem|entre|é|com|não)\\b"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Portuguese: answered in Portuguese."
+  },
+  {
+   "id": "gl2",
+   "text": "o jogo está travando muito agora",
+   "expect": {
+    "reply": "ask_details",
+    "must": [
+     "plataforma|vers[aã]o"
+    ],
+    "forbid": [
+     "Sorry about that"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Portuguese vague report: the fixed question is translated."
+  }
+ ]
+}

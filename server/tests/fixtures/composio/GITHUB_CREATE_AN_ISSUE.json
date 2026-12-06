@@ -1,0 +1,1256 @@
+{
+ "slug": "GITHUB_CREATE_AN_ISSUE",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "body": {
+    "type": "string",
+    "description": "The detailed textual contents of the new issue.",
+    "title": "Body",
+    "examples": [
+     "Detailed description of the bug with steps to reproduce.",
+     "I think adding a dark mode would improve user experience..."
+    ]
+   },
+   "repo": {
+    "type": "string",
+    "description": "The name of the repository, without the `.git` extension (case-insensitive). The repository must exist, be accessible, and have issues enabled.",
+    "title": "Repo",
+    "examples": [
+     "Spoon-Knife",
+     "linux"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "The GitHub account owner of the repository (case-insensitive). The repository must exist and be accessible to the authenticated user.",
+    "title": "Owner",
+    "examples": [
+     "octocat",
+     "torvalds"
+    ]
+   },
+   "title": {
+    "type": "string",
+    "description": "The title for the new issue.",
+    "title": "Title",
+    "examples": [
+     "Found a critical bug",
+     "Feature request: Add dark mode"
+    ]
+   },
+   "labels": {
+    "type": "array",
+    "description": "Array of label names to associate with this issue (generally case-insensitive). NOTE: Only users with push access can set labels; they are silently dropped otherwise. Pass an empty list to clear all labels.",
+    "title": "Labels",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "bug",
+      "critical"
+     ],
+     [
+      "enhancement",
+      "ui"
+     ],
+     [
+      "documentation"
+     ]
+    ]
+   },
+   "assignee": {
+    "type": "string",
+    "description": "Login for the user to whom this issue should be assigned. NOTE: Only users with push access can set the assignee; it is silently dropped otherwise. **This field is deprecated in favor of `assignees`.**",
+    "title": "Assignee",
+    "examples": [
+     "octocat",
+     "monalisa"
+    ]
+   },
+   "assignees": {
+    "type": "array",
+    "description": "GitHub login names for users to assign to this issue. NOTE: Only users with push access can set assignees; they are silently dropped otherwise.",
+    "title": "Assignees",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "octocat"
+     ],
+     [
+      "monalisa",
+      "hubot"
+     ]
+    ]
+   },
+   "milestone": {
+    "type": "string",
+    "description": "The ID of the milestone to associate this issue with (e.g., \"5\"). NOTE: Only users with push access can set the milestone; it is silently dropped otherwise.",
+    "title": "Milestone",
+    "examples": [
+     "1",
+     "5"
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo",
+   "title"
+  ],
+  "title": "CreateAnIssueRequest",
+  "description": "Request schema for creating a new issue in a GitHub repository."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/CreateAnIssueResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "CreateAnIssueResponseWrapper",
+  "$defs": {
+   "User": {
+    "type": "object",
+    "description": "GitHub user information.",
+    "title": "User",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "User ID.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the user.",
+      "title": "Url"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of user account (e.g., 'User', 'Organization').",
+      "title": "Type"
+     },
+     "login": {
+      "type": "string",
+      "description": "Username of the user.",
+      "title": "Login"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Global node ID for the user.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub profile URL for the user.",
+      "title": "Html Url"
+     },
+     "gists_url": {
+      "type": "string",
+      "description": "API URL template for the user's gists.",
+      "title": "Gists Url"
+     },
+     "repos_url": {
+      "type": "string",
+      "description": "API URL for the user's repositories.",
+      "title": "Repos Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "URL to the user's avatar image.",
+      "title": "Avatar Url"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL template for the user's events.",
+      "title": "Events Url"
+     },
+     "site_admin": {
+      "type": "boolean",
+      "description": "Whether the user is a GitHub site administrator.",
+      "title": "Site Admin"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "description": "Gravatar ID for the user.",
+      "title": "Gravatar Id"
+     },
+     "starred_url": {
+      "type": "string",
+      "description": "API URL template for repositories starred by the user.",
+      "title": "Starred Url"
+     },
+     "followers_url": {
+      "type": "string",
+      "description": "API URL for the user's followers.",
+      "title": "Followers Url"
+     },
+     "following_url": {
+      "type": "string",
+      "description": "API URL template for users this user is following.",
+      "title": "Following Url"
+     },
+     "user_view_type": {
+      "type": "string",
+      "description": "View type for the user.",
+      "title": "User View Type"
+     },
+     "organizations_url": {
+      "type": "string",
+      "description": "API URL for the user's organizations.",
+      "title": "Organizations Url"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "description": "API URL for the user's subscriptions.",
+      "title": "Subscriptions Url"
+     },
+     "received_events_url": {
+      "type": "string",
+      "description": "API URL for events received by the user.",
+      "title": "Received Events Url"
+     }
+    },
+    "required": [
+     "login",
+     "id",
+     "node_id",
+     "avatar_url",
+     "url",
+     "html_url",
+     "followers_url",
+     "following_url",
+     "gists_url",
+     "starred_url",
+     "subscriptions_url",
+     "organizations_url",
+     "repos_url",
+     "events_url",
+     "received_events_url",
+     "type",
+     "site_admin"
+    ]
+   },
+   "Label": {
+    "type": "object",
+    "description": "GitHub label information.",
+    "title": "Label",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Label ID.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the label.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the label.",
+      "title": "Name"
+     },
+     "color": {
+      "type": "string",
+      "description": "Hexadecimal color code for the label (without # prefix).",
+      "title": "Color"
+     },
+     "default": {
+      "type": "boolean",
+      "description": "Whether this is a default GitHub label.",
+      "title": "Default"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Global node ID for the label.",
+      "title": "Node Id"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the label.",
+      "title": "Description"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "url",
+     "name",
+     "color",
+     "default"
+    ]
+   },
+   "GitHubApp": {
+    "type": "object",
+    "description": "GitHub App information.",
+    "title": "GitHubApp",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the GitHub App.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the GitHub App.",
+      "title": "Name"
+     },
+     "slug": {
+      "type": "string",
+      "description": "URL-friendly name of the GitHub App.",
+      "title": "Slug"
+     },
+     "owner": {
+      "description": "Owner of the GitHub App.",
+      "title": "Owner",
+      "$ref": "#/$defs/User"
+     },
+     "events": {
+      "type": "array",
+      "description": "List of events the GitHub App is subscribed to.",
+      "title": "Events",
+      "items": {
+       "type": "string"
+      }
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier of the GitHub App.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "HTML URL of the GitHub App.",
+      "title": "Html Url"
+     },
+     "client_id": {
+      "type": "string",
+      "description": "OAuth client identifier.",
+      "title": "Client Id"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp when the GitHub App was created.",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp when the GitHub App was last updated.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the GitHub App.",
+      "title": "Description"
+     },
+     "permissions": {
+      "type": "object",
+      "description": "Permissions granted to the GitHub App.",
+      "title": "Permissions",
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "external_url": {
+      "type": "string",
+      "description": "External URL of the GitHub App.",
+      "title": "External Url"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "name",
+     "external_url",
+     "html_url",
+     "created_at",
+     "updated_at",
+     "permissions",
+     "events"
+    ]
+   },
+   "Milestone": {
+    "type": "object",
+    "description": "GitHub milestone information.",
+    "title": "Milestone",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Milestone ID.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the milestone.",
+      "title": "Url"
+     },
+     "state": {
+      "type": "string",
+      "description": "State of the milestone (e.g., 'open', 'closed').",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "Title of the milestone.",
+      "title": "Title"
+     },
+     "due_on": {
+      "type": "string",
+      "description": "Due date for the milestone (ISO 8601 format). Null if no due date.",
+      "title": "Due On"
+     },
+     "number": {
+      "type": "integer",
+      "description": "Milestone number.",
+      "title": "Number"
+     },
+     "creator": {
+      "description": "User who created the milestone.",
+      "title": "Creator",
+      "$ref": "#/$defs/User"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Global node ID for the milestone.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the milestone.",
+      "title": "Html Url"
+     },
+     "closed_at": {
+      "type": "string",
+      "description": "Timestamp when the milestone was closed (ISO 8601 format). Null if not closed.",
+      "title": "Closed At"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp when the milestone was created (ISO 8601 format).",
+      "title": "Created At"
+     },
+     "labels_url": {
+      "type": "string",
+      "description": "API URL for labels associated with the milestone.",
+      "title": "Labels Url"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp when the milestone was last updated (ISO 8601 format).",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the milestone.",
+      "title": "Description"
+     },
+     "open_issues": {
+      "type": "integer",
+      "description": "Number of open issues in this milestone.",
+      "title": "Open Issues"
+     },
+     "closed_issues": {
+      "type": "integer",
+      "description": "Number of closed issues in this milestone.",
+      "title": "Closed Issues"
+     }
+    },
+    "required": [
+     "url",
+     "html_url",
+     "labels_url",
+     "id",
+     "node_id",
+     "number",
+     "state",
+     "title",
+     "open_issues",
+     "closed_issues",
+     "created_at",
+     "updated_at"
+    ]
+   },
+   "Reactions": {
+    "type": "object",
+    "description": "Reaction counts for an issue.",
+    "title": "Reactions",
+    "properties": {
+     "+1": {
+      "type": "integer",
+      "description": "Count of thumbs up reactions.",
+      "title": "+1"
+     },
+     "-1": {
+      "type": "integer",
+      "description": "Count of thumbs down reactions.",
+      "title": " 1"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the issue's reactions.",
+      "title": "Url"
+     },
+     "eyes": {
+      "type": "integer",
+      "description": "Count of eyes reactions.",
+      "title": "Eyes"
+     },
+     "heart": {
+      "type": "integer",
+      "description": "Count of heart reactions.",
+      "title": "Heart"
+     },
+     "laugh": {
+      "type": "integer",
+      "description": "Count of laugh reactions.",
+      "title": "Laugh"
+     },
+     "hooray": {
+      "type": "integer",
+      "description": "Count of hooray/celebration reactions.",
+      "title": "Hooray"
+     },
+     "rocket": {
+      "type": "integer",
+      "description": "Count of rocket reactions.",
+      "title": "Rocket"
+     },
+     "confused": {
+      "type": "integer",
+      "description": "Count of confused reactions.",
+      "title": "Confused"
+     },
+     "total_count": {
+      "type": "integer",
+      "description": "Total count of all reactions.",
+      "title": "Total Count"
+     }
+    },
+    "required": [
+     "url",
+     "total_count",
+     "+1",
+     "-1",
+     "laugh",
+     "hooray",
+     "confused",
+     "heart",
+     "rocket",
+     "eyes"
+    ]
+   },
+   "Repository": {
+    "type": "object",
+    "description": "Repository information.",
+    "title": "Repository",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the repository.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the repository.",
+      "title": "Url"
+     },
+     "fork": {
+      "type": "boolean",
+      "description": "Whether the repository is a fork.",
+      "title": "Fork"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the repository.",
+      "title": "Name"
+     },
+     "size": {
+      "type": "integer",
+      "description": "Size of the repository in kilobytes.",
+      "title": "Size"
+     },
+     "forks": {
+      "type": "integer",
+      "description": "Fork count.",
+      "title": "Forks"
+     },
+     "owner": {
+      "description": "Owner of the repository.",
+      "title": "Owner",
+      "$ref": "#/$defs/User"
+     },
+     "topics": {
+      "type": "array",
+      "description": "Repository topics.",
+      "title": "Topics",
+      "items": {
+       "type": "string"
+      }
+     },
+     "git_url": {
+      "type": "string",
+      "description": "Git URL for the repository.",
+      "title": "Git Url"
+     },
+     "license": {
+      "type": "object",
+      "description": "Repository license information.",
+      "title": "License",
+      "additionalProperties": true
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier of the repository.",
+      "title": "Node Id"
+     },
+     "private": {
+      "type": "boolean",
+      "description": "Whether the repository is private.",
+      "title": "Private"
+     },
+     "ssh_url": {
+      "type": "string",
+      "description": "SSH URL for the repository.",
+      "title": "Ssh Url"
+     },
+     "svn_url": {
+      "type": "string",
+      "description": "SVN URL for the repository.",
+      "title": "Svn Url"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Whether repository is archived.",
+      "title": "Archived"
+     },
+     "disabled": {
+      "type": "boolean",
+      "description": "Whether repository is disabled.",
+      "title": "Disabled"
+     },
+     "has_wiki": {
+      "type": "boolean",
+      "description": "Whether wiki is enabled.",
+      "title": "Has Wiki"
+     },
+     "homepage": {
+      "type": "string",
+      "description": "Homepage URL for the repository.",
+      "title": "Homepage"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the repository.",
+      "title": "Html Url"
+     },
+     "keys_url": {
+      "type": "string",
+      "description": "URI template for deploy keys.",
+      "title": "Keys Url"
+     },
+     "language": {
+      "type": "string",
+      "description": "Primary programming language of the repository.",
+      "title": "Language"
+     },
+     "tags_url": {
+      "type": "string",
+      "description": "URI for tags endpoint.",
+      "title": "Tags Url"
+     },
+     "watchers": {
+      "type": "integer",
+      "description": "Watchers count.",
+      "title": "Watchers"
+     },
+     "blobs_url": {
+      "type": "string",
+      "description": "URI for git blobs endpoint.",
+      "title": "Blobs Url"
+     },
+     "clone_url": {
+      "type": "string",
+      "description": "Clone URL for the repository.",
+      "title": "Clone Url"
+     },
+     "forks_url": {
+      "type": "string",
+      "description": "URI for forks endpoint.",
+      "title": "Forks Url"
+     },
+     "full_name": {
+      "type": "string",
+      "description": "Full name of the repository in owner/name format.",
+      "title": "Full Name"
+     },
+     "has_pages": {
+      "type": "boolean",
+      "description": "Whether GitHub Pages is enabled.",
+      "title": "Has Pages"
+     },
+     "hooks_url": {
+      "type": "string",
+      "description": "URI for hooks endpoint.",
+      "title": "Hooks Url"
+     },
+     "pulls_url": {
+      "type": "string",
+      "description": "URI template for pull requests.",
+      "title": "Pulls Url"
+     },
+     "pushed_at": {
+      "type": "string",
+      "description": "Timestamp of the last push.",
+      "title": "Pushed At"
+     },
+     "teams_url": {
+      "type": "string",
+      "description": "URI for teams endpoint.",
+      "title": "Teams Url"
+     },
+     "trees_url": {
+      "type": "string",
+      "description": "URI template for git trees.",
+      "title": "Trees Url"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp when the repository was created.",
+      "title": "Created At"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "URI for events endpoint.",
+      "title": "Events Url"
+     },
+     "has_issues": {
+      "type": "boolean",
+      "description": "Whether issues are enabled.",
+      "title": "Has Issues"
+     },
+     "issues_url": {
+      "type": "string",
+      "description": "URI template for issues.",
+      "title": "Issues Url"
+     },
+     "labels_url": {
+      "type": "string",
+      "description": "URI template for labels.",
+      "title": "Labels Url"
+     },
+     "merges_url": {
+      "type": "string",
+      "description": "URI for merges endpoint.",
+      "title": "Merges Url"
+     },
+     "mirror_url": {
+      "type": "string",
+      "description": "Mirror URL if repository is a mirror.",
+      "title": "Mirror Url"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp when the repository was last updated.",
+      "title": "Updated At"
+     },
+     "visibility": {
+      "type": "string",
+      "description": "Repository visibility (public, private, or internal).",
+      "title": "Visibility"
+     },
+     "archive_url": {
+      "type": "string",
+      "description": "URI for archive downloads.",
+      "title": "Archive Url"
+     },
+     "commits_url": {
+      "type": "string",
+      "description": "URI for commits endpoint.",
+      "title": "Commits Url"
+     },
+     "compare_url": {
+      "type": "string",
+      "description": "URI for comparison endpoint.",
+      "title": "Compare Url"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the repository.",
+      "title": "Description"
+     },
+     "forks_count": {
+      "type": "integer",
+      "description": "Number of forks.",
+      "title": "Forks Count"
+     },
+     "is_template": {
+      "type": "boolean",
+      "description": "Whether repository is a template.",
+      "title": "Is Template"
+     },
+     "open_issues": {
+      "type": "integer",
+      "description": "Open issues count.",
+      "title": "Open Issues"
+     },
+     "permissions": {
+      "type": "object",
+      "description": "User permissions for the repository.",
+      "title": "Permissions",
+      "additionalProperties": {
+       "type": "boolean"
+      }
+     },
+     "branches_url": {
+      "type": "string",
+      "description": "URI for branches endpoint.",
+      "title": "Branches Url"
+     },
+     "comments_url": {
+      "type": "string",
+      "description": "URI for comments endpoint.",
+      "title": "Comments Url"
+     },
+     "contents_url": {
+      "type": "string",
+      "description": "URI for contents endpoint.",
+      "title": "Contents Url"
+     },
+     "git_refs_url": {
+      "type": "string",
+      "description": "URI for git refs endpoint.",
+      "title": "Git Refs Url"
+     },
+     "git_tags_url": {
+      "type": "string",
+      "description": "URI for git tags endpoint.",
+      "title": "Git Tags Url"
+     },
+     "has_projects": {
+      "type": "boolean",
+      "description": "Whether projects are enabled.",
+      "title": "Has Projects"
+     },
+     "releases_url": {
+      "type": "string",
+      "description": "URI template for releases.",
+      "title": "Releases Url"
+     },
+     "statuses_url": {
+      "type": "string",
+      "description": "URI template for commit statuses.",
+      "title": "Statuses Url"
+     },
+     "assignees_url": {
+      "type": "string",
+      "description": "URI for assignees endpoint.",
+      "title": "Assignees Url"
+     },
+     "downloads_url": {
+      "type": "string",
+      "description": "URI for downloads endpoint.",
+      "title": "Downloads Url"
+     },
+     "has_downloads": {
+      "type": "boolean",
+      "description": "Whether downloads are enabled.",
+      "title": "Has Downloads"
+     },
+     "languages_url": {
+      "type": "string",
+      "description": "URI for languages endpoint.",
+      "title": "Languages Url"
+     },
+     "network_count": {
+      "type": "integer",
+      "description": "Network count.",
+      "title": "Network Count"
+     },
+     "default_branch": {
+      "type": "string",
+      "description": "Default branch name.",
+      "title": "Default Branch"
+     },
+     "milestones_url": {
+      "type": "string",
+      "description": "URI template for milestones.",
+      "title": "Milestones Url"
+     },
+     "stargazers_url": {
+      "type": "string",
+      "description": "URI for stargazers endpoint.",
+      "title": "Stargazers Url"
+     },
+     "watchers_count": {
+      "type": "integer",
+      "description": "Number of watchers.",
+      "title": "Watchers Count"
+     },
+     "deployments_url": {
+      "type": "string",
+      "description": "URI for deployments endpoint.",
+      "title": "Deployments Url"
+     },
+     "git_commits_url": {
+      "type": "string",
+      "description": "URI for git commits endpoint.",
+      "title": "Git Commits Url"
+     },
+     "has_discussions": {
+      "type": "boolean",
+      "description": "Whether discussions are enabled.",
+      "title": "Has Discussions"
+     },
+     "subscribers_url": {
+      "type": "string",
+      "description": "URI for subscribers endpoint.",
+      "title": "Subscribers Url"
+     },
+     "allow_auto_merge": {
+      "type": "boolean",
+      "description": "Whether auto-merge is allowed.",
+      "title": "Allow Auto Merge"
+     },
+     "contributors_url": {
+      "type": "string",
+      "description": "URI for contributors endpoint.",
+      "title": "Contributors Url"
+     },
+     "issue_events_url": {
+      "type": "string",
+      "description": "URI template for issue events.",
+      "title": "Issue Events Url"
+     },
+     "stargazers_count": {
+      "type": "integer",
+      "description": "Number of stargazers.",
+      "title": "Stargazers Count"
+     },
+     "subscription_url": {
+      "type": "string",
+      "description": "URI for subscription endpoint.",
+      "title": "Subscription Url"
+     },
+     "temp_clone_token": {
+      "type": "string",
+      "description": "Temporary clone token.",
+      "title": "Temp Clone Token"
+     },
+     "collaborators_url": {
+      "type": "string",
+      "description": "URI for collaborators endpoint.",
+      "title": "Collaborators Url"
+     },
+     "issue_comment_url": {
+      "type": "string",
+      "description": "URI template for issue comments.",
+      "title": "Issue Comment Url"
+     },
+     "notifications_url": {
+      "type": "string",
+      "description": "URI template for notifications.",
+      "title": "Notifications Url"
+     },
+     "open_issues_count": {
+      "type": "integer",
+      "description": "Number of open issues.",
+      "title": "Open Issues Count"
+     },
+     "subscribers_count": {
+      "type": "integer",
+      "description": "Number of subscribers.",
+      "title": "Subscribers Count"
+     },
+     "allow_merge_commit": {
+      "type": "boolean",
+      "description": "Whether merge commits are allowed.",
+      "title": "Allow Merge Commit"
+     },
+     "allow_rebase_merge": {
+      "type": "boolean",
+      "description": "Whether rebase merging is allowed.",
+      "title": "Allow Rebase Merge"
+     },
+     "allow_squash_merge": {
+      "type": "boolean",
+      "description": "Whether squash merging is allowed.",
+      "title": "Allow Squash Merge"
+     },
+     "delete_branch_on_merge": {
+      "type": "boolean",
+      "description": "Whether to delete head branches after merge.",
+      "title": "Delete Branch On Merge"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "name",
+     "full_name",
+     "private",
+     "html_url",
+     "fork",
+     "url"
+    ]
+   },
+   "PullRequest": {
+    "type": "object",
+    "description": "Pull request reference for issues that are pull requests.",
+    "title": "PullRequest",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "API URL for the pull request.",
+      "title": "Url"
+     },
+     "diff_url": {
+      "type": "string",
+      "description": "URL for the pull request diff.",
+      "title": "Diff Url"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the pull request.",
+      "title": "Html Url"
+     },
+     "patch_url": {
+      "type": "string",
+      "description": "URL for the pull request patch.",
+      "title": "Patch Url"
+     }
+    }
+   },
+   "CreateAnIssueResponse": {
+    "type": "object",
+    "description": "Response schema for `CreateAnIssue`, containing the created issue's data.",
+    "title": "CreateAnIssueResponse",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the issue.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the issue.",
+      "title": "Url"
+     },
+     "body": {
+      "type": "string",
+      "description": "Body content of the issue in markdown format. Returns null if no body content.",
+      "title": "Body"
+     },
+     "type": {
+      "type": "string",
+      "description": "Issue type name if issue types are enabled for the repository.",
+      "title": "Type"
+     },
+     "user": {
+      "description": "User who created the issue.",
+      "title": "User",
+      "$ref": "#/$defs/User"
+     },
+     "draft": {
+      "type": "boolean",
+      "description": "Whether the issue is a draft. Only applicable to pull requests.",
+      "title": "Draft"
+     },
+     "state": {
+      "type": "string",
+      "description": "Current state of the issue (e.g., 'open', 'closed').",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "Title of the issue.",
+      "title": "Title"
+     },
+     "labels": {
+      "type": "array",
+      "description": "Array of labels associated with the issue.",
+      "title": "Labels",
+      "items": {
+       "$ref": "#/$defs/Label"
+      }
+     },
+     "locked": {
+      "type": "boolean",
+      "description": "Whether the issue is locked, preventing new comments.",
+      "title": "Locked"
+     },
+     "number": {
+      "type": "integer",
+      "description": "Issue number within the repository.",
+      "title": "Number"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Global node ID used in GraphQL API.",
+      "title": "Node Id"
+     },
+     "assignee": {
+      "description": "User assigned to the issue. Null if no assignee. Has the same structure as the user object.",
+      "title": "Assignee",
+      "$ref": "#/$defs/User"
+     },
+     "comments": {
+      "type": "integer",
+      "description": "Number of comments on the issue.",
+      "title": "Comments"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for viewing the issue.",
+      "title": "Html Url"
+     },
+     "assignees": {
+      "type": "array",
+      "description": "Array of users assigned to the issue.",
+      "title": "Assignees",
+      "items": {
+       "$ref": "#/$defs/User"
+      }
+     },
+     "body_html": {
+      "type": "string",
+      "description": "HTML-rendered representation of the body. Only included when using application/vnd.github.html+json or application/vnd.github.full+json media types.",
+      "title": "Body Html"
+     },
+     "body_text": {
+      "type": "string",
+      "description": "Text-only representation of the body. Only included when using application/vnd.github.text+json or application/vnd.github.full+json media types.",
+      "title": "Body Text"
+     },
+     "closed_at": {
+      "type": "string",
+      "description": "Timestamp when the issue was closed (ISO 8601 format in UTC). Null if still open.",
+      "title": "Closed At"
+     },
+     "closed_by": {
+      "description": "User who closed the issue. Null if still open. Same structure as user object.",
+      "title": "Closed By",
+      "$ref": "#/$defs/User"
+     },
+     "milestone": {
+      "description": "Milestone associated with the issue. Null if no milestone.",
+      "title": "Milestone",
+      "$ref": "#/$defs/Milestone"
+     },
+     "reactions": {
+      "description": "Reactions to the issue.",
+      "title": "Reactions",
+      "$ref": "#/$defs/Reactions"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp when the issue was created (ISO 8601 format in UTC).",
+      "title": "Created At"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL for the issue's events.",
+      "title": "Events Url"
+     },
+     "labels_url": {
+      "type": "string",
+      "description": "API URL for the issue's labels with optional name filter.",
+      "title": "Labels Url"
+     },
+     "repository": {
+      "description": "Repository object containing the issue. May be included in some contexts.",
+      "title": "Repository",
+      "$ref": "#/$defs/Repository"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp when the issue was last updated (ISO 8601 format in UTC).",
+      "title": "Updated At"
+     },
+     "comments_url": {
+      "type": "string",
+      "description": "API URL for the issue's comments.",
+      "title": "Comments Url"
+     },
+     "pull_request": {
+      "description": "Present if the issue is a pull request.",
+      "title": "Pull Request",
+      "$ref": "#/$defs/PullRequest"
+     },
+     "state_reason": {
+      "type": "string",
+      "description": "Reason for the current state (e.g., 'completed', 'reopened', 'not_planned').",
+      "title": "State Reason"
+     },
+     "timeline_url": {
+      "type": "string",
+      "description": "API URL for the issue's timeline events.",
+      "title": "Timeline Url"
+     },
+     "repository_url": {
+      "type": "string",
+      "description": "API URL of the repository containing this issue.",
+      "title": "Repository Url"
+     },
+     "active_lock_reason": {
+      "type": "string",
+      "description": "Reason why the issue was locked (e.g., 'resolved', 'off-topic', 'too heated', 'spam'). Null if not locked.",
+      "title": "Active Lock Reason"
+     },
+     "author_association": {
+      "type": "string",
+      "description": "Association between the issue author and the repository. Values: 'COLLABORATOR', 'CONTRIBUTOR', 'FIRST_TIMER', 'FIRST_TIME_CONTRIBUTOR', 'MANNEQUIN', 'MEMBER', 'NONE', 'OWNER'.",
+      "title": "Author Association"
+     },
+     "performed_via_github_app": {
+      "description": "GitHub App that performed the action. Null if not performed by an app.",
+      "title": "Performed Via Github App",
+      "$ref": "#/$defs/GitHubApp"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "url",
+     "repository_url",
+     "labels_url",
+     "comments_url",
+     "events_url",
+     "html_url",
+     "number",
+     "state",
+     "title",
+     "labels",
+     "assignees",
+     "locked",
+     "comments",
+     "created_at",
+     "updated_at",
+     "author_association"
+    ]
+   }
+  }
+ }
+}

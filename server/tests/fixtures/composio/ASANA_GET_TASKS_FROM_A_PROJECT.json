@@ -1,0 +1,323 @@
+{
+ "slug": "ASANA_GET_TASKS_FROM_A_PROJECT",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_01",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "limit": {
+    "type": "integer",
+    "description": "Maximum number of tasks to return per page. Defaults to 100 to enable pagination and avoid API errors on large projects.",
+    "title": "Limit",
+    "default": 100,
+    "minimum": 1,
+    "maximum": 100
+   },
+   "offset": {
+    "type": "string",
+    "description": "Opaque pagination token from a previous response's 'next_page.offset' field. Must be passed exactly as received without any modification or truncation. If omitted or empty, returns the first page. Tokens expire after some time.",
+    "title": "Offset"
+   },
+   "opt_fields": {
+    "type": "array",
+    "description": "Optional fields for a detailed task representation (e.g., 'assignee', 'due_on'), as tasks are compact by default. Refer to Asana API docs for all field names.",
+    "title": "Opt Fields",
+    "items": {
+     "type": "string",
+     "title": "OptFieldsEnm0",
+     "enum": [
+      "actual_time_minutes",
+      "approval_status",
+      "assignee",
+      "assignee.name",
+      "assignee_section",
+      "assignee_section.name",
+      "assignee_status",
+      "completed",
+      "completed_at",
+      "completed_by",
+      "completed_by.name",
+      "created_at",
+      "created_by",
+      "custom_fields",
+      "custom_fields.asana_created_field",
+      "custom_fields.created_by",
+      "custom_fields.created_by.name",
+      "custom_fields.currency_code",
+      "custom_fields.custom_label",
+      "custom_fields.custom_label_position",
+      "custom_fields.date_value",
+      "custom_fields.date_value.date",
+      "custom_fields.date_value.date_time",
+      "custom_fields.description",
+      "custom_fields.display_value",
+      "custom_fields.enabled",
+      "custom_fields.enum_options",
+      "custom_fields.enum_options.color",
+      "custom_fields.enum_options.enabled",
+      "custom_fields.enum_options.name",
+      "custom_fields.enum_value",
+      "custom_fields.enum_value.color",
+      "custom_fields.enum_value.enabled",
+      "custom_fields.enum_value.name",
+      "custom_fields.format",
+      "custom_fields.has_notifications_enabled",
+      "custom_fields.id_prefix",
+      "custom_fields.is_formula_field",
+      "custom_fields.is_global_to_workspace",
+      "custom_fields.is_value_read_only",
+      "custom_fields.multi_enum_values",
+      "custom_fields.multi_enum_values.color",
+      "custom_fields.multi_enum_values.enabled",
+      "custom_fields.multi_enum_values.name",
+      "custom_fields.name",
+      "custom_fields.number_value",
+      "custom_fields.people_value",
+      "custom_fields.people_value.name",
+      "custom_fields.precision",
+      "custom_fields.representation_type",
+      "custom_fields.resource_subtype",
+      "custom_fields.text_value",
+      "custom_fields.type",
+      "dependencies",
+      "dependents",
+      "due_at",
+      "due_on",
+      "external",
+      "external.data",
+      "followers",
+      "followers.name",
+      "hearted",
+      "hearts",
+      "hearts.user",
+      "hearts.user.name",
+      "html_notes",
+      "is_rendered_as_separator",
+      "liked",
+      "likes",
+      "likes.user",
+      "likes.user.name",
+      "memberships",
+      "memberships.project",
+      "memberships.project.name",
+      "memberships.section",
+      "memberships.section.name",
+      "modified_at",
+      "name",
+      "gid",
+      "notes",
+      "num_hearts",
+      "num_likes",
+      "num_subtasks",
+      "offset",
+      "parent",
+      "parent.created_by",
+      "parent.name",
+      "parent.resource_subtype",
+      "path",
+      "permalink_url",
+      "projects",
+      "projects.name",
+      "resource_subtype",
+      "start_at",
+      "start_on",
+      "tags",
+      "tags.name",
+      "uri",
+      "workspace",
+      "workspace.name"
+     ]
+    },
+    "examples": [
+     "assignee",
+     "due_on",
+     "name",
+     "completed_at",
+     "custom_fields.name"
+    ]
+   },
+   "opt_pretty": {
+    "type": "boolean",
+    "description": "If true, returns human-readable JSON; useful for debugging but increases response size.",
+    "title": "Opt Pretty"
+   },
+   "project_gid": {
+    "type": "string",
+    "description": "Globally unique identifier (GID) of the project.",
+    "title": "Project Gid",
+    "examples": [
+     "1202702190178032"
+    ]
+   },
+   "completed_since": {
+    "type": "string",
+    "description": "Filters tasks: returns incomplete tasks or those completed after the specified ISO 8601 date-time (e.g., '2023-10-26T10:00:00Z') or 'now'. If omitted or empty, no completion filter is applied.",
+    "title": "Completed Since",
+    "examples": [
+     "2023-10-26T10:00:00.000Z",
+     "now"
+    ]
+   }
+  },
+  "required": [
+   "project_gid"
+  ],
+  "title": "GetTasksFromAProjectRequest",
+  "description": "Request schema for `GetTasksFromAProject`"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetTasksFromAProjectResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetTasksFromAProjectResponseWrapper",
+  "$defs": {
+   "Datum": {
+    "type": "object",
+    "title": "Datum",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "The globally unique identifier (GID) of the task.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the task.",
+      "title": "Name",
+      "examples": [
+       "Bug Task"
+      ]
+     },
+     "created_by": {
+      "description": "Details of the user who created the task. This is an \"Opt-In\" field, meaning it must be explicitly requested using the 'opt_fields' query parameter (e.g., by including 'created_by' or 'created_by.name') to be present in the response.",
+      "title": "Created By",
+      "$ref": "#/$defs/CreatedBy"
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource, typically 'task'.",
+      "title": "Resource Type",
+      "examples": [
+       "task"
+      ]
+     },
+     "resource_subtype": {
+      "description": "The subtype of this resource (e.g., 'default_task', 'milestone'). Different subtypes retain many of the same fields and behavior but may render differently in Asana or represent resources with different semantic meaning. The resource_subtype 'milestone' represents a single moment in time and cannot have a start_date.",
+      "title": "Resource Subtype",
+      "examples": [
+       "default_task"
+      ],
+      "$ref": "#/$defs/ResourceSubtype"
+     }
+    }
+   },
+   "NextPage": {
+    "type": "object",
+    "title": "NextPage",
+    "properties": {
+     "uri": {
+      "type": "string",
+      "description": "A full URI with query parameters for the next page of results.",
+      "title": "Uri",
+      "minLength": 1,
+      "format": "uri",
+      "examples": [
+       "https://app.asana.com/api/1.0/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      ]
+     },
+     "path": {
+      "type": "string",
+      "description": "A relative URI path with query parameters for the next page of results.",
+      "title": "Path",
+      "examples": [
+       "/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      ]
+     },
+     "offset": {
+      "type": "string",
+      "description": "An opaque offset token for fetching the next page of results.",
+      "title": "Offset",
+      "examples": [
+       "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9"
+      ]
+     }
+    }
+   },
+   "CreatedBy": {
+    "type": "object",
+    "title": "CreatedBy",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "The globally unique identifier (GID) of the user.",
+      "title": "Gid",
+      "examples": [
+       "1111"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The resource type, typically 'user'.",
+      "title": "Resource Type",
+      "examples": [
+       "user"
+      ]
+     }
+    }
+   },
+   "ResourceSubtype": {
+    "type": "string",
+    "title": "ResourceSubtype",
+    "enum": [
+     "default_task",
+     "milestone",
+     "section",
+     "approval"
+    ]
+   },
+   "GetTasksFromAProjectResponse": {
+    "type": "object",
+    "description": "Response schema for `GetTasksFromAProject`",
+    "title": "GetTasksFromAProjectResponse",
+    "properties": {
+     "data": {
+      "type": "array",
+      "description": "A list of task objects found within the project.",
+      "title": "Data",
+      "items": {
+       "$ref": "#/$defs/Datum"
+      }
+     },
+     "next_page": {
+      "description": "Pagination information for retrieving the next set of results. This field is present only if a 'limit' was specified in the request and more results are available. It includes an 'offset' token, a relative 'path', and a full 'uri' for the next page. If no more pages are available, this field will be null. Offset tokens have a limited lifespan.",
+      "title": "Next Page",
+      "$ref": "#/$defs/NextPage"
+     }
+    }
+   }
+  }
+ }
+}

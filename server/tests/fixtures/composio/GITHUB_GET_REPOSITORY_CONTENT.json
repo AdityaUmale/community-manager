@@ -1,0 +1,221 @@
+{
+ "slug": "GITHUB_GET_REPOSITORY_CONTENT",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "ref": {
+    "type": "string",
+    "description": "The name of the commit, branch, or tag to read from. Use this parameter to specify which branch (e.g., 'feat/godlocal-dev', 'main', 'develop'), tag (e.g., 'v1.2.0'), or commit SHA you want to access. If not provided, the repository's default branch will be used. Note: Branch names should be passed here, NOT in the path parameter.",
+    "title": "Ref",
+    "examples": [
+     "main",
+     "feat/godlocal-dev",
+     "develop",
+     "v1.2.0",
+     "c8bca7c6a66f490c70b29cf3ac3d64070049ea73"
+    ]
+   },
+   "path": {
+    "type": "string",
+    "description": "Required. Path to file or directory in the repository. Empty string ('') retrieves root directory contents. Leading slashes auto-stripped. CRITICAL: Do NOT pass branch names here (e.g., 'feat/godlocal-dev', 'main'). Branch names belong in the `ref` parameter. Path should be file/directory path only (e.g., 'src/main.js', 'README.md'), NOT prefixed with branch name (use 'src/main.js' not 'main/src/main.js'). File paths must include extension (e.g., 'README.md', not 'README'). For common files (README, LICENSE, CHANGELOG) without extensions, action auto-tries common extensions (.md, .txt, .rst). Paths are case-sensitive. On 404 errors, list parent directory to verify exact path/casing.",
+    "title": "Path",
+    "examples": [
+     "README.md",
+     "src/main.js",
+     "docs",
+     ""
+    ]
+   },
+   "repo": {
+    "type": "string",
+    "description": "Required. The name of the repository, without the `.git` extension. This name is not case sensitive.",
+    "title": "Repo",
+    "examples": [
+     "Spoon-Knife"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "Required. The account owner of the repository. This name is not case sensitive. Can also accept full repository path in format 'owner/repo' - the repo part will be extracted automatically.",
+    "title": "Owner",
+    "examples": [
+     "octocat",
+     "octocat/Hello-World"
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo",
+   "path"
+  ],
+  "title": "GetRepositoryContentRequest",
+  "description": "Request schema for retrieving content from a GitHub repository."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetRepositoryContentResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetRepositoryContentResponseWrapper",
+  "$defs": {
+   "ContentItem": {
+    "type": "object",
+    "description": "Represents a single content item (file, directory, symlink, or submodule) in a GitHub repository.",
+    "title": "ContentItem",
+    "properties": {
+     "sha": {
+      "type": "string",
+      "description": "SHA hash identifier of the content. For submodules, identifies a specific commit within the submodule repository",
+      "title": "Sha"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for this content",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the file or directory",
+      "title": "Name"
+     },
+     "path": {
+      "type": "string",
+      "description": "Full path of the file or directory within the repository",
+      "title": "Path"
+     },
+     "size": {
+      "type": "integer",
+      "description": "Size of the content in bytes. For directories and submodules, typically 0",
+      "title": "Size"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of content. Possible values: 'file', 'dir', 'symlink', 'submodule'",
+      "title": "Type"
+     },
+     "_links": {
+      "description": "Object containing related resource links",
+      "title": " Links",
+      "$ref": "#/$defs/ContentLinks"
+     },
+     "target": {
+      "type": "string",
+      "description": "Target path of the symlink. Only present for type='symlink'",
+      "title": "Target"
+     },
+     "content": {
+      "type": "string",
+      "description": "Base64-encoded file content. Only present for type='file'. For files between 1-100 MB, this will be an empty string when using object media type",
+      "title": "Content"
+     },
+     "git_url": {
+      "type": "string",
+      "description": "Git API URL. Returns null for submodules not hosted on github.com",
+      "title": "Git Url"
+     },
+     "encoding": {
+      "type": "string",
+      "description": "Encoding type of the content. Only present for type='file'. Typically 'base64'. For files between 1-100 MB, this will be 'none' when using object media type",
+      "title": "Encoding"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web interface URL. Returns null for submodules not hosted on github.com",
+      "title": "Html Url"
+     },
+     "download_url": {
+      "type": "string",
+      "description": "Direct download URL. Returns null for directories and submodules",
+      "title": "Download Url"
+     },
+     "submodule_git_url": {
+      "type": "string",
+      "description": "Git URL of the submodule repository. Only present for type='submodule'",
+      "title": "Submodule Git Url"
+     }
+    },
+    "required": [
+     "type",
+     "name",
+     "path",
+     "sha",
+     "size",
+     "url",
+     "_links"
+    ]
+   },
+   "ContentLinks": {
+    "type": "object",
+    "description": "Links object containing related resource URLs.",
+    "title": "ContentLinks",
+    "properties": {
+     "git": {
+      "type": "string",
+      "description": "Git API URL. Returns null for submodules not hosted on github.com",
+      "title": "Git"
+     },
+     "html": {
+      "type": "string",
+      "description": "GitHub web interface URL. Returns null for submodules not hosted on github.com",
+      "title": "Html"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for this content",
+      "title": "Self"
+     }
+    },
+    "required": [
+     "self"
+    ]
+   },
+   "GetRepositoryContentResponse": {
+    "type": "object",
+    "description": "Response schema for `GetRepositoryContent`.\n\nReturns a single ContentItem for files/symlinks/submodules, or a list of ContentItems for directories.",
+    "title": "GetRepositoryContentResponse",
+    "properties": {
+     "content": {
+      "description": "Single object for files/symlinks/submodules, or array of objects for directories",
+      "anyOf": [
+       {
+        "$ref": "#/$defs/ContentItem"
+       },
+       {
+        "type": "array",
+        "items": {
+         "$ref": "#/$defs/ContentItem"
+        }
+       }
+      ],
+      "title": "Content"
+     }
+    },
+    "required": [
+     "content"
+    ]
+   }
+  }
+ }
+}

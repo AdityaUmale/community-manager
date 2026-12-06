@@ -1,0 +1,382 @@
+{
+ "slug": "GITLAB_CREATE_PROJECT_ISSUE",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "type": "string",
+    "description": "The global ID or URL-encoded path of the project (e.g., '12345', 'my-group/my-project', or 'my-group%2Fmy-project').",
+    "title": "Id",
+    "examples": [
+     "12345",
+     "my-group/my-project",
+     "my-group%2Fmy-project"
+    ]
+   },
+   "iid": {
+    "type": "integer",
+    "description": "The internal ID of the project’s issue (requires administrator or project owner rights).",
+    "title": "Iid"
+   },
+   "title": {
+    "type": "string",
+    "description": "The title of an issue.",
+    "title": "Title",
+    "examples": [
+     "Issue with authentication"
+    ]
+   },
+   "labels": {
+    "type": "string",
+    "description": "Comma-separated label names to assign to the new issue. If a label does not already exist, this creates a new project label and assigns it to the issue.",
+    "title": "Labels",
+    "examples": [
+     "bug,critical"
+    ]
+   },
+   "weight": {
+    "type": "integer",
+    "description": "The weight of the issue. Valid values are greater than or equal to 0. Premium and Ultimate only.",
+    "title": "Weight",
+    "examples": [
+     5
+    ]
+   },
+   "epic_id": {
+    "type": "integer",
+    "description": "ID of the epic to add the issue to. Valid values are greater than or equal to 0. Premium and Ultimate only.",
+    "title": "Epic Id",
+    "examples": [
+     42
+    ]
+   },
+   "due_date": {
+    "type": "string",
+    "description": "The due date. Date time string in the format `YYYY-MM-DD`, for example `2016-03-11`.",
+    "title": "Due Date",
+    "examples": [
+     "2016-03-11"
+    ]
+   },
+   "epic_iid": {
+    "type": "integer",
+    "description": "IID of the epic to add the issue to. Valid values are greater than or equal to 0. (deprecated, scheduled for removal in API version 5). Premium and Ultimate only.",
+    "title": "Epic Iid",
+    "examples": [
+     5
+    ]
+   },
+   "created_at": {
+    "type": "string",
+    "description": "When the issue was created. Date time string, ISO 8601 formatted, for example `2016-03-11T03:45:40Z`. Requires administrator or project/group owner rights.",
+    "title": "Created At",
+    "examples": [
+     "2016-03-11T03:45:40Z"
+    ]
+   },
+   "issue_type": {
+    "type": "string",
+    "description": "The type of issue. One of `issue`, `incident`, `test_case` or `task`. Default is `issue`.",
+    "title": "Issue Type",
+    "default": "issue",
+    "enum": [
+     "issue",
+     "incident",
+     "test_case",
+     "task"
+    ]
+   },
+   "assignee_id": {
+    "type": "integer",
+    "description": "The ID of the user to assign the issue to. Only appears on GitLab Free.",
+    "title": "Assignee Id",
+    "examples": [
+     1
+    ]
+   },
+   "description": {
+    "type": "string",
+    "description": "The description of an issue. Limited to 1,048,576 characters.",
+    "title": "Description",
+    "examples": [
+     "This is a bug report."
+    ]
+   },
+   "assignee_ids": {
+    "type": "array",
+    "description": "The IDs of the users to assign the issue to. Premium and Ultimate only.",
+    "title": "Assignee Ids",
+    "items": {
+     "type": "integer"
+    },
+    "examples": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "confidential": {
+    "type": "boolean",
+    "description": "Set an issue to be confidential. Default is false.",
+    "title": "Confidential",
+    "default": false
+   },
+   "milestone_id": {
+    "type": "integer",
+    "description": "The global ID of a milestone to assign issue. To find the `milestone_id` associated with a milestone, view an issue with the milestone assigned and use the API to retrieve the issue’s details.",
+    "title": "Milestone Id"
+   },
+   "discussion_to_resolve": {
+    "type": "string",
+    "description": "The ID of a discussion to resolve. This fills out the issue with a default description and mark the discussion as resolved. Use in combination with `merge_request_to_resolve_discussions_of`.",
+    "title": "Discussion To Resolve"
+   },
+   "merge_request_to_resolve_discussions_of": {
+    "type": "integer",
+    "description": "The IID of a merge request in which to resolve all issues. This fills out the issue with a default description and mark all discussions as resolved. When passing a description or title, these values take precedence over the default values.",
+    "title": "Merge Request To Resolve Discussions Of"
+   }
+  },
+  "required": [
+   "id",
+   "title"
+  ],
+  "title": "CreateProjectIssueRequest"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/CreateProjectIssueResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "CreateProjectIssueResponseWrapper",
+  "$defs": {
+   "CreateProjectIssueResponse": {
+    "type": "object",
+    "title": "CreateProjectIssueResponse",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "The ID of the issue.",
+      "title": "Id"
+     },
+     "iid": {
+      "type": "integer",
+      "description": "The internal ID of the issue.",
+      "title": "Iid"
+     },
+     "epic": {
+      "type": "object",
+      "description": "Epic associated with the issue.",
+      "title": "Epic",
+      "additionalProperties": true
+     },
+     "type": {
+      "type": "string",
+      "description": "The type of the issue.",
+      "title": "Type"
+     },
+     "state": {
+      "type": "string",
+      "description": "The state of the issue (e.g., opened, closed).",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "The title of the issue.",
+      "title": "Title"
+     },
+     "_links": {
+      "type": "object",
+      "description": "Links related to the issue.",
+      "title": " Links",
+      "additionalProperties": true
+     },
+     "author": {
+      "type": "object",
+      "description": "The author of the issue.",
+      "title": "Author",
+      "additionalProperties": true
+     },
+     "labels": {
+      "type": "array",
+      "description": "List of labels assigned to the issue.",
+      "title": "Labels",
+      "items": {
+       "type": "string"
+      }
+     },
+     "weight": {
+      "type": "integer",
+      "description": "Weight of the issue.",
+      "title": "Weight"
+     },
+     "upvotes": {
+      "type": "integer",
+      "description": "Number of upvotes.",
+      "title": "Upvotes"
+     },
+     "web_url": {
+      "type": "string",
+      "description": "URL of the issue.",
+      "title": "Web Url"
+     },
+     "assignee": {
+      "type": "object",
+      "description": "The assignee of the issue (deprecated).",
+      "title": "Assignee",
+      "additionalProperties": true
+     },
+     "due_date": {
+      "type": "string",
+      "description": "Due date of the issue.",
+      "title": "Due Date"
+     },
+     "severity": {
+      "type": "string",
+      "description": "Severity of the issue.",
+      "title": "Severity"
+     },
+     "assignees": {
+      "type": "array",
+      "description": "List of assignees.",
+      "title": "Assignees",
+      "items": {
+       "type": "object",
+       "additionalProperties": true
+      }
+     },
+     "closed_at": {
+      "type": "string",
+      "description": "Timestamp of when the issue was closed.",
+      "title": "Closed At"
+     },
+     "closed_by": {
+      "type": "object",
+      "description": "User who closed the issue.",
+      "title": "Closed By",
+      "additionalProperties": true
+     },
+     "downvotes": {
+      "type": "integer",
+      "description": "Number of downvotes.",
+      "title": "Downvotes"
+     },
+     "milestone": {
+      "type": "object",
+      "description": "Milestone assigned to the issue.",
+      "title": "Milestone",
+      "additionalProperties": true
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp of when the issue was created.",
+      "title": "Created At"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "The ID of the project the issue belongs to.",
+      "title": "Project Id"
+     },
+     "references": {
+      "type": "object",
+      "description": "References related to the issue.",
+      "title": "References",
+      "additionalProperties": true
+     },
+     "subscribed": {
+      "type": "boolean",
+      "description": "Indicates if the user is subscribed to the issue.",
+      "title": "Subscribed"
+     },
+     "time_stats": {
+      "type": "object",
+      "description": "Time tracking statistics for the issue.",
+      "title": "Time Stats",
+      "additionalProperties": true
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp of when the issue was last updated.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "The description of the issue.",
+      "title": "Description"
+     },
+     "health_status": {
+      "type": "string",
+      "description": "Health status of the issue.",
+      "title": "Health Status"
+     },
+     "user_notes_count": {
+      "type": "integer",
+      "description": "Number of user notes on the issue.",
+      "title": "User Notes Count"
+     },
+     "discussion_locked": {
+      "type": "boolean",
+      "description": "Indicates if discussion on the issue is locked.",
+      "title": "Discussion Locked"
+     },
+     "merge_requests_count": {
+      "type": "integer",
+      "description": "Number of merge requests related to the issue.",
+      "title": "Merge Requests Count"
+     },
+     "task_completion_status": {
+      "type": "object",
+      "description": "Task completion status.",
+      "title": "Task Completion Status",
+      "additionalProperties": true
+     }
+    },
+    "required": [
+     "project_id",
+     "id",
+     "iid",
+     "title",
+     "state",
+     "assignees",
+     "type",
+     "labels",
+     "upvotes",
+     "downvotes",
+     "merge_requests_count",
+     "author",
+     "created_at",
+     "updated_at",
+     "subscribed",
+     "user_notes_count",
+     "web_url",
+     "references",
+     "time_stats",
+     "_links",
+     "task_completion_status"
+    ]
+   }
+  }
+ }
+}

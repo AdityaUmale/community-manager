@@ -1,0 +1,145 @@
+{
+ "slug": "JIRA_GET_PROJECT",
+ "fetchedAt": "2026-11-27",
+ "version": "20261120_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "expand": {
+    "type": "string",
+    "description": "Use expand to include additional information about project in the response. Available options: description, issueTypes, lead, projectKeys, issueTypeHierarchy.",
+    "title": "Expand",
+    "examples": [
+     "description,lead",
+     "issueTypes"
+    ]
+   },
+   "properties": {
+    "type": "string",
+    "description": "A comma-separated list of project properties to return for the project. Maximum 100 keys can be specified.",
+    "title": "Properties",
+    "examples": [
+     "key1,key2"
+    ]
+   },
+   "project_id_or_key": {
+    "type": "string",
+    "description": "The project ID (numeric) or project key (e.g., 'PROJ') of the project to retrieve. Prefer the numeric ID for durable references, as project keys are mutable and can be renamed.",
+    "title": "Project Id Or Key",
+    "examples": [
+     "PROJ",
+     "10000"
+    ]
+   }
+  },
+  "required": [
+   "project_id_or_key"
+  ],
+  "title": "GetProjectRequest",
+  "description": "Parameters to retrieve a Jira project."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetProjectResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetProjectResponseWrapper",
+  "$defs": {
+   "GetProjectResponse": {
+    "type": "object",
+    "description": "Response containing the Jira project details.",
+    "title": "GetProjectResponse",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The ID of the project.",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "description": "The key of the project.",
+      "title": "Key"
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the project.",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "The URL of the project details.",
+      "title": "Self"
+     },
+     "style": {
+      "type": "string",
+      "description": "The style of the project.",
+      "title": "Style"
+     },
+     "isPrivate": {
+      "type": "boolean",
+      "description": "Whether the project is private.",
+      "title": "Is Private"
+     },
+     "properties": {
+      "type": "object",
+      "description": "Map of project properties.",
+      "title": "Properties",
+      "additionalProperties": true
+     },
+     "simplified": {
+      "type": "boolean",
+      "description": "Whether the project is simplified.",
+      "title": "Simplified"
+     },
+     "description": {
+      "type": "string",
+      "description": "A brief description of the project.",
+      "title": "Description"
+     },
+     "emailAddress": {
+      "type": "string",
+      "description": "The email address for the project.",
+      "title": "Email Address"
+     },
+     "projectTypeKey": {
+      "type": "string",
+      "description": "The project type of the project.",
+      "title": "Project Type Key"
+     },
+     "additional_properties": {
+      "type": "object",
+      "description": "Additional properties returned by the API that are not explicitly defined in the schema. This may include fields like lead, components, issueTypes, versions, roles, avatarUrls, expand, assigneeType, entityId, and uuid.",
+      "title": "Additional Properties",
+      "additionalProperties": true
+     }
+    },
+    "required": [
+     "id",
+     "key",
+     "name",
+     "self",
+     "projectTypeKey"
+    ]
+   }
+  }
+ }
+}

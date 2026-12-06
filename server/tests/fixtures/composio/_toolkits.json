@@ -1,0 +1,127 @@
+{
+ "fetchedAt": "2026-11-27",
+ "toolkits": {
+  "linear": {
+   "slug": "linear",
+   "name": "Linear",
+   "baseUrl": "https://api.linear.app",
+   "composioManagedAuthSchemes": [
+    "OAUTH2"
+   ],
+   "oauthScopes": "read,write,issues:create,comments:create",
+   "connectFields": [
+    {
+     "mode": "OAUTH2",
+     "required": []
+    },
+    {
+     "mode": "API_KEY",
+     "required": [
+      "generic_api_key"
+     ]
+    }
+   ]
+  },
+  "github": {
+   "slug": "github",
+   "name": "GitHub",
+   "baseUrl": "https://api.github.com",
+   "composioManagedAuthSchemes": [
+    "OAUTH2"
+   ],
+   "oauthScopes": "repo,user,gist,notifications,project,workflow,codespace",
+   "connectFields": [
+    {
+     "mode": "OAUTH2",
+     "required": []
+    }
+   ]
+  },
+  "jira": {
+   "slug": "jira",
+   "name": "Jira",
+   "baseUrl": "https://{{subdomain}}.atlassian.net",
+   "composioManagedAuthSchemes": [
+    "OAUTH2"
+   ],
+   "oauthScopes": "read:jira-work,write:jira-work,manage:jira-project,manage:jira-configuration,read:jira-user,manage:jira-webhook,manage:jira-data-provider,read:servicedesk-request,manage:servicedesk-customer,write:servicedesk-request,read:servicemanagement-insight-objects,offline_access,read:sprint:jira-software,write:sprint:jira-software,read:board-scope:jira-software,write:board-scope:jira-software,read:project:jira,read:issue-type-scheme:jira",
+   "connectFields": [
+    {
+     "mode": "OAUTH2",
+     "required": [
+      "subdomain"
+     ]
+    },
+    {
+     "mode": "API_KEY",
+     "required": [
+      "subdomain"
+     ]
+    },
+    {
+     "mode": "S2S_OAUTH2",
+     "required": [
+      "subdomain"
+     ]
+    }
+   ]
+  },
+  "gitlab": {
+   "slug": "gitlab",
+   "name": "GitLab",
+   "baseUrl": "https://gitlab.com/api/v4",
+   "composioManagedAuthSchemes": [
+    "OAUTH2"
+   ],
+   "oauthScopes": "api,read_api,read_user,read_repository,write_repository,profile,email",
+   "connectFields": [
+    {
+     "mode": "OAUTH2",
+     "required": []
+    },
+    {
+     "mode": "API_KEY",
+     "required": [
+      "generic_api_key"
+     ]
+    }
+   ]
+  },
+  "asana": {
+   "slug": "asana",
+   "name": "Asana",
+   "baseUrl": "https://app.asana.com/api/1.0",
+   "composioManagedAuthSchemes": [
+    "OAUTH2"
+   ],
+   "oauthScopes": "",
+   "connectFields": [
+    {
+     "mode": "OAUTH2",
+     "required": []
+    }
+   ]
+  },
+  "clickup": {
+   "slug": "clickup",
+   "name": "ClickUp",
+   "baseUrl": "https://api.clickup.com/api/v2",
+   "composioManagedAuthSchemes": [
+    "OAUTH2"
+   ],
+   "oauthScopes": "",
+   "connectFields": [
+    {
+     "mode": "OAUTH2",
+     "required": []
+    },
+    {
+     "mode": "API_KEY",
+     "required": [
+      "generic_api_key"
+     ]
+    }
+   ]
+  }
+ }
+}

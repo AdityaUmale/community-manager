@@ -1,0 +1,166 @@
+{
+ "slug": "GITLAB_GET_PROJECTS",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "page": {
+    "type": "integer",
+    "description": "Page number for pagination. Iterate incrementally until an empty result is returned to retrieve a complete project inventory.",
+    "title": "Page",
+    "minimum": 1
+   },
+   "sort": {
+    "type": "string",
+    "description": "Return projects sorted in 'asc' or 'desc' order. Default is 'desc'.",
+    "title": "Sort",
+    "enum": [
+     "asc",
+     "desc"
+    ]
+   },
+   "owned": {
+    "type": "boolean",
+    "description": "Limit by projects explicitly owned by the current user.",
+    "title": "Owned"
+   },
+   "search": {
+    "type": "string",
+    "description": "Return list of projects matching search criteria (case-insensitive substring).",
+    "title": "Search"
+   },
+   "simple": {
+    "type": "boolean",
+    "description": "Return only limited fields for each project.",
+    "title": "Simple"
+   },
+   "starred": {
+    "type": "boolean",
+    "description": "Limit by projects starred by the current user.",
+    "title": "Starred"
+   },
+   "archived": {
+    "type": "boolean",
+    "description": "Limit by archived status.",
+    "title": "Archived"
+   },
+   "id_after": {
+    "type": "integer",
+    "description": "Limit results to projects with IDs greater than the specified ID.",
+    "title": "Id After",
+    "minimum": 1
+   },
+   "order_by": {
+    "type": "string",
+    "description": "Return projects ordered by this field. Default is 'created_at'.",
+    "title": "Order By",
+    "enum": [
+     "id",
+     "name",
+     "path",
+     "created_at",
+     "updated_at",
+     "star_count",
+     "last_activity_at"
+    ]
+   },
+   "per_page": {
+    "type": "integer",
+    "description": "Number of items per page (1-100).",
+    "title": "Per Page",
+    "minimum": 1,
+    "maximum": 100
+   },
+   "id_before": {
+    "type": "integer",
+    "description": "Limit results to projects with IDs less than the specified ID.",
+    "title": "Id Before",
+    "minimum": 1
+   },
+   "membership": {
+    "type": "boolean",
+    "description": "Limit by projects that the current user is a member of.",
+    "title": "Membership"
+   },
+   "statistics": {
+    "type": "boolean",
+    "description": "Include project statistics. Available to Reporter role and above.",
+    "title": "Statistics"
+   },
+   "visibility": {
+    "type": "string",
+    "description": "Limit by project visibility.",
+    "title": "Visibility",
+    "enum": [
+     "private",
+     "internal",
+     "public"
+    ]
+   },
+   "min_access_level": {
+    "type": "integer",
+    "description": "Limit by current user minimal role (access_level).",
+    "title": "Min Access Level",
+    "minimum": 0
+   },
+   "with_issues_enabled": {
+    "type": "boolean",
+    "description": "Limit by enabled issues feature.",
+    "title": "With Issues Enabled"
+   },
+   "with_custom_attributes": {
+    "type": "boolean",
+    "description": "Include custom attributes in response (admin only).",
+    "title": "With Custom Attributes"
+   },
+   "with_programming_language": {
+    "type": "string",
+    "description": "Limit by projects which use the given programming language.",
+    "title": "With Programming Language"
+   },
+   "with_merge_requests_enabled": {
+    "type": "boolean",
+    "description": "Limit by enabled merge requests feature.",
+    "title": "With Merge Requests Enabled"
+   }
+  },
+  "title": "GetProjectsRequest"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetProjectsResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetProjectsResponseWrapper",
+  "$defs": {
+   "GetProjectsResponse": {
+    "type": "array",
+    "title": "GetProjectsResponse",
+    "items": {
+     "type": "object",
+     "additionalProperties": true
+    }
+   }
+  }
+ }
+}

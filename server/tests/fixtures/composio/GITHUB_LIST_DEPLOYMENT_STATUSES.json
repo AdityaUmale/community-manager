@@ -1,0 +1,420 @@
+{
+ "slug": "GITHUB_LIST_DEPLOYMENT_STATUSES",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "page": {
+    "type": "integer",
+    "description": "Page number of the results to fetch.",
+    "title": "Page",
+    "default": 1
+   },
+   "repo": {
+    "type": "string",
+    "description": "The name of the repository without the `.git` extension. The name is not case sensitive. ",
+    "title": "Repo",
+    "examples": [
+     "Spoon-Knife"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "The account owner of the repository. The name is not case sensitive.",
+    "title": "Owner",
+    "examples": [
+     "octocat"
+    ]
+   },
+   "per_page": {
+    "type": "integer",
+    "description": "Number of results per page (maximum 100).",
+    "title": "Per Page",
+    "default": 30
+   },
+   "deployment_id": {
+    "type": "integer",
+    "description": "The unique identifier of the deployment for which statuses are being requested.",
+    "title": "Deployment Id",
+    "examples": [
+     42
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo",
+   "deployment_id"
+  ],
+  "title": "ListDeploymentStatusesRequest",
+  "description": "Request schema for retrieving the list of statuses for a specific deployment."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/ListDeploymentStatusesResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "ListDeploymentStatusesResponseWrapper",
+  "$defs": {
+   "GitHubApp": {
+    "type": "object",
+    "description": "GitHub App object representing an app integration.",
+    "title": "GitHubApp",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the GitHub app.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the GitHub app.",
+      "title": "Name"
+     },
+     "slug": {
+      "type": "string",
+      "description": "The slug name of the GitHub app.",
+      "title": "Slug"
+     },
+     "owner": {
+      "description": "Owner of the GitHub app (Simple User or Enterprise).",
+      "title": "Owner"
+     },
+     "events": {
+      "type": "array",
+      "description": "The list of events for the GitHub app.",
+      "title": "Events",
+      "items": {
+       "type": "string"
+      }
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier for the GitHub app.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "HTML URL for the GitHub app.",
+      "title": "Html Url"
+     },
+     "client_id": {
+      "type": "string",
+      "description": "Client ID of the GitHub app.",
+      "title": "Client Id"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "The date and time the GitHub app was created (ISO 8601 format).",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "The date and time the GitHub app was last updated (ISO 8601 format).",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the GitHub app.",
+      "title": "Description"
+     },
+     "permissions": {
+      "description": "The set of permissions for the GitHub app.",
+      "title": "Permissions"
+     },
+     "external_url": {
+      "type": "string",
+      "description": "External URL for the GitHub app.",
+      "title": "External Url"
+     },
+     "installations_count": {
+      "type": "integer",
+      "description": "The number of installations associated with the GitHub app.",
+      "title": "Installations Count"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "owner",
+     "name",
+     "external_url",
+     "html_url",
+     "created_at",
+     "updated_at",
+     "permissions",
+     "events"
+    ]
+   },
+   "SimpleUser": {
+    "type": "object",
+    "description": "Simple user object representing a GitHub user.",
+    "title": "SimpleUser",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the user.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the user.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the user.",
+      "title": "Name"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of the user account (e.g., User, Organization).",
+      "title": "Type"
+     },
+     "email": {
+      "type": "string",
+      "description": "Email address of the user.",
+      "title": "Email"
+     },
+     "login": {
+      "type": "string",
+      "description": "Login username of the user.",
+      "title": "Login"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier for the user.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub profile URL for the user.",
+      "title": "Html Url"
+     },
+     "gists_url": {
+      "type": "string",
+      "description": "API URL template for the user's gists.",
+      "title": "Gists Url"
+     },
+     "repos_url": {
+      "type": "string",
+      "description": "API URL for the user's repositories.",
+      "title": "Repos Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "URL to the user's avatar image.",
+      "title": "Avatar Url"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL template for the user's events.",
+      "title": "Events Url"
+     },
+     "site_admin": {
+      "type": "boolean",
+      "description": "Whether the user is a GitHub site administrator.",
+      "title": "Site Admin"
+     },
+     "starred_at": {
+      "type": "string",
+      "description": "Timestamp when the user starred something.",
+      "title": "Starred At"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "description": "Gravatar ID of the user.",
+      "title": "Gravatar Id"
+     },
+     "starred_url": {
+      "type": "string",
+      "description": "API URL template for the user's starred repositories.",
+      "title": "Starred Url"
+     },
+     "followers_url": {
+      "type": "string",
+      "description": "API URL for the user's followers.",
+      "title": "Followers Url"
+     },
+     "following_url": {
+      "type": "string",
+      "description": "API URL template for the user's following.",
+      "title": "Following Url"
+     },
+     "user_view_type": {
+      "type": "string",
+      "description": "View type preference for the user.",
+      "title": "User View Type"
+     },
+     "organizations_url": {
+      "type": "string",
+      "description": "API URL for the user's organizations.",
+      "title": "Organizations Url"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "description": "API URL for the user's subscriptions.",
+      "title": "Subscriptions Url"
+     },
+     "received_events_url": {
+      "type": "string",
+      "description": "API URL for the user's received events.",
+      "title": "Received Events Url"
+     }
+    },
+    "required": [
+     "login",
+     "id",
+     "node_id",
+     "avatar_url",
+     "url",
+     "html_url",
+     "followers_url",
+     "following_url",
+     "gists_url",
+     "starred_url",
+     "subscriptions_url",
+     "organizations_url",
+     "repos_url",
+     "events_url",
+     "received_events_url",
+     "type",
+     "site_admin"
+    ]
+   },
+   "DeploymentStatus": {
+    "type": "object",
+    "description": "Deployment status object representing the state of a deployment.",
+    "title": "DeploymentStatus",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the deployment status.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for this deployment status.",
+      "title": "Url"
+     },
+     "state": {
+      "type": "string",
+      "description": "The state of the deployment status. Can be: error, failure, inactive, pending, success, queued, or in_progress.",
+      "title": "State"
+     },
+     "creator": {
+      "description": "Simple user object representing the user who created the status.",
+      "title": "Creator",
+      "$ref": "#/$defs/SimpleUser"
+     },
+     "log_url": {
+      "type": "string",
+      "description": "The URL to view the full output from the deployment.",
+      "title": "Log Url"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier for the deployment status.",
+      "title": "Node Id"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "The date and time the deployment status was created (ISO 8601 format).",
+      "title": "Created At"
+     },
+     "target_url": {
+      "type": "string",
+      "description": "The target URL to associate with this status. This URL should contain output to keep the user updated while the task is running or serve as historical information for what happened in the deployment.",
+      "title": "Target Url"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "The date and time the deployment status was last updated (ISO 8601 format).",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "A short description of the status (max 140 characters).",
+      "title": "Description"
+     },
+     "environment": {
+      "type": "string",
+      "description": "The environment of the deployment that this status is for.",
+      "title": "Environment"
+     },
+     "deployment_url": {
+      "type": "string",
+      "description": "API URL for the associated deployment.",
+      "title": "Deployment Url"
+     },
+     "repository_url": {
+      "type": "string",
+      "description": "API URL for the repository.",
+      "title": "Repository Url"
+     },
+     "environment_url": {
+      "type": "string",
+      "description": "The URL for accessing the deployment environment.",
+      "title": "Environment Url"
+     },
+     "performed_via_github_app": {
+      "description": "GitHub App that created this deployment status.",
+      "title": "Performed Via Github App",
+      "$ref": "#/$defs/GitHubApp"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "state",
+     "creator",
+     "description",
+     "target_url",
+     "created_at",
+     "updated_at",
+     "deployment_url",
+     "repository_url",
+     "url"
+    ]
+   },
+   "ListDeploymentStatusesResponse": {
+    "type": "object",
+    "description": "Response schema for `ListDeploymentStatuses`, containing the deployment statuses.",
+    "title": "ListDeploymentStatusesResponse",
+    "properties": {
+     "deployment_statuses": {
+      "type": "array",
+      "description": "List of deployment statuses for the specified deployment.",
+      "title": "Deployment Statuses",
+      "items": {
+       "$ref": "#/$defs/DeploymentStatus"
+      }
+     }
+    },
+    "required": [
+     "deployment_statuses"
+    ]
+   }
+  }
+ }
+}

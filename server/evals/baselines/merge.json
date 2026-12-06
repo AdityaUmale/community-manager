@@ -1,0 +1,22 @@
+{
+  "suite": "merge",
+  "model": "claude-haiku-5-5",
+  "at": "2026-10-12T18:29:51.463Z",
+  "metrics": [
+    {
+      "name": "wrong merges per 20 merges",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 1
+      },
+      "unit": "count"
+    },
+    {
+      "name": "duplicate recall",
+      "value": 65.9090909090909,
+      "bar": null,
+      "unit": "%"
+    }
+  ]
+}

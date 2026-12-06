@@ -1,0 +1,1724 @@
+{
+ "slug": "ASANA_GET_A_TASK",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_01",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "task_gid": {
+    "type": "string",
+    "description": "Globally unique identifier (GID) of the task.",
+    "title": "Task Gid",
+    "examples": [
+     "1202179584851234",
+     "9876543210987654"
+    ]
+   },
+   "opt_fields": {
+    "type": "array",
+    "description": "Array of field names to include in the response for more detailed data beyond the default compact representation. Only specific field paths listed in the OptFieldsEnm0 enum are supported (not arbitrary nested paths). Examples of valid fields: assignee, due_on, name, notes, custom_fields.name, followers.name, parent.name.",
+    "title": "Opt Fields",
+    "items": {
+     "type": "string",
+     "title": "OptFieldsEnm0",
+     "enum": [
+      "actual_time_minutes",
+      "approval_status",
+      "assignee",
+      "gid",
+      "resource_type",
+      "assignee.name",
+      "assignee_section",
+      "assignee_section.name",
+      "assignee_status",
+      "completed",
+      "completed_at",
+      "completed_by",
+      "completed_by.name",
+      "created_at",
+      "created_by",
+      "created_by.gid",
+      "created_by.name",
+      "created_by.resource_type",
+      "custom_fields",
+      "custom_fields.asana_created_field",
+      "custom_fields.created_by",
+      "custom_fields.created_by.name",
+      "custom_fields.currency_code",
+      "custom_fields.custom_label",
+      "custom_fields.custom_label_position",
+      "custom_fields.date_value",
+      "custom_fields.date_value.date",
+      "custom_fields.date_value.date_time",
+      "custom_fields.description",
+      "custom_fields.display_value",
+      "custom_fields.enabled",
+      "custom_fields.enum_options",
+      "custom_fields.enum_options.color",
+      "custom_fields.enum_options.enabled",
+      "custom_fields.enum_options.name",
+      "custom_fields.enum_value",
+      "custom_fields.enum_value.color",
+      "custom_fields.enum_value.enabled",
+      "custom_fields.enum_value.name",
+      "custom_fields.format",
+      "custom_fields.has_notifications_enabled",
+      "custom_fields.id_prefix",
+      "custom_fields.is_formula_field",
+      "custom_fields.is_global_to_workspace",
+      "custom_fields.is_value_read_only",
+      "custom_fields.multi_enum_values",
+      "custom_fields.multi_enum_values.color",
+      "custom_fields.multi_enum_values.enabled",
+      "custom_fields.multi_enum_values.name",
+      "custom_fields.name",
+      "custom_fields.number_value",
+      "custom_fields.people_value",
+      "custom_fields.people_value.name",
+      "custom_fields.precision",
+      "custom_fields.representation_type",
+      "custom_fields.resource_subtype",
+      "custom_fields.text_value",
+      "custom_fields.type",
+      "dependencies",
+      "dependents",
+      "due_at",
+      "due_on",
+      "external",
+      "external.data",
+      "followers",
+      "followers.name",
+      "hearted",
+      "hearts",
+      "hearts.user",
+      "hearts.user.name",
+      "html_notes",
+      "is_rendered_as_separator",
+      "liked",
+      "likes",
+      "likes.user",
+      "likes.user.name",
+      "memberships",
+      "memberships.project",
+      "memberships.project.name",
+      "memberships.section",
+      "memberships.section.name",
+      "modified_at",
+      "name",
+      "notes",
+      "num_hearts",
+      "num_likes",
+      "num_subtasks",
+      "parent",
+      "parent.created_by",
+      "parent.name",
+      "parent.resource_subtype",
+      "permalink_url",
+      "projects",
+      "projects.name",
+      "resource_subtype",
+      "start_at",
+      "start_on",
+      "tags",
+      "tags.name",
+      "workspace",
+      "workspace.name"
+     ]
+    },
+    "examples": [
+     [
+      "assignee",
+      "due_on"
+     ],
+     [
+      "name",
+      "notes"
+     ],
+     [
+      "custom_fields.name",
+      "followers.name"
+     ]
+    ]
+   },
+   "opt_pretty": {
+    "type": "boolean",
+    "description": "If true, formats JSON response with indentation for readability; for debugging, as it increases response size/time.",
+    "title": "Opt Pretty"
+   }
+  },
+  "required": [
+   "task_gid"
+  ],
+  "title": "GetATaskRequest",
+  "description": "Request schema for retrieving a specific task by its GID.",
+  "additionalProperties": true
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetATaskResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetATaskResponseWrapper",
+  "$defs": {
+   "Tag": {
+    "type": "object",
+    "title": "Tag",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the tag. This is generally a short sentence fragment that fits on a line in the UI for maximum readability. However, it can be longer.",
+      "title": "Name",
+      "examples": [
+       "Stuff to buy"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "tag"
+      ]
+     }
+    }
+   },
+   "Data": {
+    "type": "object",
+    "title": "Data",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the task.",
+      "title": "Name",
+      "examples": [
+       "Bug Task"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags associated with this task. To change tags, use `addTag` and `removeTag` actions.",
+      "title": "Tags",
+      "items": {
+       "$ref": "#/$defs/Tag"
+      },
+      "examples": [
+       [
+        {
+         "gid": "59746",
+         "name": "Grade A"
+        }
+       ]
+      ]
+     },
+     "liked": {
+      "type": "boolean",
+      "description": "True if the task is liked by the authorized user, false if not.",
+      "title": "Liked",
+      "examples": [
+       true
+      ]
+     },
+     "likes": {
+      "type": "array",
+      "description": "Array of users who have liked this task.",
+      "title": "Likes",
+      "items": {
+       "$ref": "#/$defs/Like"
+      }
+     },
+     "notes": {
+      "type": "string",
+      "description": "Free-form textual information associated with the task (i.e. its description).",
+      "title": "Notes",
+      "examples": [
+       "Mittens really likes the stuff from Humboldt."
+      ]
+     },
+     "due_at": {
+      "type": "string",
+      "description": "The UTC date and time on which this task is due (e.g., '2019-09-15T02:06:58.147Z'). Null if no due time. Do not use with `due_on`.",
+      "title": "Due At",
+      "format": "date-time",
+      "examples": [
+       "2019-09-15T02:06:58.147Z"
+      ]
+     },
+     "due_on": {
+      "type": "string",
+      "description": "The localized date on which this task is due (e.g., '2019-09-15'). Null if no due date. Do not use with `due_at`.",
+      "title": "Due On",
+      "format": "date",
+      "examples": [
+       "2019-09-15"
+      ]
+     },
+     "hearts": {
+      "type": "array",
+      "description": "*Deprecated - please use `likes` instead*. Array of users who have hearted this task.",
+      "title": "Hearts",
+      "items": {
+       "$ref": "#/$defs/Heart"
+      }
+     },
+     "parent": {
+      "description": "The parent task, if this task is a subtask. Null if not a subtask.",
+      "title": "Parent",
+      "$ref": "#/$defs/Parent"
+     },
+     "hearted": {
+      "type": "boolean",
+      "description": "*Deprecated - please use `liked` instead*. True if the task is hearted by the authorized user, false if not.",
+      "title": "Hearted",
+      "examples": [
+       true
+      ]
+     },
+     "assignee": {
+      "description": "The user to whom this task is assigned. Null if unassigned.",
+      "title": "Assignee",
+      "$ref": "#/$defs/Assignee"
+     },
+     "external": {
+      "description": "*OAuth Required*. *Conditional*. Contains app-specific metadata. Returned only if external values are set or included via Opt In. Allows storing a `gid` for retrieval and a `data` blob (string). Requires OAuth. Use `external:custom_gid` to reference. See Asana's Custom External Data documentation.",
+      "title": "External",
+      "examples": [
+       {
+        "gid": "my_gid",
+        "data": "A blob of information"
+       }
+      ],
+      "$ref": "#/$defs/External"
+     },
+     "projects": {
+      "type": "array",
+      "description": "*Create-only.* Array of projects this task is associated with. Used at task creation to add to multiple projects. Modify post-creation using `addProject` and `removeProject` actions.",
+      "title": "Projects",
+      "items": {
+       "$ref": "#/$defs/Project"
+      }
+     },
+     "start_at": {
+      "type": "string",
+      "description": "UTC date and time on which work begins for the task. Null if no start time. Use ISO 8601 format (e.g., '2019-09-14T02:06:58.147Z'). Do not use with `start_on`. `due_at` must be present when setting/unsetting `start_at`.",
+      "title": "Start At",
+      "format": "date-time",
+      "examples": [
+       "2019-09-14T02:06:58.147Z"
+      ]
+     },
+     "start_on": {
+      "type": "string",
+      "description": "Localized date on which work begins for the task. Null if no start date. Use YYYY-MM-DD format (e.g., '2019-09-14'). Do not use with `start_at`. `due_on` or `due_at` must be present when setting/unsetting `start_on`.",
+      "title": "Start On",
+      "format": "date",
+      "examples": [
+       "2019-09-14"
+      ]
+     },
+     "completed": {
+      "type": "boolean",
+      "description": "True if the task is currently marked complete, false if not.",
+      "title": "Completed",
+      "examples": [
+       false
+      ]
+     },
+     "followers": {
+      "type": "array",
+      "description": "Array of users following this task.",
+      "title": "Followers",
+      "items": {
+       "$ref": "#/$defs/Follower"
+      }
+     },
+     "num_likes": {
+      "type": "integer",
+      "description": "The number of users who have liked this task.",
+      "title": "Num Likes",
+      "examples": [
+       5
+      ]
+     },
+     "workspace": {
+      "description": "The workspace this task belongs to.",
+      "title": "Workspace",
+      "$ref": "#/$defs/Workspace"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "The UTC timestamp when this task was created.",
+      "title": "Created At",
+      "format": "date-time",
+      "examples": [
+       "2012-02-22T02:06:58.147Z"
+      ]
+     },
+     "created_by": {
+      "description": "[Opt In](https://raw.githubusercontent.com). The user who created this task. A *user* object represents an account in Asana that can be given access to various workspaces, projects, and tasks.",
+      "title": "Created By",
+      "$ref": "#/$defs/CreatedBy"
+     },
+     "dependents": {
+      "type": "array",
+      "description": "[Opt In](https://raw.githubusercontent.com). Array of resources (tasks) that depend on this task. Objects contain only the `gid` of the dependent.",
+      "title": "Dependents",
+      "items": {
+       "$ref": "#/$defs/Dependent"
+      }
+     },
+     "html_notes": {
+      "type": "string",
+      "description": "[Opt In](https://raw.githubusercontent.com). The task's notes with HTML formatting.",
+      "title": "Html Notes",
+      "examples": [
+       "<body>Mittens <em>really</em> likes the stuff from Humboldt.</body>"
+      ]
+     },
+     "num_hearts": {
+      "type": "integer",
+      "description": "*Deprecated - please use `num_likes` instead*. The number of users who have hearted this task.",
+      "title": "Num Hearts",
+      "examples": [
+       5
+      ]
+     },
+     "memberships": {
+      "type": "array",
+      "description": "*Create-only*. Array of projects this task is associated with and the section it is in. Used at task creation to add to sections. Modify post-creation via `addProject`/`removeProject` endpoints.",
+      "title": "Memberships",
+      "items": {
+       "$ref": "#/$defs/Membership"
+      }
+     },
+     "modified_at": {
+      "type": "string",
+      "description": "The UTC timestamp of the last modification to the task. Changes include new stories, trashed stories/attachments, assignment changes, custom field updates, trashing the task, or updates to `completed`, `name`, `due_date`, `description`, `attachments`, `items`, `schedule_status`. Moving to new containers or adding comments (stories they generate DO affect it) do NOT change `modified_at`.",
+      "title": "Modified At",
+      "format": "date-time",
+      "examples": [
+       "2012-02-22T02:06:58.147Z"
+      ]
+     },
+     "completed_at": {
+      "type": "string",
+      "description": "The UTC timestamp when the task was completed, or null if incomplete.",
+      "title": "Completed At",
+      "format": "date-time",
+      "examples": [
+       "2012-02-22T02:06:58.147Z"
+      ]
+     },
+     "completed_by": {
+      "description": "The user who completed the task. This is null if the task is not completed.",
+      "title": "Completed By",
+      "$ref": "#/$defs/CompletedBy"
+     },
+     "dependencies": {
+      "type": "array",
+      "description": "[Opt In](https://raw.githubusercontent.com). Array of resources (tasks) that this task depends on. Objects contain only the `gid` of the dependency.",
+      "title": "Dependencies",
+      "items": {
+       "$ref": "#/$defs/Dependency"
+      }
+     },
+     "num_subtasks": {
+      "type": "integer",
+      "description": "[Opt In](https://raw.githubusercontent.com). The number of subtasks on this task.",
+      "title": "Num Subtasks",
+      "examples": [
+       3
+      ]
+     },
+     "custom_fields": {
+      "type": "array",
+      "description": "Array of custom field values applied to the task. Each object includes properties like `enum_value` for enum types, `text_value` for text, etc. The `gid` of each custom field value is identical to the `gid` of the custom field definition, allowing metadata lookup via `/custom_fields/{custom_field_gid}`.",
+      "title": "Custom Fields",
+      "items": {
+       "$ref": "#/$defs/CustomField"
+      }
+     },
+     "permalink_url": {
+      "type": "string",
+      "description": "A URL that points directly to the task within Asana.",
+      "title": "Permalink Url",
+      "examples": [
+       "https://app.asana.com/0/resource/123456789/list"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "task"
+      ]
+     },
+     "approval_status": {
+      "description": "*Conditional* Reflects the approval status of this task (e.g., `pending`, `approved`, `rejected`). This field is linked with `completed`: `pending` means incomplete, while `approved`, `rejected`, and `changes_requested` mean complete. Setting `completed` to true sets this to `approved`.",
+      "title": "Approval Status",
+      "examples": [
+       "pending"
+      ],
+      "$ref": "#/$defs/ApprovalStatus"
+     },
+     "assignee_status": {
+      "description": "*Deprecated* Scheduling status of this task for its assignee (e.g., `today`, `upcoming`, `later`). Can only be set if assignee is not null. Setting to \"inbox\" or \"upcoming\" places it at the top of the section, others at the bottom.",
+      "title": "Assignee Status",
+      "examples": [
+       "upcoming"
+      ],
+      "$ref": "#/$defs/AssigneeStatus"
+     },
+     "assignee_section": {
+      "description": "The section in the assignee's 'My Tasks' list where this task is located. Null if unassigned or not in a specific 'My Tasks' section.",
+      "title": "Assignee Section",
+      "$ref": "#/$defs/AssigneeSection"
+     },
+     "resource_subtype": {
+      "description": "The subtype of this resource (e.g., `default_task`, `milestone`, `section`, `approval`). Different subtypes may have different rendering or semantic meaning in Asana. Milestones, for example, represent a single moment in time and cannot have a start_date.",
+      "title": "Resource Subtype",
+      "examples": [
+       "default_task"
+      ],
+      "$ref": "#/$defs/ResourceSubtype"
+     },
+     "actual_time_minutes": {
+      "type": "number",
+      "description": "This value represents the sum of all Time Tracking entries in the Actual Time field on a given Task, in minutes. It is represented as a nullable long value.",
+      "title": "Actual Time Minutes",
+      "examples": [
+       200,
+       120.5
+      ]
+     },
+     "is_rendered_as_separator": {
+      "type": "boolean",
+      "description": "[Opt In](https://raw.githubusercontent.com). True if the task is rendered as a visual separator in some contexts (e.g., subtasks appearing like sections).",
+      "title": "Is Rendered As Separator",
+      "examples": [
+       false
+      ]
+     }
+    }
+   },
+   "Like": {
+    "type": "object",
+    "title": "Like",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the object, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "user": {
+      "description": "The user who liked the task.",
+      "title": "User",
+      "$ref": "#/$defs/User"
+     }
+    }
+   },
+   "Type": {
+    "type": "string",
+    "title": "Type",
+    "enum": [
+     "text",
+     "multi_enum",
+     "number",
+     "date",
+     "people"
+    ]
+   },
+   "User": {
+    "type": "object",
+    "title": "User",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "*Read-only except when same user as requester*. The user’s name.",
+      "title": "Name",
+      "examples": [
+       "Greg Sanchez"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "user"
+      ]
+     }
+    }
+   },
+   "Heart": {
+    "type": "object",
+    "title": "Heart",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the object, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "user": {
+      "description": "The user who hearted the task.",
+      "title": "User",
+      "$ref": "#/$defs/User"
+     }
+    }
+   },
+   "Model": {
+    "type": "object",
+    "title": "Model",
+    "properties": {
+     "data": {
+      "description": "The task object containing its details.",
+      "title": "Data",
+      "$ref": "#/$defs/Data"
+     }
+    }
+   },
+   "Format": {
+    "type": "string",
+    "title": "Format",
+    "enum": [
+     "currency",
+     "identifier",
+     "percentage",
+     "custom",
+     "duration",
+     "none"
+    ]
+   },
+   "Parent": {
+    "type": "object",
+    "title": "Parent",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the task.",
+      "title": "Name",
+      "examples": [
+       "Bug Task"
+      ]
+     },
+     "created_by": {
+      "description": "[Opt In](https://raw.githubusercontent.com). The user who created this parent task. A *user* object represents an account in Asana.",
+      "title": "Created By",
+      "$ref": "#/$defs/CreatedBy2"
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "task"
+      ]
+     },
+     "resource_subtype": {
+      "description": "The subtype of this resource. Different subtypes retain many of the same fields and behavior, but may render differently in Asana or represent resources with different semantic meaning (e.g., `default_task`, `milestone`). The `milestone` subtype cannot have a start_date.",
+      "title": "Resource Subtype",
+      "examples": [
+       "default_task"
+      ],
+      "$ref": "#/$defs/ResourceSubtype2"
+     }
+    }
+   },
+   "Project": {
+    "type": "object",
+    "title": "Project",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the project. This is generally a short sentence fragment that fits on a line in the UI for maximum readability. However, it can be longer.",
+      "title": "Name",
+      "examples": [
+       "Stuff to buy"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "project"
+      ]
+     }
+    }
+   },
+   "Section": {
+    "type": "object",
+    "title": "Section",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the section (i.e. the text displayed as the section header).",
+      "title": "Name",
+      "examples": [
+       "Next Actions"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "section"
+      ]
+     }
+    }
+   },
+   "Assignee": {
+    "type": "object",
+    "title": "Assignee",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "*Read-only except when same user as requester*. The user’s name.",
+      "title": "Name",
+      "examples": [
+       "Greg Sanchez"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "user"
+      ]
+     }
+    }
+   },
+   "External": {
+    "type": "object",
+    "title": "External",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the external data attachment.",
+      "title": "Gid",
+      "examples": [
+       "1234"
+      ]
+     },
+     "data": {
+      "type": "string",
+      "description": "A string of app-specific metadata associated with the task.",
+      "title": "Data",
+      "examples": [
+       "A blob of information."
+      ]
+     }
+    }
+   },
+   "Follower": {
+    "type": "object",
+    "title": "Follower",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "*Read-only except when same user as requester*. The user’s name.",
+      "title": "Name",
+      "examples": [
+       "Greg Sanchez"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "user"
+      ]
+     }
+    }
+   },
+   "CreatedBy": {
+    "type": "object",
+    "title": "CreatedBy",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource.",
+      "title": "Gid",
+      "examples": [
+       "1111"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The type of resource.",
+      "title": "Resource Type",
+      "examples": [
+       "user"
+      ]
+     }
+    }
+   },
+   "DateValue": {
+    "type": "object",
+    "title": "DateValue",
+    "properties": {
+     "date": {
+      "type": "string",
+      "description": "A string representing the date in YYYY-MM-DD format.",
+      "title": "Date",
+      "examples": [
+       "2024-08-23"
+      ]
+     },
+     "date_time": {
+      "type": "string",
+      "description": "A string representing the date and time in ISO 8601 format (UTC). If no time value is selected, this will be `null`.",
+      "title": "Date Time",
+      "examples": [
+       "2024-08-23T22:00:00.000Z"
+      ]
+     }
+    }
+   },
+   "Dependent": {
+    "type": "object",
+    "title": "Dependent",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "task"
+      ]
+     }
+    }
+   },
+   "EnumValue": {
+    "type": "object",
+    "title": "EnumValue",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the enum option.",
+      "title": "Name",
+      "examples": [
+       "Low"
+      ]
+     },
+     "color": {
+      "type": "string",
+      "description": "The color of the enum option. Defaults to ‘none’.",
+      "title": "Color",
+      "examples": [
+       "blue"
+      ]
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether or not the enum option is a selectable value for the custom field.",
+      "title": "Enabled",
+      "examples": [
+       true
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "enum_option"
+      ]
+     }
+    }
+   },
+   "Workspace": {
+    "type": "object",
+    "title": "Workspace",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the workspace.",
+      "title": "Name",
+      "examples": [
+       "My Company Workspace"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "workspace"
+      ]
+     }
+    }
+   },
+   "CreatedBy1": {
+    "type": "object",
+    "title": "CreatedBy1",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "*Read-only except when same user as requester*. The user’s name.",
+      "title": "Name",
+      "examples": [
+       "Greg Sanchez"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "user"
+      ]
+     }
+    }
+   },
+   "CreatedBy2": {
+    "type": "object",
+    "title": "CreatedBy2",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource.",
+      "title": "Gid",
+      "examples": [
+       "1111"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The type of resource.",
+      "title": "Resource Type",
+      "examples": [
+       "user"
+      ]
+     }
+    }
+   },
+   "Dependency": {
+    "type": "object",
+    "title": "Dependency",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "task"
+      ]
+     }
+    }
+   },
+   "EnumOption": {
+    "type": "object",
+    "title": "EnumOption",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the enum option.",
+      "title": "Name",
+      "examples": [
+       "Low"
+      ]
+     },
+     "color": {
+      "type": "string",
+      "description": "The color of the enum option. Defaults to ‘none’.",
+      "title": "Color",
+      "examples": [
+       "blue"
+      ]
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether or not the enum option is a selectable value for the custom field.",
+      "title": "Enabled",
+      "examples": [
+       true
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "enum_option"
+      ]
+     }
+    }
+   },
+   "Membership": {
+    "type": "object",
+    "title": "Membership",
+    "properties": {
+     "project": {
+      "description": "The project this task is a member of.",
+      "title": "Project",
+      "$ref": "#/$defs/Project"
+     },
+     "section": {
+      "description": "The section of the project this task is in, if applicable.",
+      "title": "Section",
+      "$ref": "#/$defs/Section"
+     }
+    }
+   },
+   "CompletedBy": {
+    "type": "object",
+    "title": "CompletedBy",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "*Read-only except when same user as requester*. The user’s name.",
+      "title": "Name",
+      "examples": [
+       "Greg Sanchez"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "user"
+      ]
+     }
+    }
+   },
+   "CustomField": {
+    "type": "object",
+    "title": "CustomField",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the custom field.",
+      "title": "Name",
+      "examples": [
+       "Status"
+      ]
+     },
+     "type": {
+      "description": "*Deprecated: new integrations should prefer the resource_subtype field.* The type of the custom field. Must be one of the given values: `text`, `enum`, `multi_enum`, `number`, `date`, `people`.",
+      "title": "Type",
+      "examples": [
+       "text"
+      ],
+      "$ref": "#/$defs/Type"
+     },
+     "format": {
+      "description": "The format of this custom field. Determines how the value is displayed in Asana. Possible values: `currency`, `identifier`, `percentage`, `custom`, `duration`, `none`.",
+      "title": "Format",
+      "examples": [
+       "custom"
+      ],
+      "$ref": "#/$defs/Format"
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "*Conditional*. Determines if the custom field is enabled or not. A disabled custom field is not shown in the Asana UI, but the field and its values are still present.",
+      "title": "Enabled",
+      "examples": [
+       true
+      ]
+     },
+     "id_prefix": {
+      "type": "string",
+      "description": "This field is the unique custom ID string for the custom field, if set. This is a user-defined identifier, often used for referencing the custom field in integrations (e.g., 'Risk Level').",
+      "title": "Id Prefix",
+      "examples": [
+       "ID"
+      ]
+     },
+     "precision": {
+      "type": "integer",
+      "description": "Only relevant for custom fields of type ‘Number’. This field dictates the number of places after the decimal to round to (e.g., 0 for integer values, 1 for one decimal place). Must be between 0 and 6, inclusive. For percentage format, 0.25 (25%) has precision 0, while 0.251 (25.1%) has precision 1. Identifier format always has precision 0.",
+      "title": "Precision",
+      "examples": [
+       2,
+       0
+      ]
+     },
+     "created_by": {
+      "description": "The user who created the custom field definition.",
+      "title": "Created By",
+      "$ref": "#/$defs/CreatedBy1"
+     },
+     "date_value": {
+      "description": "*Conditional*. Only relevant for custom fields of type `date`. This object reflects the chosen date (and optionally, time) value of a `date` custom field. If no date is selected, the value of `date_value` will be `null`.",
+      "title": "Date Value",
+      "$ref": "#/$defs/DateValue"
+     },
+     "enum_value": {
+      "description": "The selected enum option for an enum custom field. This will be null if the custom field is not of type `enum` or if no value is set.",
+      "title": "Enum Value",
+      "$ref": "#/$defs/EnumValue"
+     },
+     "text_value": {
+      "type": "string",
+      "description": "*Conditional*. This string is the value of a `text` custom field.",
+      "title": "Text Value",
+      "examples": [
+       "Some Value"
+      ]
+     },
+     "description": {
+      "type": "string",
+      "description": "[Opt In](https://raw.githubusercontent.com). The description of the custom field, providing more context about its purpose.",
+      "title": "Description",
+      "examples": [
+       "Development team priority"
+      ]
+     },
+     "custom_label": {
+      "type": "string",
+      "description": "This is the string that appears next to the custom field value if the `format` is `custom`. This will be null if the `format` is not `custom`.",
+      "title": "Custom Label",
+      "examples": [
+       "gold pieces",
+       "points"
+      ]
+     },
+     "enum_options": {
+      "type": "array",
+      "description": "*Conditional*. Only relevant for custom fields of type `enum`. This array specifies the possible values which an `enum` custom field can adopt. To modify the enum options, refer to Asana's documentation on working with enum options.",
+      "title": "Enum Options",
+      "items": {
+       "$ref": "#/$defs/EnumOption"
+      }
+     },
+     "number_value": {
+      "type": "number",
+      "description": "*Conditional*. This number is the value of a `number` custom field.",
+      "title": "Number Value",
+      "examples": [
+       5.2
+      ]
+     },
+     "people_value": {
+      "type": "array",
+      "description": "*Conditional*. Only relevant for custom fields of type `people`. This array of compact user objects reflects the values of a `people` custom field.",
+      "title": "People Value",
+      "items": {
+       "$ref": "#/$defs/PeopleValueItem"
+      }
+     },
+     "currency_code": {
+      "type": "string",
+      "description": "ISO 4217 currency code to format this custom field. This will be null if the `format` is not `currency`.",
+      "title": "Currency Code",
+      "examples": [
+       "EUR",
+       "USD"
+      ]
+     },
+     "display_value": {
+      "type": "string",
+      "description": "A string representation for the value of the custom field. Integrations that don't require the underlying type should use this field to read values. Using this field will future-proof an app against new custom field types.",
+      "title": "Display Value",
+      "examples": [
+       "blue",
+       "5.2",
+       "High"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "custom_field"
+      ]
+     },
+     "is_formula_field": {
+      "type": "boolean",
+      "description": "*Conditional*. This flag describes whether a custom field is a formula custom field. Formula fields calculate their values based on other fields.",
+      "title": "Is Formula Field",
+      "examples": [
+       false
+      ]
+     },
+     "resource_subtype": {
+      "description": "Create a collection of name/value pairs.\n\nExample enumeration:\n\n>>> class Color(Enum):\n...     RED = 1\n...     BLUE = 2\n...     GREEN = 3\n\nAccess them by:\n\n- attribute access:\n\n  >>> Color.RED\n  <Color.RED: 1>\n\n- value lookup:\n\n  >>> Color(1)\n  <Color.RED: 1>\n\n- name lookup:\n\n  >>> Color['RED']\n  <Color.RED: 1>\n\nEnumerations can be iterated over, and know how many members they have:\n\n>>> len(Color)\n3\n\n>>> list(Color)\n[<Color.RED: 1>, <Color.BLUE: 2>, <Color.GREEN: 3>]\n\nMethods can be added to enumerations, and members can have their own\nattributes -- see the documentation for details.",
+      "title": "Enum",
+      "enum": [],
+      "examples": [
+       "text"
+      ]
+     },
+     "multi_enum_values": {
+      "type": "array",
+      "description": "*Conditional*. Only relevant for custom fields of type `multi_enum`. This object is the chosen values of a `multi_enum` custom field.",
+      "title": "Multi Enum Values",
+      "items": {
+       "$ref": "#/$defs/MultiEnumValue"
+      }
+     },
+     "is_value_read_only": {
+      "type": "boolean",
+      "description": "*Conditional*. This flag describes whether a custom field's value on a task is read-only. This is often true for formula fields or fields managed by an integration.",
+      "title": "Is Value Read Only",
+      "examples": [
+       false
+      ]
+     },
+     "asana_created_field": {
+      "description": "*Conditional*. A unique identifier to associate this field with the template source of truth. This field is set only if the custom field is created from an Asana template.",
+      "title": "Asana Created Field",
+      "examples": [
+       "priority"
+      ],
+      "$ref": "#/$defs/AsanaCreatedField"
+     },
+     "representation_type": {
+      "description": "The type of representation of the custom field. This indicates how the custom field value should be interpreted and displayed.",
+      "title": "Representation Type",
+      "examples": [
+       "number"
+      ],
+      "$ref": "#/$defs/RepresentationType"
+     },
+     "custom_label_position": {
+      "description": "Only relevant for custom fields with `custom` format. This depicts where to place the custom label (prefix or suffix). This will be null if the `format` is not `custom`.",
+      "title": "Custom Label Position",
+      "examples": [
+       "suffix"
+      ],
+      "$ref": "#/$defs/CustomLabelPosition"
+     },
+     "is_global_to_workspace": {
+      "type": "boolean",
+      "description": "This flag describes whether this custom field is available to every container (e.g. project) in the workspace. If false, it's specific to certain projects.",
+      "title": "Is Global To Workspace",
+      "examples": [
+       true
+      ]
+     },
+     "has_notifications_enabled": {
+      "type": "boolean",
+      "description": "*Conditional*. This flag describes whether a follower of a task with this field should receive inbox notifications from changes to this field.",
+      "title": "Has Notifications Enabled",
+      "examples": [
+       true
+      ]
+     }
+    }
+   },
+   "ApprovalStatus": {
+    "type": "string",
+    "title": "ApprovalStatus",
+    "enum": [
+     "pending",
+     "approved",
+     "rejected",
+     "changes_requested"
+    ]
+   },
+   "AssigneeStatus": {
+    "type": "string",
+    "title": "AssigneeStatus",
+    "enum": [
+     "today",
+     "upcoming",
+     "later",
+     "new",
+     "inbox"
+    ]
+   },
+   "MultiEnumValue": {
+    "type": "object",
+    "title": "MultiEnumValue",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the enum option.",
+      "title": "Name",
+      "examples": [
+       "Low"
+      ]
+     },
+     "color": {
+      "type": "string",
+      "description": "The color of the enum option. Defaults to ‘none’.",
+      "title": "Color",
+      "examples": [
+       "blue"
+      ]
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether or not the enum option is a selectable value for the custom field.",
+      "title": "Enabled",
+      "examples": [
+       true
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "enum_option"
+      ]
+     }
+    }
+   },
+   "AssigneeSection": {
+    "type": "object",
+    "title": "AssigneeSection",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "The name of the section (i.e. the text displayed as the section header).",
+      "title": "Name",
+      "examples": [
+       "Next Actions"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "section"
+      ]
+     }
+    }
+   },
+   "PeopleValueItem": {
+    "type": "object",
+    "title": "PeopleValueItem",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the resource, as a string.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "*Read-only except when same user as requester*. The user’s name.",
+      "title": "Name",
+      "examples": [
+       "Greg Sanchez"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The base type of this resource.",
+      "title": "Resource Type",
+      "examples": [
+       "user"
+      ]
+     }
+    }
+   },
+   "ResourceSubtype": {
+    "type": "string",
+    "title": "ResourceSubtype",
+    "enum": [
+     "default_task",
+     "milestone",
+     "section",
+     "approval"
+    ]
+   },
+   "GetATaskResponse": {
+    "type": "object",
+    "description": "Response schema for `GetATask`, containing the details of the retrieved task.",
+    "title": "GetATaskResponse",
+    "properties": {
+     "data": {
+      "description": "The response data containing the task.",
+      "title": "Data",
+      "$ref": "#/$defs/Model"
+     },
+     "composio_execution_message": {
+      "type": "string",
+      "description": "Execution message explaining any modifications made to the input parameters.",
+      "title": "Composio Execution Message"
+     }
+    },
+    "required": [
+     "data"
+    ]
+   },
+   "ResourceSubtype2": {
+    "type": "string",
+    "title": "ResourceSubtype2",
+    "enum": [
+     "default_task",
+     "milestone",
+     "section",
+     "approval"
+    ]
+   },
+   "AsanaCreatedField": {
+    "description": "*Conditional*. A unique identifier to associate this field with the template source of truth. This field is set only if the custom field is created from an Asana template.",
+    "anyOf": [
+     {
+      "$ref": "#/$defs/AsanaCreatedFieldEnum"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "AsanaCreatedField",
+    "default": null,
+    "examples": [
+     "priority"
+    ]
+   },
+   "RepresentationType": {
+    "type": "string",
+    "title": "RepresentationType",
+    "enum": [
+     "text",
+     "multi_enum",
+     "number",
+     "date",
+     "people",
+     "formula",
+     "custom_id"
+    ]
+   },
+   "CustomLabelPosition": {
+    "description": "Only relevant for custom fields with `custom` format. This depicts where to place the custom label. This will be null if the `format` is not `custom`.",
+    "anyOf": [
+     {
+      "$ref": "#/$defs/CustomLabelPositionEnum"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "title": "CustomLabelPosition",
+    "default": null,
+    "examples": [
+     "suffix"
+    ]
+   },
+   "AsanaCreatedFieldEnum": {
+    "type": "string",
+    "title": "AsanaCreatedFieldEnum",
+    "enum": [
+     "a_v_requirements",
+     "account_name",
+     "actionable",
+     "align_shipping_link",
+     "align_status",
+     "allotted_time",
+     "appointment",
+     "approval_stage",
+     "approved",
+     "article_series",
+     "board_committee",
+     "browser",
+     "campaign_audience",
+     "campaign_project_status",
+     "campaign_regions",
+     "channel_primary",
+     "client_topic_type",
+     "complete_by",
+     "contact",
+     "contact_email_address",
+     "content_channels",
+     "content_channels_needed",
+     "content_stage",
+     "content_type",
+     "contract",
+     "contract_status",
+     "cost",
+     "creation_stage",
+     "creative_channel",
+     "creative_needed",
+     "creative_needs",
+     "data_sensitivity",
+     "deal_size",
+     "delivery_appt",
+     "delivery_appt_date",
+     "department",
+     "department_responsible",
+     "design_request_needed",
+     "design_request_type",
+     "discussion_category",
+     "do_this_task",
+     "editorial_content_status",
+     "editorial_content_tag",
+     "editorial_content_type",
+     "effort",
+     "effort_level",
+     "est_completion_date",
+     "estimated_time",
+     "estimated_value",
+     "expected_cost",
+     "external_steps_needed",
+     "favorite_idea",
+     "feedback_type",
+     "financial",
+     "funding_amount",
+     "grant_application_process",
+     "hiring_candidate_status",
+     "idea_status",
+     "ids_link",
+     "ids_patient_link",
+     "implementation_stage",
+     "insurance",
+     "interview_area",
+     "interview_question_score",
+     "itero_scan_link",
+     "job_s_applied_to",
+     "lab",
+     "launch_status",
+     "lead_status",
+     "localization_language",
+     "localization_market_team",
+     "localization_status",
+     "meeting_minutes",
+     "meeting_needed",
+     "minutes",
+     "mrr",
+     "must_localize",
+     "name_of_foundation",
+     "need_to_follow_up",
+     "next_appointment",
+     "next_steps_sales",
+     "num_people",
+     "number_of_user_reports",
+     "office_location",
+     "onboarding_activity",
+     "owner",
+     "participants_needed",
+     "patient_date_of_birth",
+     "patient_email",
+     "patient_phone",
+     "patient_status",
+     "phone_number",
+     "planning_category",
+     "point_of_contact",
+     "position",
+     "post_format",
+     "prescription",
+     "priority",
+     "priority_level",
+     "product",
+     "product_stage",
+     "progress",
+     "project_size",
+     "project_status",
+     "proposed_budget",
+     "publish_status",
+     "reason_for_scan",
+     "referral",
+     "request_type",
+     "research_status",
+     "responsible_department",
+     "responsible_team",
+     "risk_assessment_status",
+     "room_name",
+     "sales_counterpart",
+     "sentiment",
+     "shipping_link",
+     "social_channels",
+     "stage",
+     "status",
+     "status_design",
+     "status_of_initiative",
+     "system_setup",
+     "task_progress",
+     "team",
+     "team_marketing",
+     "team_responsible",
+     "time_it_takes_to_complete_tasks",
+     "timeframe",
+     "treatment_type",
+     "type_work_requests_it",
+     "use_agency",
+     "user_name",
+     "vendor_category",
+     "vendor_type",
+     "word_count"
+    ]
+   },
+   "CustomLabelPositionEnum": {
+    "type": "string",
+    "title": "CustomLabelPositionEnum",
+    "enum": [
+     "prefix",
+     "suffix"
+    ]
+   }
+  }
+ }
+}

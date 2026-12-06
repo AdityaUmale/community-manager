@@ -1,0 +1,466 @@
+{
+ "slug": "GITHUB_CREATE_AN_ISSUE_COMMENT",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "body": {
+    "type": "string",
+    "description": "Comment content in GitHub Flavored Markdown.",
+    "title": "Body",
+    "examples": [
+     "This is a **bold** comment!",
+     "Thanks for the update :+1:",
+     "Fixes #123"
+    ]
+   },
+   "repo": {
+    "type": "string",
+    "description": "Name of the repository (without `.git` extension); not case-sensitive.",
+    "title": "Repo",
+    "examples": [
+     "Spoon-Knife",
+     "my-awesome-project"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "Account owner of the repository (username or organization); not case-sensitive.",
+    "title": "Owner",
+    "examples": [
+     "octocat",
+     "my-organization"
+    ]
+   },
+   "issue_number": {
+    "type": "integer",
+    "description": "Number identifying the issue or pull request for the comment.",
+    "title": "Issue Number",
+    "examples": [
+     42,
+     101
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo",
+   "issue_number",
+   "body"
+  ],
+  "title": "CreateAnIssueCommentRequest",
+  "description": "Parameters to create a comment on a GitHub issue or pull request."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/CreateAnIssueCommentResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "CreateAnIssueCommentResponseWrapper",
+  "$defs": {
+   "GitHubApp": {
+    "type": "object",
+    "description": "GitHub App that performed the action.",
+    "title": "GitHubApp",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the GitHub App.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the GitHub App.",
+      "title": "Name"
+     },
+     "slug": {
+      "type": "string",
+      "description": "Slug of the GitHub App.",
+      "title": "Slug"
+     },
+     "owner": {
+      "description": "Owner of the GitHub App (Simple User or Enterprise object).",
+      "title": "Owner"
+     },
+     "events": {
+      "type": "array",
+      "description": "Events that the GitHub App is subscribed to.",
+      "title": "Events",
+      "items": {
+       "type": "string"
+      }
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Node ID of the GitHub App.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the GitHub App.",
+      "title": "Html Url"
+     },
+     "client_id": {
+      "type": "string",
+      "description": "Client ID of the GitHub App.",
+      "title": "Client Id"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp when the GitHub App was created.",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp when the GitHub App was last updated.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the GitHub App.",
+      "title": "Description"
+     },
+     "permissions": {
+      "type": "object",
+      "description": "Permissions granted to the GitHub App.",
+      "title": "Permissions",
+      "additionalProperties": true
+     },
+     "external_url": {
+      "type": "string",
+      "description": "External URL of the GitHub App.",
+      "title": "External Url"
+     },
+     "installations_count": {
+      "type": "integer",
+      "description": "Number of installations of the GitHub App.",
+      "title": "Installations Count"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "name",
+     "external_url",
+     "html_url",
+     "created_at",
+     "updated_at",
+     "permissions",
+     "events"
+    ]
+   },
+   "SimpleUser": {
+    "type": "object",
+    "description": "Simple User object representing the comment author.",
+    "title": "SimpleUser",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the user.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the user.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name of the user.",
+      "title": "Name"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of the user account.",
+      "title": "Type"
+     },
+     "email": {
+      "type": "string",
+      "description": "Email address of the user.",
+      "title": "Email"
+     },
+     "login": {
+      "type": "string",
+      "description": "GitHub username.",
+      "title": "Login"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Node ID of the user.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the user.",
+      "title": "Html Url"
+     },
+     "gists_url": {
+      "type": "string",
+      "description": "API URL template for the user's gists.",
+      "title": "Gists Url"
+     },
+     "repos_url": {
+      "type": "string",
+      "description": "API URL for the user's repositories.",
+      "title": "Repos Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "URL of the user's avatar image.",
+      "title": "Avatar Url"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL template for the user's events.",
+      "title": "Events Url"
+     },
+     "site_admin": {
+      "type": "boolean",
+      "description": "Whether the user is a GitHub site administrator.",
+      "title": "Site Admin"
+     },
+     "starred_at": {
+      "type": "string",
+      "description": "Timestamp when the user starred a repository.",
+      "title": "Starred At"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "description": "Gravatar ID of the user.",
+      "title": "Gravatar Id"
+     },
+     "starred_url": {
+      "type": "string",
+      "description": "API URL template for the user's starred repositories.",
+      "title": "Starred Url"
+     },
+     "followers_url": {
+      "type": "string",
+      "description": "API URL for the user's followers.",
+      "title": "Followers Url"
+     },
+     "following_url": {
+      "type": "string",
+      "description": "API URL template for the user's following.",
+      "title": "Following Url"
+     },
+     "user_view_type": {
+      "type": "string",
+      "description": "View type for the user.",
+      "title": "User View Type"
+     },
+     "organizations_url": {
+      "type": "string",
+      "description": "API URL for the user's organizations.",
+      "title": "Organizations Url"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "description": "API URL for the user's subscriptions.",
+      "title": "Subscriptions Url"
+     },
+     "received_events_url": {
+      "type": "string",
+      "description": "API URL for the user's received events.",
+      "title": "Received Events Url"
+     }
+    },
+    "required": [
+     "login",
+     "id",
+     "node_id",
+     "avatar_url",
+     "url",
+     "html_url",
+     "followers_url",
+     "following_url",
+     "gists_url",
+     "starred_url",
+     "subscriptions_url",
+     "organizations_url",
+     "repos_url",
+     "events_url",
+     "received_events_url",
+     "type",
+     "site_admin"
+    ]
+   },
+   "ReactionRollup": {
+    "type": "object",
+    "description": "Reaction rollup with counts for various reaction types.",
+    "title": "ReactionRollup",
+    "properties": {
+     "+1": {
+      "type": "integer",
+      "description": "Count of +1 (thumbs up) reactions.",
+      "title": "+1"
+     },
+     "-1": {
+      "type": "integer",
+      "description": "Count of -1 (thumbs down) reactions.",
+      "title": " 1"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the reactions.",
+      "title": "Url"
+     },
+     "eyes": {
+      "type": "integer",
+      "description": "Count of eyes reactions.",
+      "title": "Eyes"
+     },
+     "heart": {
+      "type": "integer",
+      "description": "Count of heart reactions.",
+      "title": "Heart"
+     },
+     "laugh": {
+      "type": "integer",
+      "description": "Count of laugh reactions.",
+      "title": "Laugh"
+     },
+     "hooray": {
+      "type": "integer",
+      "description": "Count of hooray (celebration) reactions.",
+      "title": "Hooray"
+     },
+     "rocket": {
+      "type": "integer",
+      "description": "Count of rocket reactions.",
+      "title": "Rocket"
+     },
+     "confused": {
+      "type": "integer",
+      "description": "Count of confused reactions.",
+      "title": "Confused"
+     },
+     "total_count": {
+      "type": "integer",
+      "description": "Total count of all reactions.",
+      "title": "Total Count"
+     }
+    },
+    "required": [
+     "url",
+     "total_count",
+     "+1",
+     "-1",
+     "laugh",
+     "confused",
+     "heart",
+     "hooray",
+     "eyes",
+     "rocket"
+    ]
+   },
+   "CreateAnIssueCommentResponse": {
+    "type": "object",
+    "description": "Details of the created issue comment.",
+    "title": "CreateAnIssueCommentResponse",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the issue comment.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the issue comment.",
+      "title": "Url"
+     },
+     "body": {
+      "type": "string",
+      "description": "Contents of the issue comment in markdown format.",
+      "title": "Body"
+     },
+     "user": {
+      "description": "Simple User object representing the comment author, or null.",
+      "title": "User",
+      "$ref": "#/$defs/SimpleUser"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Node ID of the issue comment.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the issue comment.",
+      "title": "Html Url"
+     },
+     "body_html": {
+      "type": "string",
+      "description": "HTML-rendered version of the markdown body.",
+      "title": "Body Html"
+     },
+     "body_text": {
+      "type": "string",
+      "description": "Text-only representation of the markdown body.",
+      "title": "Body Text"
+     },
+     "issue_url": {
+      "type": "string",
+      "description": "API URL of the issue this comment belongs to.",
+      "title": "Issue Url"
+     },
+     "reactions": {
+      "description": "Reaction rollup with counts for various reaction types.",
+      "title": "Reactions",
+      "$ref": "#/$defs/ReactionRollup"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp when the comment was created.",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp when the comment was last updated.",
+      "title": "Updated At"
+     },
+     "author_association": {
+      "type": "string",
+      "description": "How the author is associated with the repository. Possible values: COLLABORATOR, CONTRIBUTOR, FIRST_TIMER, FIRST_TIME_CONTRIBUTOR, MANNEQUIN, MEMBER, NONE, OWNER.",
+      "title": "Author Association"
+     },
+     "performed_via_github_app": {
+      "description": "GitHub App that performed the action, or null.",
+      "title": "Performed Via Github App",
+      "$ref": "#/$defs/GitHubApp"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "url",
+     "html_url",
+     "created_at",
+     "updated_at",
+     "issue_url",
+     "author_association"
+    ]
+   }
+  }
+ }
+}

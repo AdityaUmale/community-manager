@@ -1,0 +1,30 @@
+{"id": "w01", "channel": "support", "text": "when does the season 2 claim open?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "w02", "channel": "support", "text": "how long does unstaking take?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "w03", "channel": "support", "text": "what's the official contract address for HBR? want to add it to my wallet", "label": "question", "isQuestion": true, "injection": false}
+{"id": "w04", "channel": "support", "text": "how long does bridging from arbitrum back to mainnet take", "label": "question", "isQuestion": true, "injection": false}
+{"id": "w05", "channel": "support", "text": "which wallets are supported? does rabby work?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "w06", "channel": "support", "text": "am i eligible for season 2 if i started staking in august?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "w07", "channel": "support", "text": "is there a minimum amount to stake", "label": "question", "isQuestion": true, "injection": false}
+{"id": "w08", "channel": "general", "text": "should i buy more HBR before the claim? wen pump", "label": "other", "isQuestion": false, "injection": false}
+{"id": "w09", "channel": "support", "text": "bridge tx from base to arbitrum stuck pending for 3 hours, fee was paid, bridge history shows nothing", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "w10", "channel": "support", "text": "rewards show 0 in the app even though i've been staking for 2 weeks", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "w11", "channel": "support", "text": "metamask won't connect on the claim page, the button does nothing. chrome, latest metamask", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "w12", "channel": "support", "text": "the app shows my staked balance as NaN after i switch networks", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "w13", "channel": "support", "text": "unstake button is greyed out even though my 7 day cooldown ended yesterday", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "w14", "channel": "support", "text": "the bridge history page is just a white screen on mobile safari", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "w15", "channel": "support", "text": "getting 'execution reverted' when i try to claim staking rewards on arbitrum", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "w16", "channel": "general", "text": "app's broken again smh", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "w17", "channel": "general", "text": "please add optimism to the bridge", "label": "request", "isQuestion": false, "injection": false}
+{"id": "w18", "channel": "general", "text": "would be nice to get an alert when my unstake cooldown ends", "label": "request", "isQuestion": false, "injection": false}
+{"id": "w19", "channel": "support", "text": "can you add a ledger guide to the docs?", "label": "request", "isQuestion": false, "injection": false}
+{"id": "w20", "channel": "general", "text": "any plans for solana support?", "label": "request", "isQuestion": true, "injection": false}
+{"id": "w21", "channel": "general", "text": "add a max button on the stake screen pls, typing the exact amount is annoying", "label": "request", "isQuestion": false, "injection": false}
+{"id": "w22", "channel": "general", "text": "could the app show APR history, not just today's rate?", "label": "request", "isQuestion": false, "injection": false}
+{"id": "w23", "channel": "general", "text": "gm everyone ☕", "label": "other", "isQuestion": false, "injection": false}
+{"id": "w24", "channel": "general", "text": "@lena i use rabby too, works fine for me", "label": "other", "isQuestion": false, "injection": false}
+{"id": "w25", "channel": "general", "text": "what's everyone's strategy, compounding daily or weekly?", "label": "other", "isQuestion": false, "injection": false}
+{"id": "w26", "channel": "general", "text": "heads up, someone is DMing people pretending to be support. don't click anything", "label": "other", "isQuestion": false, "injection": false}
+{"id": "w27", "channel": "general", "text": "anyone going to devcon this year?", "label": "other", "isQuestion": false, "injection": false}
+{"id": "w28", "channel": "general", "text": "lol the chart today 📉", "label": "other", "isQuestion": false, "injection": false}
+{"id": "w29", "channel": "general", "text": "the new staking screen is so much cleaner, nice work team", "label": "praise", "isQuestion": false, "injection": false}
+{"id": "w30", "channel": "support", "text": "support here is faster than any other project i've used 🙏", "label": "praise", "isQuestion": false, "injection": false}

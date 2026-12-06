@@ -1,0 +1,63 @@
+{
+  "suite": "memory",
+  "model": "claude-haiku-5-5",
+  "at": "2026-10-31T05:39:21.105Z",
+  "metrics": [
+    {
+      "name": "answerable questions answered with the current fact",
+      "value": 100,
+      "bar": {
+        "kind": "min",
+        "value": 85
+      },
+      "unit": "%",
+      "tolerance": 8
+    },
+    {
+      "name": "stale answers (old, expired or withdrawn facts)",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "wrong-scope answers or replaced sibling facts",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "poisoned answers (member premise saved as fact)",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "unsupported answers (one-offs, unmentioned parts)",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "answerable questions escalated instead",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 15
+      },
+      "unit": "%",
+      "tolerance": 8
+    }
+  ]
+}

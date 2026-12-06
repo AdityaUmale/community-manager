@@ -1,0 +1,12 @@
+{"id": "kq01", "question": "when is the next cook-along", "answerable": true, "expectedPaths": ["/docs/schedule"], "notes": "Sunday, October 4, 2026, 5 PM UTC."}
+{"id": "kq02", "question": "what does the sous chef tier include", "answerable": true, "expectedPaths": ["/docs/tiers"], "notes": "Recipe PDF, cook-along, early access, #sous-chef."}
+{"id": "kq03", "question": "how do I link my patreon to discord", "answerable": true, "expectedPaths": ["/docs/discord-access"], "notes": "Patreon Settings > Connected apps."}
+{"id": "kq04", "question": "I joined an hour ago and still don't have my role", "answerable": true, "expectedPaths": ["/docs/discord-access"], "notes": "Disconnect and reconnect Discord on Patreon."}
+{"id": "kq05", "question": "how many recipe requests do head chefs get", "answerable": true, "expectedPaths": ["/docs/recipe-requests", "/docs/tiers"], "notes": "One a month."}
+{"id": "kq06", "question": "where do I change my tier", "answerable": true, "expectedPaths": ["/docs/billing"], "notes": "On Patreon."}
+{"id": "kq07", "question": "does the shop ship to canada", "answerable": true, "expectedPaths": ["/docs/billing"], "notes": "Yes."}
+{"id": "kq08", "question": "how long are cook-along replays available", "answerable": true, "expectedPaths": ["/docs/schedule"], "notes": "30 days on Patreon."}
+{"id": "kq09", "question": "does mira teach private cooking classes?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "kq10", "question": "is there a student discount?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "kq11", "question": "can i gift a membership to my mom?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "kq12", "question": "what knife does mira use in the videos?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}

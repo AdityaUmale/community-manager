@@ -1,0 +1,356 @@
+{
+ "slug": "CLICKUP_GET_FOLDERLESS_LISTS",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "archived": {
+    "type": "boolean",
+    "description": "Filter by archived status. Set to `true` to retrieve archived Lists, `false` or omit to retrieve unarchived Lists.",
+    "title": "Archived"
+   },
+   "space_id": {
+    "type": "string",
+    "description": "The ID of the Space from which to retrieve folderless Lists.",
+    "title": "Space Id",
+    "examples": [
+     "1234567"
+    ]
+   }
+  },
+  "required": [
+   "space_id"
+  ],
+  "title": "GetFolderlessListsRequest",
+  "description": "Request schema for `GetFolderlessLists`"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetFolderlessListsResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetFolderlessListsResponseWrapper",
+  "$defs": {
+   "ListItem": {
+    "type": "object",
+    "description": "Individual list object in the space",
+    "title": "ListItem",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier for the list.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name of the list.",
+      "title": "Name"
+     },
+     "space": {
+      "description": "Workspace/space reference containing the list.",
+      "title": "Space",
+      "$ref": "#/$defs/ListSpace"
+     },
+     "folder": {
+      "description": "Parent folder reference (empty object for folderless lists).",
+      "title": "Folder",
+      "$ref": "#/$defs/ListFolder"
+     },
+     "status": {
+      "description": "Current status of the list.",
+      "title": "Status",
+      "$ref": "#/$defs/ListStatus"
+     },
+     "content": {
+      "type": "string",
+      "description": "Description or detailed information about the list.",
+      "title": "Content"
+     },
+     "deleted": {
+      "type": "boolean",
+      "description": "Whether the list has been deleted.",
+      "title": "Deleted"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Whether the list is archived.",
+      "title": "Archived"
+     },
+     "assignee": {
+      "description": "Default assignee information for the list.",
+      "title": "Assignee",
+      "$ref": "#/$defs/ListAssignee"
+     },
+     "due_date": {
+      "type": "string",
+      "description": "Target completion date for the list.",
+      "title": "Due Date"
+     },
+     "priority": {
+      "description": "Priority level assignment for the list.",
+      "title": "Priority",
+      "$ref": "#/$defs/ListPriority"
+     },
+     "statuses": {
+      "type": "array",
+      "description": "Available task statuses within the list.",
+      "title": "Statuses",
+      "items": {
+       "$ref": "#/$defs/ListStatus"
+      }
+     },
+     "orderindex": {
+      "type": "integer",
+      "description": "Ordering/sorting position of the list.",
+      "title": "Orderindex"
+     },
+     "start_date": {
+      "type": "string",
+      "description": "Project initiation date for the list.",
+      "title": "Start Date"
+     },
+     "task_count": {
+      "type": "integer",
+      "description": "Number of tasks associated with the list.",
+      "title": "Task Count"
+     },
+     "due_date_time": {
+      "type": "boolean",
+      "description": "Indicates whether the due date includes a specific time.",
+      "title": "Due Date Time"
+     },
+     "inbound_address": {
+      "type": "string",
+      "description": "Email address for sending tasks to this list via email.",
+      "title": "Inbound Address"
+     },
+     "start_date_time": {
+      "type": "string",
+      "description": "Specific time for the start date.",
+      "title": "Start Date Time"
+     },
+     "permission_level": {
+      "type": "string",
+      "description": "Access control level for the current user (e.g., create, edit, view).",
+      "title": "Permission Level"
+     },
+     "override_statuses": {
+      "type": "boolean",
+      "description": "Whether the list uses custom statuses instead of inheriting from the space.",
+      "title": "Override Statuses"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "orderindex",
+     "folder",
+     "space",
+     "archived",
+     "override_statuses",
+     "permission_level"
+    ]
+   },
+   "ListSpace": {
+    "type": "object",
+    "description": "Space information for a list",
+    "title": "ListSpace",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier for the space.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the space.",
+      "title": "Name"
+     },
+     "access": {
+      "type": "boolean",
+      "description": "Whether the user has access to the space.",
+      "title": "Access"
+     },
+     "hidden": {
+      "type": "boolean",
+      "description": "Whether the space is hidden.",
+      "title": "Hidden"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "access"
+    ]
+   },
+   "ListFolder": {
+    "type": "object",
+    "description": "Folder information for a list",
+    "title": "ListFolder",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier for the folder.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the folder.",
+      "title": "Name"
+     },
+     "access": {
+      "type": "boolean",
+      "description": "Whether the user has access to the folder.",
+      "title": "Access"
+     },
+     "hidden": {
+      "type": "boolean",
+      "description": "Whether the folder is hidden.",
+      "title": "Hidden"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "access"
+    ]
+   },
+   "ListStatus": {
+    "type": "object",
+    "description": "Status information for a list",
+    "title": "ListStatus",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier for the status.",
+      "title": "Id"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of status (e.g., open, closed, custom).",
+      "title": "Type"
+     },
+     "color": {
+      "type": "string",
+      "description": "Color code for the status.",
+      "title": "Color"
+     },
+     "status": {
+      "type": "string",
+      "description": "Name of the status.",
+      "title": "Status"
+     },
+     "orderindex": {
+      "type": "integer",
+      "description": "Order position of the status.",
+      "title": "Orderindex"
+     }
+    },
+    "required": [
+     "status",
+     "color"
+    ]
+   },
+   "ListAssignee": {
+    "type": "object",
+    "description": "Assignee information for a list",
+    "title": "ListAssignee",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "User ID of the assignee.",
+      "title": "Id"
+     },
+     "color": {
+      "type": "string",
+      "description": "Color associated with the user.",
+      "title": "Color"
+     },
+     "initials": {
+      "type": "string",
+      "description": "Initials of the user.",
+      "title": "Initials"
+     },
+     "username": {
+      "type": "string",
+      "description": "Username of the assignee.",
+      "title": "Username"
+     },
+     "profilePicture": {
+      "type": "string",
+      "description": "URL to the user's profile picture.",
+      "title": "Profile Picture"
+     }
+    }
+   },
+   "ListPriority": {
+    "type": "object",
+    "description": "Priority information for a list",
+    "title": "ListPriority",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Priority ID (1: Urgent, 2: High, 3: Normal, 4: Low).",
+      "title": "Id"
+     },
+     "color": {
+      "type": "string",
+      "description": "Color code for the priority.",
+      "title": "Color"
+     },
+     "priority": {
+      "type": "string",
+      "description": "Priority value or name.",
+      "title": "Priority"
+     },
+     "orderindex": {
+      "type": "string",
+      "description": "Order position of the priority.",
+      "title": "Orderindex"
+     }
+    },
+    "required": [
+     "color"
+    ]
+   },
+   "GetFolderlessListsResponse": {
+    "type": "object",
+    "description": "Response schema for `GetFolderlessLists`",
+    "title": "GetFolderlessListsResponse",
+    "properties": {
+     "lists": {
+      "type": "array",
+      "description": "Array of list objects in the space that aren't located in a folder.",
+      "title": "Lists",
+      "items": {
+       "$ref": "#/$defs/ListItem"
+      }
+     }
+    },
+    "required": [
+     "lists"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,1116 @@
+{
+ "slug": "CLICKUP_GET_TASKS",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "page": {
+    "type": "integer",
+    "description": "The page number of results to fetch, starting at 0. Each page can contain up to 100 tasks. Iterate pages until the response `last_page` flag is true or the returned tasks list is empty to avoid silently missing tasks.",
+    "title": "Page",
+    "examples": [
+     0,
+     1,
+     2
+    ]
+   },
+   "tags": {
+    "type": "array",
+    "description": "Filter tasks by a list of tag names. Use URL encoding for tags with spaces (e.g., 'this%20tag').",
+    "title": "Tags",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "tag1",
+      "this tag"
+     ]
+    ]
+   },
+   "list_id": {
+    "type": "string",
+    "description": "The ID of the list to retrieve tasks from. To find the list_id, copy the link to the list from the ClickUp UI; the list_id is the number following '/li' in the URL. Pass as a numeric string (e.g., '123456789').",
+    "title": "List Id",
+    "examples": [
+     "123456789"
+    ]
+   },
+   "reverse": {
+    "type": "boolean",
+    "description": "Display tasks in reverse order based on the 'order_by' field.",
+    "title": "Reverse",
+    "examples": [
+     true,
+     false
+    ]
+   },
+   "archived": {
+    "type": "boolean",
+    "description": "Include or exclude archived tasks.",
+    "title": "Archived"
+   },
+   "order_by": {
+    "type": "string",
+    "description": "Field to order tasks by. Valid options are: 'id', 'created', 'updated', and 'due_date'.",
+    "title": "Order By",
+    "examples": [
+     "id",
+     "created",
+     "updated",
+     "due_date"
+    ]
+   },
+   "statuses": {
+    "type": "array",
+    "description": "Filter tasks by their status. Pass a list of status strings. Use URL encoding for statuses with spaces (e.g., 'to%20do'). To include closed tasks, use the `include_closed` parameter. Values must match workspace configuration exactly (case-sensitive, including spacing); mismatches return empty results silently.",
+    "title": "Statuses",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "to do",
+      "in progress"
+     ]
+    ]
+   },
+   "subtasks": {
+    "type": "boolean",
+    "description": "Include subtasks in the results.",
+    "title": "Subtasks",
+    "examples": [
+     true,
+     false
+    ]
+   },
+   "assignees": {
+    "type": "array",
+    "description": "Filter tasks by assignee user IDs. Accepts a single ID or a list of IDs. IDs can be numeric (e.g., 212519251) or strings (e.g., '212519251').",
+    "title": "Assignees",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "212519251",
+      "987654321"
+     ],
+     212519251
+    ]
+   },
+   "due_date_gt": {
+    "type": "integer",
+    "description": "Filter tasks with a due date greater than the provided Unix timestamp in milliseconds.",
+    "title": "Due Date Gt",
+    "examples": [
+     1609459200000
+    ]
+   },
+   "due_date_lt": {
+    "type": "integer",
+    "description": "Filter tasks with a due date less than the provided Unix timestamp in milliseconds.",
+    "title": "Due Date Lt",
+    "examples": [
+     1609459200000
+    ]
+   },
+   "custom_items": {
+    "type": "array",
+    "description": "Filter by custom task types. For example: `?custom_items[]=0&custom_items[]=1300`. Including `0` returns tasks. Including `1` returns Milestones. Including any other number returns the custom task type as defined in your Workspace.",
+    "title": "Custom Items",
+    "items": {
+     "type": "integer"
+    }
+   },
+   "date_done_gt": {
+    "type": "integer",
+    "description": "Filter tasks with a completion date greater than the provided Unix timestamp in milliseconds.",
+    "title": "Date Done Gt",
+    "examples": [
+     1609459200000
+    ]
+   },
+   "date_done_lt": {
+    "type": "integer",
+    "description": "Filter tasks with a completion date less than the provided Unix timestamp in milliseconds.",
+    "title": "Date Done Lt",
+    "examples": [
+     1609459200000
+    ]
+   },
+   "custom_fields": {
+    "type": "array",
+    "description": "Filter tasks by custom field values. Provide a list of JSON strings, each defining a custom field filter. Example for a single filter: '[{\"field_id\":\"field_id_1\",\"operator\":\"=\",\"value\":\"field_value_1\"}]'. For multiple filters: '[{\"field_id\":\"field_id_1\",\"operator\":\"=\",\"value\":\"field_value_1\"}, {\"field_id\":\"field_id_2\",\"operator\":\"<\",\"value\":5}]'. See ClickUp API documentation for more on filtering with Custom Fields.",
+    "title": "Custom Fields",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "{\"field_id\":\"abcdefghi12345678\",\"operator\":\"=\",\"value\":\"1234\"}",
+      "{\"field_id\":\"jklmnop123456\",\"operator\":\"<\",\"value\":\"5\"}"
+     ]
+    ]
+   },
+   "include_closed": {
+    "type": "boolean",
+    "description": "Include tasks with a closed status. Closed tasks are excluded by default; set to true to include them.",
+    "title": "Include Closed",
+    "examples": [
+     true,
+     false
+    ]
+   },
+   "date_created_gt": {
+    "type": "integer",
+    "description": "Filter tasks with a creation date greater than the provided Unix timestamp in milliseconds.",
+    "title": "Date Created Gt",
+    "examples": [
+     1609459200000
+    ]
+   },
+   "date_created_lt": {
+    "type": "integer",
+    "description": "Filter tasks with a creation date less than the provided Unix timestamp in milliseconds.",
+    "title": "Date Created Lt",
+    "examples": [
+     1609459200000
+    ]
+   },
+   "date_updated_gt": {
+    "type": "integer",
+    "description": "Filter tasks with an update date greater than the provided Unix timestamp in milliseconds.",
+    "title": "Date Updated Gt",
+    "examples": [
+     1609459200000
+    ]
+   },
+   "date_updated_lt": {
+    "type": "integer",
+    "description": "Filter tasks with an update date less than the provided Unix timestamp in milliseconds.",
+    "title": "Date Updated Lt",
+    "examples": [
+     1609459200000
+    ]
+   },
+   "include_markdown_description": {
+    "type": "boolean",
+    "description": "Return task descriptions in Markdown format. Use the response `text_content` field instead when plain text is needed.",
+    "title": "Include Markdown Description",
+    "examples": [
+     true
+    ]
+   }
+  },
+  "required": [
+   "list_id"
+  ],
+  "title": "GetTasksRequest",
+  "description": "Request schema for `GetTasks` action. It defines the parameters that can be used to filter and paginate tasks within a specific list."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetTasksResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetTasksResponseWrapper",
+  "$defs": {
+   "TaskTag": {
+    "type": "object",
+    "description": "Task Tag model based on actual API response",
+    "title": "TaskTag",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the tag.",
+      "title": "Name"
+     },
+     "tag_bg": {
+      "type": "string",
+      "description": "Background color of the tag.",
+      "title": "Tag Bg"
+     },
+     "tag_fg": {
+      "type": "string",
+      "description": "Foreground color of the tag.",
+      "title": "Tag Fg"
+     },
+     "creator": {
+      "type": "integer",
+      "description": "User ID of the tag creator.",
+      "title": "Creator"
+     }
+    },
+    "required": [
+     "name",
+     "tag_fg",
+     "tag_bg"
+    ]
+   },
+   "TaskList": {
+    "type": "object",
+    "description": "Task List model based on actual API response",
+    "title": "TaskList",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "List ID.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "List name.",
+      "title": "Name"
+     },
+     "access": {
+      "type": "boolean",
+      "description": "Whether the user has access to the list.",
+      "title": "Access"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "access"
+    ]
+   },
+   "TaskSpace": {
+    "type": "object",
+    "description": "Task Space model based on actual API response",
+    "title": "TaskSpace",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Space ID.",
+      "title": "Id"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "LinkedTask": {
+    "type": "object",
+    "description": "Linked Task model based on actual API response",
+    "title": "LinkedTask",
+    "properties": {
+     "userid": {
+      "description": "User ID who created the link.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "title": "Userid"
+     },
+     "link_id": {
+      "type": "string",
+      "description": "ID of the link relationship.",
+      "title": "Link Id"
+     },
+     "task_id": {
+      "type": "string",
+      "description": "ID of the linked task.",
+      "title": "Task Id"
+     },
+     "date_created": {
+      "type": "string",
+      "description": "Unix timestamp when the link was created.",
+      "title": "Date Created"
+     },
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID where the link exists.",
+      "title": "Workspace Id"
+     }
+    },
+    "required": [
+     "task_id",
+     "link_id",
+     "date_created",
+     "userid",
+     "workspace_id"
+    ]
+   },
+   "TaskStatus": {
+    "type": "object",
+    "description": "Task Status model based on actual API response",
+    "title": "TaskStatus",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Type of status.",
+      "title": "Type"
+     },
+     "color": {
+      "type": "string",
+      "description": "Color code associated with the status.",
+      "title": "Color"
+     },
+     "status": {
+      "type": "string",
+      "description": "Status name (e.g., 'todo', 'in progress', 'complete').",
+      "title": "Status"
+     },
+     "orderindex": {
+      "type": "number",
+      "description": "Order index of the status.",
+      "title": "Orderindex"
+     }
+    },
+    "required": [
+     "status",
+     "type",
+     "color"
+    ]
+   },
+   "ClickUpTask": {
+    "type": "object",
+    "description": "ClickUp Task model based on actual API response",
+    "title": "ClickUpTask",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier of the task.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "Direct URL to access the task in ClickUp.",
+      "title": "Url"
+     },
+     "list": {
+      "description": "The list that contains the task.",
+      "title": "List",
+      "$ref": "#/$defs/TaskList"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name or title of the task.",
+      "title": "Name"
+     },
+     "tags": {
+      "type": "array",
+      "description": "Array of tags for categorizing the task.",
+      "title": "Tags",
+      "items": {
+       "$ref": "#/$defs/TaskTag"
+      }
+     },
+     "space": {
+      "description": "The space that contains the task.",
+      "title": "Space",
+      "$ref": "#/$defs/TaskSpace"
+     },
+     "folder": {
+      "description": "The folder that contains the task.",
+      "title": "Folder",
+      "$ref": "#/$defs/TaskProject"
+     },
+     "parent": {
+      "type": "string",
+      "description": "Parent task ID if this is a subtask, null otherwise.",
+      "title": "Parent"
+     },
+     "points": {
+      "type": "number",
+      "description": "Point value to quantify task size or effort.",
+      "title": "Points"
+     },
+     "status": {
+      "description": "Current status of the task with preset values.",
+      "title": "Status",
+      "$ref": "#/$defs/TaskStatus"
+     },
+     "creator": {
+      "description": "User who created the task.",
+      "title": "Creator",
+      "$ref": "#/$defs/ClickUpUser"
+     },
+     "project": {
+      "description": "The project that contains the task.",
+      "title": "Project",
+      "$ref": "#/$defs/TaskProject"
+     },
+     "sharing": {
+      "description": "Sharing settings and information for the task.",
+      "title": "Sharing",
+      "$ref": "#/$defs/TaskSharing"
+     },
+     "team_id": {
+      "type": "string",
+      "description": "Team ID associated with the task.",
+      "title": "Team Id"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Indicates whether the task is archived.",
+      "title": "Archived"
+     },
+     "due_date": {
+      "type": "string",
+      "description": "Unix timestamp in milliseconds for the task due date, null if not set.",
+      "title": "Due Date"
+     },
+     "priority": {
+      "description": "Priority level of the task (1=Urgent, 2=High, 3=Normal, 4=Low).",
+      "title": "Priority",
+      "$ref": "#/$defs/TaskPriority"
+     },
+     "watchers": {
+      "type": "array",
+      "description": "Array of users watching the task.",
+      "title": "Watchers",
+      "items": {
+       "$ref": "#/$defs/ClickUpUser"
+      }
+     },
+     "assignees": {
+      "type": "array",
+      "description": "Array of users assigned to the task.",
+      "title": "Assignees",
+      "items": {
+       "$ref": "#/$defs/ClickUpUser"
+      }
+     },
+     "custom_id": {
+      "type": "string",
+      "description": "Custom ID assigned to the task.",
+      "title": "Custom Id"
+     },
+     "date_done": {
+      "type": "string",
+      "description": "Unix timestamp in milliseconds when the task was marked as done.",
+      "title": "Date Done"
+     },
+     "checklists": {
+      "type": "array",
+      "description": "Array of checklists associated with the task.",
+      "title": "Checklists",
+      "items": {
+       "$ref": "#/$defs/TaskChecklist"
+      }
+     },
+     "orderindex": {
+      "type": "string",
+      "description": "Order index value for task positioning (legacy field, still returned but no longer actively used for ordering).",
+      "title": "Orderindex"
+     },
+     "start_date": {
+      "type": "string",
+      "description": "Unix timestamp in milliseconds for the task start date, null if not set.",
+      "title": "Start Date"
+     },
+     "time_spent": {
+      "type": "integer",
+      "description": "Time tracked on the task in milliseconds, only included for tasks with time entries.",
+      "title": "Time Spent"
+     },
+     "attachments": {
+      "type": "array",
+      "description": "Array of attachments on the task.",
+      "title": "Attachments",
+      "items": {
+       "type": "object",
+       "additionalProperties": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "boolean"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      }
+     },
+     "date_closed": {
+      "type": "string",
+      "description": "Unix timestamp in milliseconds when the task was closed, null if task is open.",
+      "title": "Date Closed"
+     },
+     "description": {
+      "type": "string",
+      "description": "HTML formatted description of the task.",
+      "title": "Description"
+     },
+     "date_created": {
+      "type": "string",
+      "description": "Unix timestamp in milliseconds when the task was created.",
+      "title": "Date Created"
+     },
+     "date_updated": {
+      "type": "string",
+      "description": "Unix timestamp in milliseconds when the task was last updated.",
+      "title": "Date Updated"
+     },
+     "dependencies": {
+      "type": "array",
+      "description": "Array of task dependencies.",
+      "title": "Dependencies",
+      "items": {
+       "$ref": "#/$defs/TaskDependency"
+      }
+     },
+     "linked_tasks": {
+      "type": "array",
+      "description": "Array of tasks linked to this task.",
+      "title": "Linked Tasks",
+      "items": {
+       "$ref": "#/$defs/LinkedTask"
+      }
+     },
+     "text_content": {
+      "type": "string",
+      "description": "Plain text content of the task description.",
+      "title": "Text Content"
+     },
+     "custom_fields": {
+      "type": "array",
+      "description": "Array of custom field values for flexible task management.",
+      "title": "Custom Fields",
+      "items": {
+       "$ref": "#/$defs/CustomField"
+      }
+     },
+     "time_estimate": {
+      "type": "integer",
+      "description": "Estimated time to complete the task in milliseconds.",
+      "title": "Time Estimate"
+     },
+     "permission_level": {
+      "type": "string",
+      "description": "User's permission level for the task (e.g., 'create', 'edit', 'admin').",
+      "title": "Permission Level"
+     },
+     "markdown_description": {
+      "type": "string",
+      "description": "Markdown formatted description of the task.",
+      "title": "Markdown Description"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "status",
+     "date_created",
+     "date_updated",
+     "archived",
+     "creator",
+     "list",
+     "space",
+     "url",
+     "team_id"
+    ]
+   },
+   "ClickUpUser": {
+    "type": "object",
+    "description": "ClickUp User model based on actual API response",
+    "title": "ClickUpUser",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "User ID of the user.",
+      "title": "Id"
+     },
+     "color": {
+      "type": "string",
+      "description": "Color code associated with the user.",
+      "title": "Color"
+     },
+     "email": {
+      "type": "string",
+      "description": "Email address of the user.",
+      "title": "Email"
+     },
+     "initials": {
+      "type": "string",
+      "description": "Initials of the user.",
+      "title": "Initials"
+     },
+     "username": {
+      "type": "string",
+      "description": "Username of the user.",
+      "title": "Username"
+     },
+     "profilePicture": {
+      "type": "string",
+      "description": "URL to the user's profile picture.",
+      "title": "Profile Picture"
+     }
+    },
+    "required": [
+     "id"
+    ]
+   },
+   "CustomField": {
+    "type": "object",
+    "description": "Custom Field model based on actual API response",
+    "title": "CustomField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Custom field ID.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Custom field name.",
+      "title": "Name"
+     },
+     "type": {
+      "type": "string",
+      "description": "Custom field type (e.g., text, number, date, dropdown, tasks).",
+      "title": "Type"
+     },
+     "value": {
+      "description": "The value of the custom field, varies by type. Can be a string, number, boolean, list of values (including task objects for 'tasks' type fields), or dictionary.",
+      "title": "Value"
+     },
+     "required": {
+      "type": "boolean",
+      "description": "Whether the custom field is required.",
+      "title": "Required"
+     },
+     "type_config": {
+      "type": "object",
+      "description": "Configuration object for the custom field type.",
+      "title": "Type Config",
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        },
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "number"
+        },
+        {
+         "type": "array",
+         "items": {}
+        },
+        {
+         "type": "object",
+         "additionalProperties": true
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "date_created": {
+      "type": "string",
+      "description": "Unix timestamp when the custom field was created.",
+      "title": "Date Created"
+     },
+     "value_richtext": {
+      "description": "Rich text formatted value (JSON or string) for text-based custom fields.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "object",
+        "additionalProperties": true
+       }
+      ],
+      "title": "Value Richtext"
+     },
+     "hide_from_guests": {
+      "type": "boolean",
+      "description": "Whether the custom field is hidden from guests.",
+      "title": "Hide From Guests"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "type"
+    ]
+   },
+   "TaskProject": {
+    "type": "object",
+    "description": "Task Project/Folder model based on actual API response",
+    "title": "TaskProject",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Project/Folder ID.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Project/Folder name.",
+      "title": "Name"
+     },
+     "access": {
+      "type": "boolean",
+      "description": "Whether the user has access to the project/folder.",
+      "title": "Access"
+     },
+     "hidden": {
+      "type": "boolean",
+      "description": "Whether the project/folder is hidden.",
+      "title": "Hidden"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "hidden",
+     "access"
+    ]
+   },
+   "TaskSharing": {
+    "type": "object",
+    "description": "Task Sharing model based on actual API response",
+    "title": "TaskSharing",
+    "properties": {
+     "token": {
+      "type": "string",
+      "description": "Public sharing token.",
+      "title": "Token"
+     },
+     "public": {
+      "type": "boolean",
+      "description": "Whether the task is publicly shared.",
+      "title": "Public"
+     },
+     "permissions": {
+      "description": "Detailed permission settings for public access.",
+      "title": "Permissions",
+      "$ref": "#/$defs/SharingPermissions"
+     },
+     "public_fields": {
+      "type": "array",
+      "description": "Array of field names visible in public share.",
+      "title": "Public Fields",
+      "items": {
+       "type": "string"
+      }
+     },
+     "seo_optimized": {
+      "type": "boolean",
+      "description": "Whether the public share is SEO optimized.",
+      "title": "Seo Optimized"
+     },
+     "permission_level": {
+      "type": "integer",
+      "description": "Permission level integer for public access.",
+      "title": "Permission Level"
+     },
+     "public_share_expires_on": {
+      "type": "string",
+      "description": "Unix timestamp when the public share expires.",
+      "title": "Public Share Expires On"
+     }
+    }
+   },
+   "TaskPriority": {
+    "type": "object",
+    "description": "Task Priority model based on actual API response",
+    "title": "TaskPriority",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Priority ID (1-4).",
+      "title": "Id"
+     },
+     "color": {
+      "type": "string",
+      "description": "Color code associated with the priority.",
+      "title": "Color"
+     },
+     "priority": {
+      "type": "string",
+      "description": "Priority name.",
+      "title": "Priority"
+     },
+     "orderindex": {
+      "type": "string",
+      "description": "Order index of the priority.",
+      "title": "Orderindex"
+     }
+    },
+    "required": [
+     "id",
+     "priority",
+     "color",
+     "orderindex"
+    ]
+   },
+   "ChecklistItem": {
+    "type": "object",
+    "description": "Checklist Item model based on actual API response",
+    "title": "ChecklistItem",
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "parent": {
+      "type": "string",
+      "title": "Parent"
+     },
+     "assignee": {
+      "title": "Assignee",
+      "$ref": "#/$defs/ClickUpUser"
+     },
+     "children": {
+      "type": "array",
+      "title": "Children",
+      "default": [],
+      "items": {}
+     },
+     "due_date": {
+      "type": "string",
+      "title": "Due Date"
+     },
+     "resolved": {
+      "type": "boolean",
+      "title": "Resolved"
+     },
+     "orderindex": {
+      "type": "integer",
+      "title": "Orderindex"
+     },
+     "start_date": {
+      "type": "string",
+      "title": "Start Date"
+     },
+     "date_created": {
+      "type": "string",
+      "title": "Date Created"
+     },
+     "due_date_time": {
+      "type": "boolean",
+      "title": "Due Date Time"
+     },
+     "group_assignee": {
+      "type": "object",
+      "title": "Group Assignee",
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        },
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "start_date_time": {
+      "type": "boolean",
+      "title": "Start Date Time"
+     },
+     "sent_due_date_notif": {
+      "type": "string",
+      "title": "Sent Due Date Notif"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "resolved"
+    ]
+   },
+   "TaskChecklist": {
+    "type": "object",
+    "description": "Task Checklist model based on actual API response",
+    "title": "TaskChecklist",
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "items": {
+      "type": "array",
+      "title": "Items",
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/ChecklistItem"
+      }
+     },
+     "creator": {
+      "type": "integer",
+      "title": "Creator"
+     },
+     "task_id": {
+      "type": "string",
+      "title": "Task Id"
+     },
+     "resolved": {
+      "type": "integer",
+      "title": "Resolved"
+     },
+     "orderindex": {
+      "type": "integer",
+      "title": "Orderindex"
+     },
+     "unresolved": {
+      "type": "integer",
+      "title": "Unresolved"
+     },
+     "date_created": {
+      "type": "string",
+      "title": "Date Created"
+     }
+    },
+    "required": [
+     "id",
+     "task_id",
+     "name"
+    ]
+   },
+   "TaskDependency": {
+    "type": "object",
+    "description": "Task Dependency model based on actual API response",
+    "title": "TaskDependency",
+    "properties": {
+     "type": {
+      "type": "integer",
+      "description": "Type of dependency.",
+      "title": "Type"
+     },
+     "userid": {
+      "description": "User ID who created the dependency.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "integer"
+       }
+      ],
+      "title": "Userid"
+     },
+     "task_id": {
+      "type": "string",
+      "description": "ID of the dependent task.",
+      "title": "Task Id"
+     },
+     "chain_id": {
+      "type": "string",
+      "description": "Chain ID for grouped dependencies.",
+      "title": "Chain Id"
+     },
+     "depends_on": {
+      "type": "string",
+      "description": "ID of the task this depends on.",
+      "title": "Depends On"
+     },
+     "date_created": {
+      "type": "string",
+      "description": "Unix timestamp when the dependency was created.",
+      "title": "Date Created"
+     },
+     "workspace_id": {
+      "type": "string",
+      "description": "Workspace ID where the dependency exists.",
+      "title": "Workspace Id"
+     }
+    },
+    "required": [
+     "task_id",
+     "depends_on",
+     "type",
+     "date_created",
+     "userid",
+     "workspace_id"
+    ]
+   },
+   "GetTasksResponse": {
+    "type": "object",
+    "description": "Response schema for `GetTasks` based on actual API response",
+    "title": "GetTasksResponse",
+    "properties": {
+     "tasks": {
+      "type": "array",
+      "description": "Array of task objects returned by the endpoint, limited to 100 tasks per page.",
+      "title": "Tasks",
+      "items": {
+       "$ref": "#/$defs/ClickUpTask"
+      }
+     },
+     "last_page": {
+      "type": "boolean",
+      "description": "Whether this is the last page of results.",
+      "title": "Last Page"
+     }
+    },
+    "required": [
+     "tasks",
+     "last_page"
+    ]
+   },
+   "SharingPermissions": {
+    "type": "object",
+    "description": "Sharing Permissions model for public task access control",
+    "title": "SharingPermissions",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Permission level name (e.g., 'can read', 'can edit').",
+      "title": "Name"
+     },
+     "can_comment": {
+      "type": "boolean",
+      "description": "Whether public users can comment on the task.",
+      "title": "Can Comment"
+     }
+    }
+   }
+  }
+ }
+}

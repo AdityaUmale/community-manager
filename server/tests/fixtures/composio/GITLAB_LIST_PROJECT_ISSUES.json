@@ -1,0 +1,797 @@
+{
+ "slug": "GITLAB_LIST_PROJECT_ISSUES",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "description": "Project identifier: numeric ID (e.g., 123) or namespace path in format 'namespace/project-name' (e.g., 'my-group/my-project'). Path must use forward slash / as separator. URL-encoding is handled automatically.",
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "title": "Id",
+    "examples": [
+     "123",
+     "my-group/my-project"
+    ]
+   },
+   "iids": {
+    "type": "array",
+    "description": "Return specific issues by their internal IDs.",
+    "title": "Iids[]",
+    "items": {
+     "type": "integer"
+    },
+    "examples": [
+     [
+      1,
+      2,
+      3
+     ]
+    ]
+   },
+   "page": {
+    "type": "integer",
+    "description": "The page of results to return. Defaults to 1.",
+    "title": "Page",
+    "examples": [
+     1
+    ]
+   },
+   "sort": {
+    "type": "string",
+    "description": "Order direction. Default: desc.",
+    "title": "Sort",
+    "enum": [
+     "asc",
+     "desc"
+    ],
+    "examples": [
+     "asc"
+    ]
+   },
+   "scope": {
+    "type": "string",
+    "description": "Filter scope. Default: all.",
+    "title": "Scope",
+    "enum": [
+     "created_by_me",
+     "assigned_to_me",
+     "all"
+    ],
+    "examples": [
+     "all"
+    ]
+   },
+   "state": {
+    "type": "string",
+    "description": "Filter by issue state.",
+    "title": "State",
+    "enum": [
+     "all",
+     "opened",
+     "closed"
+    ],
+    "examples": [
+     "opened"
+    ]
+   },
+   "labels": {
+    "type": "string",
+    "description": "Comma-separated label names; issues must have all specified labels.",
+    "title": "Labels",
+    "examples": [
+     "bug,critical"
+    ]
+   },
+   "search": {
+    "type": "string",
+    "description": "Search in title and description.",
+    "title": "Search",
+    "examples": [
+     "authentication bug"
+    ]
+   },
+   "weight": {
+    "type": "integer",
+    "description": "Filter by weight value. Premium/Ultimate only.",
+    "title": "Weight",
+    "examples": [
+     3
+    ]
+   },
+   "epic_id": {
+    "type": "integer",
+    "description": "Issues associated with a specific epic ID. Premium/Ultimate only.",
+    "title": "Epic Id",
+    "examples": [
+     42
+    ]
+   },
+   "due_date": {
+    "type": "string",
+    "description": "Filter by due date status.",
+    "title": "Due Date",
+    "enum": [
+     "0",
+     "any",
+     "today",
+     "tomorrow",
+     "overdue",
+     "week",
+     "month",
+     "next_month_and_previous_two_weeks"
+    ],
+    "examples": [
+     "overdue"
+    ]
+   },
+   "order_by": {
+    "type": "string",
+    "description": "Sort by the specified field. Default: created_at.",
+    "title": "Order By",
+    "enum": [
+     "created_at",
+     "updated_at",
+     "priority",
+     "due_date",
+     "relative_position",
+     "label_priority",
+     "milestone_due",
+     "popularity",
+     "weight"
+    ],
+    "examples": [
+     "updated_at"
+    ]
+   },
+   "per_page": {
+    "type": "integer",
+    "description": "The number of results per page. Defaults to 20.",
+    "title": "Per Page",
+    "examples": [
+     20
+    ]
+   },
+   "author_id": {
+    "type": "integer",
+    "description": "Return issues created by a specific user ID.",
+    "title": "Author Id",
+    "examples": [
+     10
+    ]
+   },
+   "milestone": {
+    "type": "string",
+    "description": "Filter by milestone title.",
+    "title": "Milestone",
+    "examples": [
+     "v1.0"
+    ]
+   },
+   "issue_type": {
+    "type": "string",
+    "description": "Filter by issue type.",
+    "title": "Issue Type",
+    "enum": [
+     "issue",
+     "incident",
+     "test_case",
+     "task"
+    ],
+    "examples": [
+     "issue"
+    ]
+   },
+   "assignee_id": {
+    "description": "Return issues assigned to a specific user ID. Use the string 'None' for unassigned issues or 'Any' for issues assigned to someone.",
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "title": "Assignee Id",
+    "examples": [
+     5,
+     "None",
+     "Any"
+    ]
+   },
+   "confidential": {
+    "type": "boolean",
+    "description": "Filter confidential or public issues.",
+    "title": "Confidential",
+    "examples": [
+     false
+    ]
+   },
+   "iteration_id": {
+    "type": "integer",
+    "description": "Issues assigned to a specific iteration. Premium/Ultimate only.",
+    "title": "Iteration Id",
+    "examples": [
+     7
+    ]
+   },
+   "created_after": {
+    "type": "string",
+    "description": "Issues created on or after this time. Expected in ISO 8601 format (2019-03-15T08:00:00Z).",
+    "title": "Created After",
+    "format": "date-time",
+    "examples": [
+     "2019-03-15T08:00:00Z"
+    ]
+   },
+   "updated_after": {
+    "type": "string",
+    "description": "Issues updated on or after this time. Expected in ISO 8601 format (2019-03-15T08:00:00Z).",
+    "title": "Updated After",
+    "format": "date-time",
+    "examples": [
+     "2019-03-15T08:00:00Z"
+    ]
+   },
+   "created_before": {
+    "type": "string",
+    "description": "Issues created on or before this time. Expected in ISO 8601 format (2019-03-15T08:00:00Z).",
+    "title": "Created Before",
+    "format": "date-time",
+    "examples": [
+     "2019-03-16T08:00:00Z"
+    ]
+   },
+   "updated_before": {
+    "type": "string",
+    "description": "Issues updated on or before this time. Expected in ISO 8601 format (2019-03-15T08:00:00Z).",
+    "title": "Updated Before",
+    "format": "date-time",
+    "examples": [
+     "2019-03-16T08:00:00Z"
+    ]
+   },
+   "author_username": {
+    "type": "string",
+    "description": "Return issues created by a specific username.",
+    "title": "Author Username",
+    "examples": [
+     "jane_doe"
+    ]
+   },
+   "iteration_title": {
+    "type": "string",
+    "description": "Issues assigned to iteration with given title. Premium/Ultimate only.",
+    "title": "Iteration Title",
+    "examples": [
+     "Sprint 1"
+    ]
+   },
+   "assignee_username": {
+    "type": "array",
+    "description": "Return issues assigned to given username(s).",
+    "title": "Assignee Username[]",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "john_doe"
+     ]
+    ]
+   },
+   "my_reaction_emoji": {
+    "type": "string",
+    "description": "Issues reacted to by authenticated user with specified emoji.",
+    "title": "My Reaction Emoji",
+    "examples": [
+     "thumbsup"
+    ]
+   },
+   "with_labels_details": {
+    "type": "boolean",
+    "description": "Return detailed label information (name, color, description, HTML description, text color). Default: false.",
+    "title": "With Labels Details",
+    "examples": [
+     true
+    ]
+   }
+  },
+  "required": [
+   "id"
+  ],
+  "title": "ListProjectIssuesRequest"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/ListProjectIssuesResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "ListProjectIssuesResponseWrapper",
+  "$defs": {
+   "User": {
+    "type": "object",
+    "title": "User",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "User ID.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "User name.",
+      "title": "Name"
+     },
+     "state": {
+      "type": "string",
+      "description": "User state (e.g., active, blocked).",
+      "title": "State"
+     },
+     "web_url": {
+      "type": "string",
+      "description": "URL to user's profile.",
+      "title": "Web Url"
+     },
+     "username": {
+      "type": "string",
+      "description": "Username.",
+      "title": "Username"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "URL to user's avatar.",
+      "title": "Avatar Url"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "username",
+     "state",
+     "web_url"
+    ]
+   },
+   "Issue": {
+    "type": "object",
+    "title": "Issue",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Issue ID.",
+      "title": "Id"
+     },
+     "iid": {
+      "type": "integer",
+      "description": "Issue internal ID.",
+      "title": "Iid"
+     },
+     "epic": {
+      "type": "object",
+      "description": "Epic associated with the issue. Premium/Ultimate only.",
+      "title": "Epic",
+      "additionalProperties": true
+     },
+     "state": {
+      "type": "string",
+      "description": "Issue state (e.g., opened, closed).",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "Issue title.",
+      "title": "Title"
+     },
+     "_links": {
+      "description": "Links related to the issue.",
+      "title": " Links",
+      "$ref": "#/$defs/IssueLinks"
+     },
+     "author": {
+      "description": "Issue author.",
+      "title": "Author",
+      "$ref": "#/$defs/User"
+     },
+     "labels": {
+      "type": "array",
+      "description": "List of labels.",
+      "title": "Labels",
+      "items": {
+       "type": "string"
+      }
+     },
+     "weight": {
+      "type": "integer",
+      "description": "Issue weight. Premium/Ultimate only.",
+      "title": "Weight"
+     },
+     "upvotes": {
+      "type": "integer",
+      "description": "Number of upvotes.",
+      "title": "Upvotes"
+     },
+     "web_url": {
+      "type": "string",
+      "description": "URL to the issue.",
+      "title": "Web Url"
+     },
+     "assignee": {
+      "description": "Single assignee (deprecated, use assignees).",
+      "title": "Assignee",
+      "$ref": "#/$defs/User"
+     },
+     "due_date": {
+      "type": "string",
+      "description": "Due date.",
+      "title": "Due Date"
+     },
+     "severity": {
+      "type": "string",
+      "description": "Issue severity.",
+      "title": "Severity"
+     },
+     "assignees": {
+      "type": "array",
+      "description": "List of assignees.",
+      "title": "Assignees",
+      "items": {
+       "$ref": "#/$defs/User"
+      }
+     },
+     "closed_at": {
+      "type": "string",
+      "description": "Issue closure timestamp.",
+      "title": "Closed At",
+      "format": "date-time"
+     },
+     "closed_by": {
+      "description": "User who closed the issue.",
+      "title": "Closed By",
+      "$ref": "#/$defs/User"
+     },
+     "downvotes": {
+      "type": "integer",
+      "description": "Number of downvotes.",
+      "title": "Downvotes"
+     },
+     "has_tasks": {
+      "type": "boolean",
+      "description": "Whether the issue has tasks.",
+      "title": "Has Tasks"
+     },
+     "milestone": {
+      "description": "Milestone assigned to the issue.",
+      "title": "Milestone",
+      "$ref": "#/$defs/Milestone"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Issue creation timestamp.",
+      "title": "Created At",
+      "format": "date-time"
+     },
+     "issue_type": {
+      "type": "string",
+      "description": "Issue type (e.g., issue, incident, test_case, task).",
+      "title": "Issue Type"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID.",
+      "title": "Project Id"
+     },
+     "references": {
+      "description": "References related to the issue.",
+      "title": "References",
+      "$ref": "#/$defs/References"
+     },
+     "time_stats": {
+      "description": "Time tracking statistics.",
+      "title": "Time Stats",
+      "$ref": "#/$defs/TimeStats"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Issue update timestamp.",
+      "title": "Updated At",
+      "format": "date-time"
+     },
+     "description": {
+      "type": "string",
+      "description": "Issue description.",
+      "title": "Description"
+     },
+     "task_status": {
+      "type": "string",
+      "description": "Task status string.",
+      "title": "Task Status"
+     },
+     "confidential": {
+      "type": "boolean",
+      "description": "Whether the issue is confidential.",
+      "title": "Confidential"
+     },
+     "health_status": {
+      "type": "string",
+      "description": "Health status. Premium/Ultimate only.",
+      "title": "Health Status"
+     },
+     "user_notes_count": {
+      "type": "integer",
+      "description": "Number of user notes.",
+      "title": "User Notes Count"
+     },
+     "discussion_locked": {
+      "type": "boolean",
+      "description": "Whether discussion is locked.",
+      "title": "Discussion Locked"
+     },
+     "task_completion_status": {
+      "description": "Task completion status.",
+      "title": "Task Completion Status",
+      "$ref": "#/$defs/TaskCompletionStatus"
+     }
+    },
+    "required": [
+     "id",
+     "iid",
+     "project_id",
+     "title",
+     "state",
+     "created_at",
+     "updated_at",
+     "labels",
+     "author",
+     "user_notes_count",
+     "upvotes",
+     "downvotes",
+     "confidential",
+     "web_url"
+    ]
+   },
+   "Milestone": {
+    "type": "object",
+    "title": "Milestone",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Milestone ID.",
+      "title": "Id"
+     },
+     "iid": {
+      "type": "integer",
+      "description": "Milestone internal ID.",
+      "title": "Iid"
+     },
+     "state": {
+      "type": "string",
+      "description": "Milestone state.",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "Milestone title.",
+      "title": "Title"
+     },
+     "due_date": {
+      "type": "string",
+      "description": "Milestone due date.",
+      "title": "Due Date"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Milestone creation timestamp.",
+      "title": "Created At",
+      "format": "date-time"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID.",
+      "title": "Project Id"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Milestone update timestamp.",
+      "title": "Updated At",
+      "format": "date-time"
+     }
+    },
+    "required": [
+     "id",
+     "iid",
+     "project_id",
+     "title",
+     "state",
+     "created_at",
+     "updated_at"
+    ]
+   },
+   "TimeStats": {
+    "type": "object",
+    "title": "TimeStats",
+    "properties": {
+     "time_estimate": {
+      "type": "integer",
+      "description": "Time estimate in seconds.",
+      "title": "Time Estimate"
+     },
+     "total_time_spent": {
+      "type": "integer",
+      "description": "Total time spent in seconds.",
+      "title": "Total Time Spent"
+     },
+     "human_time_estimate": {
+      "type": "string",
+      "description": "Human-readable time estimate.",
+      "title": "Human Time Estimate"
+     },
+     "human_total_time_spent": {
+      "type": "string",
+      "description": "Human-readable total time spent.",
+      "title": "Human Total Time Spent"
+     }
+    },
+    "required": [
+     "time_estimate",
+     "total_time_spent"
+    ]
+   },
+   "IssueLinks": {
+    "type": "object",
+    "title": "IssueLinks",
+    "properties": {
+     "self": {
+      "type": "string",
+      "description": "Link to the issue.",
+      "title": "Self"
+     },
+     "notes": {
+      "type": "string",
+      "description": "Link to issue notes.",
+      "title": "Notes"
+     },
+     "project": {
+      "type": "string",
+      "description": "Link to the project.",
+      "title": "Project"
+     },
+     "award_emoji": {
+      "type": "string",
+      "description": "Link to award emoji.",
+      "title": "Award Emoji"
+     },
+     "closed_as_duplicate_of": {
+      "type": "string",
+      "description": "Link to duplicate issue.",
+      "title": "Closed As Duplicate Of"
+     }
+    },
+    "required": [
+     "self",
+     "notes",
+     "award_emoji",
+     "project"
+    ]
+   },
+   "References": {
+    "type": "object",
+    "title": "References",
+    "properties": {
+     "full": {
+      "type": "string",
+      "description": "Full reference.",
+      "title": "Full"
+     },
+     "short": {
+      "type": "string",
+      "description": "Short reference.",
+      "title": "Short"
+     },
+     "relative": {
+      "type": "string",
+      "description": "Relative reference.",
+      "title": "Relative"
+     }
+    },
+    "required": [
+     "short",
+     "relative",
+     "full"
+    ]
+   },
+   "TaskCompletionStatus": {
+    "type": "object",
+    "title": "TaskCompletionStatus",
+    "properties": {
+     "count": {
+      "type": "integer",
+      "description": "Total task count.",
+      "title": "Count"
+     },
+     "completed_count": {
+      "type": "integer",
+      "description": "Completed task count.",
+      "title": "Completed Count"
+     }
+    },
+    "required": [
+     "count",
+     "completed_count"
+    ]
+   },
+   "ListProjectIssuesResponse": {
+    "type": "object",
+    "title": "ListProjectIssuesResponse",
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Current page number.",
+      "title": "Page"
+     },
+     "total": {
+      "type": "integer",
+      "description": "Total number of items.",
+      "title": "Total"
+     },
+     "issues": {
+      "type": "array",
+      "description": "List of issues for the project.",
+      "title": "Issues",
+      "items": {
+       "$ref": "#/$defs/Issue"
+      }
+     },
+     "per_page": {
+      "type": "integer",
+      "description": "Number of items per page.",
+      "title": "Per Page"
+     },
+     "next_page": {
+      "type": "integer",
+      "description": "Next page number, if available.",
+      "title": "Next Page"
+     },
+     "prev_page": {
+      "type": "integer",
+      "description": "Previous page number, if available.",
+      "title": "Prev Page"
+     },
+     "total_pages": {
+      "type": "integer",
+      "description": "Total number of pages.",
+      "title": "Total Pages"
+     }
+    },
+    "required": [
+     "issues"
+    ]
+   }
+  }
+ }
+}

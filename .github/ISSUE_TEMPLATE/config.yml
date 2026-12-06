@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/AdityaUmale/community-manager/security/advisories/new
+    about: Report security problems privately, not in a public issue.
+  - name: Folktender Cloud support
+    url: https://folktender.com
+    about: For help with your hosted account, use the contact link on the website.

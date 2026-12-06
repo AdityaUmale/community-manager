@@ -1,0 +1,649 @@
+{
+ "slug": "GITHUB_COMPARE_TWO_COMMITS",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "page": {
+    "type": "integer",
+    "description": "Page number of the results to fetch, for pagination when the number of differences (commits or files) is large.",
+    "title": "Page",
+    "default": 1,
+    "examples": [
+     "1",
+     "2"
+    ]
+   },
+   "repo": {
+    "type": "string",
+    "description": "The name of the repository, without the `.git` extension. This field is not case-sensitive.",
+    "title": "Repo",
+    "examples": [
+     "Spoon-Knife",
+     "my-project"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "The username or organization name that owns the repository. This field is not case-sensitive.",
+    "title": "Owner",
+    "examples": [
+     "octocat",
+     "my-organization"
+    ]
+   },
+   "basehead": {
+    "type": "string",
+    "description": "A string specifying the base and head references to compare, in the format `BASE...HEAD`. `BASE` and `HEAD` can be branch names (e.g., `main...develop`), tag names (e.g., `v1.0.0...v1.1.0`), or commit SHAs (abbreviated or full 40-character format). Both abbreviated and full SHAs are accepted; full 40-character SHAs are recommended for reliability in large repositories. Both references must exist in the specified repository. To compare branches across forks in the same network, use the format `OWNER:REF...OWNER:REF` (e.g., `octocat:main...another-user:main`). Do NOT pass GitHub URLs - only plain reference strings like 'main...develop' are accepted.",
+    "title": "Basehead",
+    "examples": [
+     "main...develop",
+     "v1.0.0...v1.1.0",
+     "0e9c6b6...5f8d3a0",
+     "553c2077f0edc3d5dc5d17262f6aa498e69d6f8e...7fd1a60b01f91b314f59955a4e4d4e80d8edf11d",
+     "octocat:main...my-fork-user:main"
+    ]
+   },
+   "per_page": {
+    "type": "integer",
+    "description": "Number of results (e.g., files or commits) to return per page, with a maximum of 100, for pagination.",
+    "title": "Per Page",
+    "default": 30,
+    "examples": [
+     "30",
+     "100"
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo",
+   "basehead"
+  ],
+  "title": "CompareTwoCommitsRequest",
+  "description": "Request schema for `CompareTwoCommits` action. Specifies the repository and the two commit points (base and head) to compare."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/CompareTwoCommitsResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "CompareTwoCommitsResponseWrapper",
+  "$defs": {
+   "FileChange": {
+    "type": "object",
+    "description": "Details of a file changed in the comparison.",
+    "title": "FileChange",
+    "properties": {
+     "sha": {
+      "description": "The SHA that was extracted from the commit.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sha"
+     },
+     "patch": {
+      "type": "string",
+      "description": "The changes made to the file in unified diff format.",
+      "title": "Patch"
+     },
+     "status": {
+      "type": "string",
+      "description": "Change type.",
+      "title": "Status"
+     },
+     "changes": {
+      "type": "integer",
+      "description": "Total count of line modifications.",
+      "title": "Changes"
+     },
+     "raw_url": {
+      "type": "string",
+      "description": "Raw file content URL.",
+      "title": "Raw Url"
+     },
+     "blob_url": {
+      "type": "string",
+      "description": "Direct link to the file blob on GitHub.",
+      "title": "Blob Url"
+     },
+     "filename": {
+      "type": "string",
+      "description": "Name of the modified file.",
+      "title": "Filename"
+     },
+     "additions": {
+      "type": "integer",
+      "description": "Count of lines added to the file.",
+      "title": "Additions"
+     },
+     "deletions": {
+      "type": "integer",
+      "description": "Count of lines removed from the file.",
+      "title": "Deletions"
+     },
+     "contents_url": {
+      "type": "string",
+      "description": "API endpoint for accessing file contents.",
+      "title": "Contents Url"
+     },
+     "previous_filename": {
+      "type": "string",
+      "description": "Original filename for renamed files.",
+      "title": "Previous Filename"
+     }
+    },
+    "required": [
+     "sha",
+     "filename",
+     "status",
+     "additions",
+     "deletions",
+     "changes",
+     "contents_url"
+    ]
+   },
+   "GitHubUser": {
+    "type": "object",
+    "description": "GitHub user who authored or committed the commit.",
+    "title": "GitHubUser",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "User ID.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API endpoint for the user.",
+      "title": "Url"
+     },
+     "type": {
+      "type": "string",
+      "description": "User type (e.g., User, Organization).",
+      "title": "Type"
+     },
+     "login": {
+      "type": "string",
+      "description": "GitHub username.",
+      "title": "Login"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub profile URL.",
+      "title": "Html Url"
+     },
+     "gists_url": {
+      "type": "string",
+      "description": "API endpoint template for user's gists.",
+      "title": "Gists Url"
+     },
+     "repos_url": {
+      "type": "string",
+      "description": "API endpoint for user's repositories.",
+      "title": "Repos Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "URL to user's avatar image.",
+      "title": "Avatar Url"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API endpoint template for user's events.",
+      "title": "Events Url"
+     },
+     "site_admin": {
+      "type": "boolean",
+      "description": "Whether the user is a site administrator.",
+      "title": "Site Admin"
+     },
+     "gravatar_id": {
+      "description": "Gravatar ID.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gravatar Id"
+     },
+     "starred_url": {
+      "type": "string",
+      "description": "API endpoint template for user's starred repositories.",
+      "title": "Starred Url"
+     },
+     "followers_url": {
+      "type": "string",
+      "description": "API endpoint for user's followers.",
+      "title": "Followers Url"
+     },
+     "following_url": {
+      "type": "string",
+      "description": "API endpoint template for users this user follows.",
+      "title": "Following Url"
+     },
+     "user_view_type": {
+      "type": "string",
+      "description": "User view type.",
+      "title": "User View Type"
+     },
+     "organizations_url": {
+      "type": "string",
+      "description": "API endpoint for user's organizations.",
+      "title": "Organizations Url"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "description": "API endpoint for user's subscriptions.",
+      "title": "Subscriptions Url"
+     },
+     "received_events_url": {
+      "type": "string",
+      "description": "API endpoint for events received by the user.",
+      "title": "Received Events Url"
+     }
+    },
+    "required": [
+     "login",
+     "id",
+     "node_id",
+     "avatar_url",
+     "gravatar_id",
+     "url",
+     "html_url",
+     "followers_url",
+     "following_url",
+     "gists_url",
+     "starred_url",
+     "subscriptions_url",
+     "organizations_url",
+     "repos_url",
+     "events_url",
+     "received_events_url",
+     "type",
+     "site_admin"
+    ]
+   },
+   "GitUserInfo": {
+    "type": "object",
+    "description": "Git user information (author or committer).",
+    "title": "GitUserInfo",
+    "properties": {
+     "date": {
+      "type": "string",
+      "description": "Timestamp of the commit.",
+      "title": "Date"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the git user.",
+      "title": "Name"
+     },
+     "email": {
+      "type": "string",
+      "description": "Git email address of the user.",
+      "title": "Email"
+     }
+    },
+    "required": [
+     "name",
+     "email",
+     "date"
+    ]
+   },
+   "ParentCommit": {
+    "type": "object",
+    "description": "Parent commit reference.",
+    "title": "ParentCommit",
+    "properties": {
+     "sha": {
+      "type": "string",
+      "description": "SHA hash of the parent commit.",
+      "title": "Sha"
+     },
+     "url": {
+      "type": "string",
+      "description": "API endpoint for the parent commit.",
+      "title": "Url"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "Web URL for the parent commit.",
+      "title": "Html Url"
+     }
+    },
+    "required": [
+     "sha",
+     "url",
+     "html_url"
+    ]
+   },
+   "Verification": {
+    "type": "object",
+    "description": "Describes the result of verifying the commit's signature.",
+    "title": "Verification",
+    "properties": {
+     "reason": {
+      "type": "string",
+      "description": "Verification status explanation.",
+      "title": "Reason"
+     },
+     "payload": {
+      "description": "Signed value.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Payload"
+     },
+     "verified": {
+      "type": "boolean",
+      "description": "Indicates whether the signature is verified.",
+      "title": "Verified"
+     },
+     "signature": {
+      "description": "Extracted signature data.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Signature"
+     },
+     "verified_at": {
+      "type": "string",
+      "description": "Verification timestamp.",
+      "title": "Verified At"
+     }
+    },
+    "required": [
+     "verified",
+     "reason",
+     "signature",
+     "payload"
+    ]
+   },
+   "CommitDetails": {
+    "type": "object",
+    "description": "Complete commit object with GitHub metadata.",
+    "title": "CommitDetails",
+    "properties": {
+     "sha": {
+      "type": "string",
+      "description": "SHA for the commit.",
+      "title": "Sha"
+     },
+     "url": {
+      "type": "string",
+      "description": "API endpoint for the commit.",
+      "title": "Url"
+     },
+     "author": {
+      "description": "GitHub user who authored the commit.",
+      "anyOf": [
+       {
+        "$ref": "#/$defs/GitHubUser"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Author"
+     },
+     "commit": {
+      "title": "Commit",
+      "$ref": "#/$defs/GitCommitDetails"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier.",
+      "title": "Node Id"
+     },
+     "parents": {
+      "type": "array",
+      "description": "Array of parent commit references.",
+      "title": "Parents",
+      "items": {
+       "$ref": "#/$defs/ParentCommit"
+      }
+     },
+     "html_url": {
+      "type": "string",
+      "description": "Web browser URL for the commit.",
+      "title": "Html Url"
+     },
+     "committer": {
+      "description": "GitHub user who committed the commit.",
+      "anyOf": [
+       {
+        "$ref": "#/$defs/GitHubUser"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Committer"
+     },
+     "comments_url": {
+      "type": "string",
+      "description": "API endpoint for commit comments.",
+      "title": "Comments Url"
+     }
+    },
+    "required": [
+     "sha",
+     "node_id",
+     "url",
+     "html_url",
+     "comments_url",
+     "commit",
+     "author",
+     "committer",
+     "parents"
+    ]
+   },
+   "TreeReference": {
+    "type": "object",
+    "description": "Reference to the tree object representing the file hierarchy.",
+    "title": "TreeReference",
+    "properties": {
+     "sha": {
+      "type": "string",
+      "description": "Tree SHA identifier.",
+      "title": "Sha"
+     },
+     "url": {
+      "type": "string",
+      "description": "API endpoint for the tree.",
+      "title": "Url"
+     }
+    },
+    "required": [
+     "sha",
+     "url"
+    ]
+   },
+   "GitCommitDetails": {
+    "type": "object",
+    "description": "Git commit details.",
+    "title": "GitCommitDetails",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "API endpoint for the git commit.",
+      "title": "Url"
+     },
+     "tree": {
+      "title": "Tree",
+      "$ref": "#/$defs/TreeReference"
+     },
+     "author": {
+      "description": "Git author information.",
+      "title": "Author",
+      "$ref": "#/$defs/GitUserInfo"
+     },
+     "message": {
+      "type": "string",
+      "description": "Message describing the purpose of the commit.",
+      "title": "Message"
+     },
+     "committer": {
+      "description": "Git committer information.",
+      "title": "Committer",
+      "$ref": "#/$defs/GitUserInfo"
+     },
+     "verification": {
+      "title": "Verification",
+      "$ref": "#/$defs/Verification"
+     },
+     "comment_count": {
+      "type": "integer",
+      "description": "Number of comments on the commit.",
+      "title": "Comment Count"
+     }
+    },
+    "required": [
+     "author",
+     "committer",
+     "message",
+     "tree",
+     "url",
+     "comment_count",
+     "verification"
+    ]
+   },
+   "CompareTwoCommitsResponse": {
+    "type": "object",
+    "description": "Response schema for `CompareTwoCommits` action. Contains the detailed comparison between two specified commit points.",
+    "title": "CompareTwoCommitsResponse",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "API endpoint URL for the comparison.",
+      "title": "Url"
+     },
+     "files": {
+      "type": "array",
+      "description": "Array of changed files (limited to 300 files, only on first page of results).",
+      "title": "Files",
+      "items": {
+       "$ref": "#/$defs/FileChange"
+      }
+     },
+     "status": {
+      "type": "string",
+      "description": "Comparison status indicating relationship between commits.",
+      "title": "Status"
+     },
+     "commits": {
+      "type": "array",
+      "description": "Array of all commits in the comparison range.",
+      "title": "Commits",
+      "items": {
+       "$ref": "#/$defs/CommitDetails"
+      }
+     },
+     "ahead_by": {
+      "type": "integer",
+      "description": "Number of commits ahead of the base.",
+      "title": "Ahead By"
+     },
+     "diff_url": {
+      "type": "string",
+      "description": "URL to download the diff format.",
+      "title": "Diff Url"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web interface URL for the comparison.",
+      "title": "Html Url"
+     },
+     "behind_by": {
+      "type": "integer",
+      "description": "Number of commits behind the base.",
+      "title": "Behind By"
+     },
+     "patch_url": {
+      "type": "string",
+      "description": "URL to download the patch format.",
+      "title": "Patch Url"
+     },
+     "base_commit": {
+      "description": "Details of the base commit.",
+      "title": "Base Commit",
+      "$ref": "#/$defs/CommitDetails"
+     },
+     "permalink_url": {
+      "type": "string",
+      "description": "Permanent link to the comparison.",
+      "title": "Permalink Url"
+     },
+     "total_commits": {
+      "type": "integer",
+      "description": "Total number of commits in the comparison.",
+      "title": "Total Commits"
+     },
+     "merge_base_commit": {
+      "description": "Details of the merge base commit (common ancestor).",
+      "title": "Merge Base Commit",
+      "$ref": "#/$defs/CommitDetails"
+     }
+    },
+    "required": [
+     "url",
+     "html_url",
+     "permalink_url",
+     "diff_url",
+     "patch_url",
+     "base_commit",
+     "merge_base_commit",
+     "status",
+     "ahead_by",
+     "behind_by",
+     "total_commits",
+     "commits"
+    ]
+   }
+  }
+ }
+}

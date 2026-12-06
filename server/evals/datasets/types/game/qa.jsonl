@@ -1,0 +1,12 @@
+{"id": "gq01", "question": "does pc and xbox have crossplay", "answerable": true, "expectedPaths": ["/docs"], "notes": "Yes, PC, PS5 and Xbox; progress doesn't transfer."}
+{"id": "gq02", "question": "where does emberfall keep save files on windows", "answerable": true, "expectedPaths": ["/docs/saves"], "notes": "AppData\\LocalLow\\LanternForge\\Emberfall\\Saves"}
+{"id": "gq03", "question": "my world got corrupted after a crash on pc, is there a backup somewhere?", "answerable": true, "expectedPaths": ["/docs/saves"], "notes": "Last 5 autosaves in Saves\\Backups on PC. Names the platform: without it, asking which platform is right."}
+{"id": "gq04", "question": "max players on a dedicated server?", "answerable": true, "expectedPaths": ["/docs/servers"], "notes": "8"}
+{"id": "gq05", "question": "which ports do i open for a dedicated server", "answerable": true, "expectedPaths": ["/docs/servers"], "notes": "UDP 7777 and 7778"}
+{"id": "gq06", "question": "what did the last patch fix?", "answerable": true, "expectedPaths": ["/docs/patch-notes"], "notes": "1.4.2: crash over 200 structures, bears in walls, swimming stamina."}
+{"id": "gq07", "question": "is the ps5 achievement bug known? into the ash won't unlock", "answerable": true, "expectedPaths": ["/docs/known-issues"], "notes": "Known; fixed in the next patch."}
+{"id": "gq08", "question": "how do I get a refund", "answerable": true, "expectedPaths": ["/docs/support"], "notes": "Through the store you bought from."}
+{"id": "gq09", "question": "is there a hardcore permadeath mode?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "gq10", "question": "what are the minimum pc specs?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "gq11", "question": "will there be a physical edition for ps5?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "gq12", "question": "can I play it on steam deck?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}

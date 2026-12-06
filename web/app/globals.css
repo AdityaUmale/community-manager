@@ -1,0 +1,773 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   DESIGN TOKENS. Rules and usage live in web/DESIGN.md.
+   Every color is light-dark(light, dark): it follows the system
+   until the person picks a theme, which sets data-theme on <html>.
+   Don't write dark: variants in components; use these tokens.
+   ============================================================ */
+:root {
+  color-scheme: light dark;
+
+  /* surfaces: the app background is warm off-white, working surfaces are white */
+  --bg: light-dark(#fbfaf8, #161615);
+  --sidebar: light-dark(#f4f3f0, #121211);
+  --surface: light-dark(#ffffff, #1c1c1b);
+  --surface-2: light-dark(#f6f5f2, #242423); /* hover, nested */
+  --surface-3: light-dark(#eeede9, #2c2c2a); /* pressed, selected */
+  --overlay: light-dark(rgb(24 22 19 / 0.28), rgb(0 0 0 / 0.55));
+  --sky: light-dark(#f7f7f3, #1a1a19); /* landing page backdrops */
+
+  /* lines */
+  --border: light-dark(#e9e7e2, #2c2b29);
+  --border-strong: light-dark(#dad7d0, #3a3936);
+
+  /* text: text-3 is the lightest gray allowed for anything people read */
+  --text: light-dark(#1d1c1a, #eceae5);
+  --text-2: light-dark(#57544e, #b5b2ab);
+  --text-3: light-dark(#6b6760, #9a968f);
+  --text-4: light-dark(#8c8880, #6f6c66); /* placeholders, disabled, decorative icons */
+
+  /* accent: Cobalt, the only brand color */
+  --accent: light-dark(#2f5fd0, #7fa2f5);
+  --accent-hover: light-dark(#2a55bb, #95b3f7);
+  --on-accent: light-dark(#ffffff, #111318);
+  /* Opaque, so a badge on a selected row doesn't stack two tints (contrast stays above 4.5:1). */
+  --accent-soft: light-dark(#ecf1fb, #2a2f3a);
+  --accent-line: light-dark(rgb(47 95 208 / 0.35), rgb(127 162 245 / 0.4));
+
+  /* status: each means one thing, and always comes with a word */
+  --success: light-dark(#25754b, #5cba86);
+  /* Status tints are opaque too, so a badge on a selected row keeps its contrast. */
+  --success-soft: light-dark(#e9f1ed, #25322a);
+  --warning: light-dark(#8f5e0e, #d8a443);
+  --warning-soft: light-dark(#f8f1e3, #362f21);
+  --danger: light-dark(#b23c30, #e57d70);
+  --danger-soft: light-dark(#f8eeec, #382a27);
+
+  /* elevation: flat at rest, shadows only on things that float */
+  --shadow-tint: light-dark(rgb(28 25 20 / 0.06), rgb(0 0 0 / 0.4));
+  --shadow-tint-strong: light-dark(rgb(28 25 20 / 0.16), rgb(0 0 0 / 0.6));
+
+  /*
+   * Rings, not borders (after statsnap's dashboard): cards and controls are outlined with a 1px
+   * box-shadow ring and a soft 1-2px drop, so a 30px button is really 30px. A card can recolor
+   * its ring with --card-ring (a warning or danger card).
+   */
+  --drop-card: light-dark(rgb(18 18 18 / 0.04), rgb(0 0 0 / 0.4));
+  --drop-control: light-dark(rgb(40 40 40 / 0.08), rgb(0 0 0 / 0.4));
+  --drop-pop-1: light-dark(rgb(9 9 11 / 0.12), rgb(0 0 0 / 0.6));
+  --drop-pop-2: light-dark(rgb(9 9 11 / 0.06), rgb(0 0 0 / 0.3));
+  --warning-line: light-dark(rgb(143 94 14 / 0.3), rgb(216 164 67 / 0.35));
+  --danger-line: light-dark(rgb(178 60 48 / 0.3), rgb(229 125 112 / 0.35));
+  --ring-focus: light-dark(rgb(47 95 208 / 0.45), rgb(127 162 245 / 0.55));
+
+  /* charts: categorical slots checked with the dataviz validator (lightness, chroma, colorblind
+     separation, contrast) on white and on the dark surface; the gray is "the rest", not a category.
+     Light aqua is under 3:1 on white, so every chart has a table view. */
+  --chart-1: light-dark(#2f5fd0, #4f7ae6); /* blue */
+  --chart-2: light-dark(#1baf7a, #199e70); /* aqua */
+  --chart-3: light-dark(#eb6834, #d95926); /* orange */
+  --chart-rest: light-dark(#8c8880, #6f6c66);
+
+  /* rows: a 4% hover, and the current page tinted with the accent */
+  --tint-hover: light-dark(rgb(28 25 20 / 0.04), rgb(255 255 255 / 0.05));
+  --nav-active: light-dark(rgb(47 95 208 / 0.1), rgb(127 162 245 / 0.16));
+
+  /* tooltips: dark chips in both themes */
+  --tooltip: light-dark(#282725, #3a3936);
+  --on-tooltip: light-dark(#ffffff, #f3f1ec);
+
+  /* a raised control (filter fields, the sidebar toggle) has a white top edge inside its ring */
+  --raised-edge: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.05));
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/*
+ * Only the landing page uses dark: (its paintings dim at night). It follows data-theme like the
+ * tokens do. The app uses light-dark() tokens instead.
+ */
+@custom-variant dark {
+  &:where([data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  /*
+   * The type scale after statsnap: 14px body and labels, 16px card titles, 18px page titles,
+   * 24px figures, all with slightly tight tracking. Hierarchy comes from weight and color.
+   */
+  --text-2xs: 11px;
+  --text-2xs--line-height: 14px;
+  --text-2xs--letter-spacing: 0em;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-xs--letter-spacing: -0.01em;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-sm--letter-spacing: -0.02em;
+  --text-base: 16px;
+  --text-base--line-height: 22px;
+  --text-base--letter-spacing: -0.02em;
+  --text-lg: 18px;
+  --text-lg--line-height: 24px;
+  --text-lg--letter-spacing: -0.02em;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-xl--letter-spacing: -0.02em;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-2xl--letter-spacing: -0.02em;
+  --tracking-label: -0.015em;
+
+  /* 8: rows and small buttons; 10: 30px controls; 12: menus and popovers; 16: cards */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /*
+   * Springs as CSS linear() curves, so nothing needs a motion library. Computed from the spring
+   * constants of Astryx's UIKit springs (github.com/meta/astryx, MIT) and beUI's lib/ease.ts
+   * (beui.dev, MIT): a thumb that settles without wobble, a tab piece that glides, a menu that opens.
+   */
+  --spring-switch: linear(0, 0.005 1%, 0.018 2%, 0.045 3.2%, 0.079 4.5%, 0.153 6.8%, 0.367 12.5%, 0.472 15.5%, 0.566 18.5%, 0.647 21.5%, 0.721 24.8%, 0.781 28%, 0.833 31.5%, 0.876 35.2%, 0.912 39.5%, 0.941 44.2%, 0.962 49.5%, 0.978 55.8%, 0.988 62.7%, 0.994 71.2%, 1);
+  --spring-segmented: linear(0, 0.007 1.2%, 0.025 2.5%, 0.052 3.8%, 0.094 5.2%, 0.189 8%, 0.41 13.8%, 0.519 16.8%, 0.617 19.8%, 0.702 22.8%, 0.774 25.8%, 0.832 28.7%, 0.882 32%, 0.923 35.5%, 0.953 39%, 0.976 43%, 0.992 47.5%, 1.002 52.8%, 1.006 63.2%, 1);
+  /* Layro's number-flow spring (layro.dev/@preetsuthar17/number-flow, MIT). */
+  --spring-digits: linear(0, 0.015 2%, 0.0532 4%, 0.1065 6%, 0.1686 8%, 0.2351 10%, 0.3363 13%, 0.4332 16%, 0.5495 20%, 0.648 24%, 0.7287 28%, 0.807 33%, 0.8646 38%, 0.9128 44%, 0.9447 50%, 0.968 57%, 0.9834 65%, 0.9924 74%, 0.9975 85%, 1);
+  /* transitions.dev's menu and toast ease (transitions.dev, free recipes: personal and commercial use). */
+  --ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-overlay: var(--overlay);
+  --color-sky: var(--sky);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-fg-4: var(--text-4);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-tint-hover: var(--tint-hover);
+  --color-tooltip: var(--tooltip);
+  --color-on-tooltip: var(--on-tooltip);
+  --color-warning-line: var(--warning-line);
+  --color-danger-line: var(--danger-line);
+  --color-nav-active: var(--nav-active);
+
+  /* older names some components still use; they point at the tokens above */
+  --color-background: var(--surface);
+  --color-foreground: var(--text);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--text-3);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--on-accent);
+  --color-destructive: var(--danger);
+
+  --shadow-xs: 0 1px 2px var(--drop-control);
+  --shadow-sm: 0 1px 2px var(--drop-control);
+  --shadow-card: 0 1px 2px var(--drop-card), 0 0 0 1px var(--card-ring, var(--border));
+  --shadow-control: 0 1px 2px var(--drop-control), 0 0 0 1px var(--border);
+  --shadow-control-pressed: 0 0 0 0 transparent, 0 0 0 1px var(--border);
+  --shadow-raised: 0 1px 2px var(--drop-control), 0 0 0 1px var(--border), inset 0 1px 0 var(--raised-edge);
+  --shadow-focus: 0 1px 2px var(--drop-control), 0 0 0 1px var(--accent), 0 0 0 4px var(--accent-soft);
+  --shadow-focus-danger: 0 1px 2px var(--drop-control), 0 0 0 1px var(--danger), 0 0 0 4px var(--danger-soft);
+  --shadow-pop: 0 8px 24px -4px var(--drop-pop-1), 0 2px 4px var(--drop-pop-2), 0 0 0 1px var(--border);
+  --shadow-lg: 0 8px 24px -4px var(--drop-pop-1), 0 2px 4px var(--drop-pop-2), 0 0 0 1px var(--border);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    /* No gray flash on tap (iOS); pressed states draw their own feedback. */
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    letter-spacing: var(--text-sm--letter-spacing);
+    font-feature-settings: 'salt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--accent-line);
+  }
+  ::placeholder {
+    color: var(--text-4);
+    opacity: 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring-focus);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary {
+    cursor: pointer;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: var(--accent);
+    width: 14px;
+    height: 14px;
+  }
+  kbd {
+    font-family: var(--font-mono);
+  }
+  /* Disclosures get a drawn chevron instead of the browser's triangle. */
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:not(.no-chevron) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  summary:not(.no-chevron)::before {
+    content: '';
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--text-3);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform 150ms var(--ease-out);
+  }
+  details[open] > summary:not(.no-chevron)::before {
+    transform: rotate(90deg);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--border-strong) padding-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  input,
+  textarea {
+    caret-color: var(--accent);
+  }
+}
+
+/* Pressing changes color and shadow in 120ms; nothing scales or moves, so buttons don't bounce. */
+@utility press {
+  transition-property: background-color, border-color, color, box-shadow, opacity, scale;
+  transition-duration: 120ms;
+  transition-timing-function: var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * The primary button's surface, after the Kargul calendar design: the accent fading about 12%
+ * darker to the bottom (their gradient bitmap, redrawn in our cobalt), a 1px accent ring and a
+ * soft white highlight along the top.
+ */
+@utility accent-surface {
+  background-color: var(--accent);
+  background-image: linear-gradient(180deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 86%, black) 100%);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    inset 0 4px 4px 0 rgb(255 255 255 / 0.16);
+  color: var(--on-accent);
+}
+
+/*
+ * The landing page's call to action: a key on a base. The cobalt face sits --depth above a solid
+ * darker edge with a short shadow under it; pressed, the face drops onto the base. Every "Add to
+ * your community" and the featured plan's button use it, with the same 12px corners.
+ */
+@utility tactile {
+  --depth: 4px;
+  --edge: color-mix(in srgb, var(--accent) 58%, black);
+  border-radius: 12px;
+  color: var(--on-accent);
+  background-color: var(--accent);
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0) 60%);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.22),
+    inset 0 0 0 1px rgb(0 0 0 / 0.06),
+    0 var(--depth) 0 0 var(--edge),
+    0 calc(var(--depth) + 2px) 6px -1px rgb(0 0 0 / 0.28);
+  transition-property: translate, box-shadow, filter;
+  transition-duration: 120ms;
+  transition-timing-function: var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  &:hover {
+    filter: brightness(1.07);
+  }
+  &:active {
+    translate: 0 calc(var(--depth) - 1px);
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.22),
+      inset 0 0 0 1px rgb(0 0 0 / 0.06),
+      0 1px 0 0 var(--edge),
+      0 2px 3px -1px rgb(0 0 0 / 0.28);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition-property: box-shadow, filter;
+    &:active {
+      translate: none;
+    }
+  }
+}
+
+/*
+ * The landing FAQ's answers grow open instead of popping. `::details-content` and height: auto
+ * transitions need a recent browser; elsewhere the answer just appears.
+ */
+.faq {
+  interpolate-size: allow-keywords;
+}
+.faq::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    height 280ms var(--ease-out),
+    opacity 200ms var(--ease-out),
+    content-visibility 280ms allow-discrete;
+}
+.faq[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq::details-content {
+    transition: none;
+  }
+}
+
+/* A card: white, 16px corners, a 1px ring and a soft drop. Set --card-ring to recolor the ring. */
+@utility card {
+  border-radius: var(--radius-2xl);
+  background-color: var(--surface);
+  box-shadow: 0 1px 2px var(--drop-card), 0 0 0 1px var(--card-ring, var(--border));
+}
+
+/* Shown once when a page loads: rises 4px and fades in. Stagger with animation-delay. */
+@utility enter {
+  animation: enter 250ms var(--ease-out) both;
+}
+
+/*
+ * A placeholder after BoardUI's skeleton (boardui.com, MIT): a block tinted from the text color, so
+ * it shows on any surface in both themes, and a sheen that sweeps it in layers (a crisp leading
+ * line, a tight glow, a wide bloom). Under reduced motion the global rule stills it.
+ */
+@utility skeleton {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--text) 7%, transparent);
+  --sheen-line: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.16));
+  --sheen-glow: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.07));
+  --sheen-bloom: light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.035));
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent, var(--sheen-line)) right / 2px 100% no-repeat,
+      linear-gradient(90deg, transparent, var(--sheen-glow)) right / 72px 100% no-repeat,
+      linear-gradient(90deg, transparent, var(--sheen-bloom)) right / 240px 100% no-repeat;
+    translate: -100% 0;
+    animation: skeleton-sheen 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+
+/* Content that just arrived sharpens in from a 4px blur, as BoardUI's Skeleton reveals what it held. */
+@utility reveal {
+  animation: reveal 300ms var(--ease-out) both;
+}
+
+/* A bar list's tints grow from the left once, when the list arrives. */
+@utility bar-grow {
+  transform-origin: left;
+  animation: bar-grow 300ms var(--ease-out) both;
+}
+
+/* A chart's columns rise from the baseline once, when the period or the tab changes by click. */
+@utility chart-grow {
+  transform-origin: bottom;
+  animation: chart-grow 300ms var(--ease-out) both;
+}
+
+/* Siblings that arrive together cascade, 50ms apart (Emil Kowalski: 30–80ms reads as one motion). */
+@utility stagger {
+  & > :nth-child(2) {
+    animation-delay: 50ms;
+  }
+  & > :nth-child(3) {
+    animation-delay: 100ms;
+  }
+  & > :nth-child(4) {
+    animation-delay: 150ms;
+  }
+}
+
+/*
+ * Menus open from where they're anchored and close a little faster, after transitions.dev's menu
+ * dropdown recipe, as keyframes on Radix's data-state (Radix waits for an exit animation).
+ */
+@utility menu-pop {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin, top);
+
+  &[data-state='open'] {
+    animation: menu-in 250ms var(--ease-pop);
+  }
+  &[data-state='closed'] {
+    animation: menu-out 150ms var(--ease-pop) forwards;
+  }
+}
+
+/* A line of parts ("ben · Hopper Community · 1 Oct") with a gray dot between the ones that show; a part can render nothing. */
+@utility dot-list {
+  & > * + *::before {
+    content: '·';
+    margin-right: 0.125rem;
+    color: var(--text-4);
+  }
+}
+
+/* Text that's being worked on ("Grouping 3 new questions…"): a light band sweeps across it, after beUI's text shimmer (beui.dev, MIT). */
+@utility text-shimmer {
+  background: linear-gradient(110deg, var(--text-3) 30%, var(--text) 50%, var(--text-3) 70%) 0 0 / 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 2.5s linear infinite;
+}
+
+/* Waits under half a second show nothing (DESIGN.md, Loading). */
+@utility appear-late {
+  animation: fade-in 150ms var(--ease-out) 500ms both;
+}
+
+@utility rise-in {
+  animation: rise-in 200ms var(--ease-out) both;
+}
+
+/* The landing page uses Tailwind's default type scale; the app's is denser. */
+@utility landing-type {
+  --text-xs--letter-spacing: normal;
+  --text-sm--letter-spacing: normal;
+  --text-base--letter-spacing: normal;
+  --text-lg--letter-spacing: normal;
+  --text-xl--letter-spacing: normal;
+  --text-2xl--letter-spacing: normal;
+  letter-spacing: normal;
+  font-feature-settings: normal;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+}
+
+/*
+ * A badge circling a point at --orbit-radius, starting at --orbit-angle and staying upright, after
+ * Recall's orbiting sources. Constant motion, so linear. The parent is a zero-size point.
+ */
+@utility orbit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  /* Where it rests when reduced motion stops the animation. */
+  transform: rotate(var(--orbit-angle)) translateY(calc(var(--orbit-radius) * -1)) rotate(calc(var(--orbit-angle) * -1));
+  animation: orbit var(--orbit-duration, 48s) linear infinite;
+}
+
+/* Three dots that rise in turn while the bot is "typing". */
+@utility typing-dot {
+  animation: typing-dot 900ms var(--ease-out) infinite;
+}
+
+@utility animate-rise {
+  animation: landing-rise 600ms var(--ease-out) both;
+}
+
+@utility nav-glass {
+  background-color: color-mix(in oklab, var(--surface) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--surface) 90%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--border) 80%, transparent),
+    0 1px 2px rgb(29 28 26 / 0.04),
+    0 18px 40px -18px rgb(29 28 26 / 0.22);
+}
+
+@utility nav-glass-scrolled {
+  background-color: color-mix(in oklab, var(--surface) 94%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--surface) 90%, transparent),
+    0 0 0 1px var(--border),
+    0 1px 2px rgb(29 28 26 / 0.05),
+    0 22px 48px -20px rgb(29 28 26 / 0.3);
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(var(--orbit-angle)) translateY(calc(var(--orbit-radius) * -1)) rotate(calc(var(--orbit-angle) * -1));
+  }
+  to {
+    transform: rotate(calc(var(--orbit-angle) + 360deg)) translateY(calc(var(--orbit-radius) * -1)) rotate(calc(var(--orbit-angle) * -1 - 360deg));
+  }
+}
+
+@keyframes typing-dot {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0 -4px;
+  }
+}
+
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+/* A button's label swapping to its result ("Saved") rises in from a slight blur, as beUI's stateful button. */
+@keyframes label-in {
+  from {
+    opacity: 0;
+    translate: 0 3px;
+    filter: blur(2px);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes chart-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes skeleton-sheen {
+  0% {
+    translate: -100% 0;
+  }
+  60%,
+  100% {
+    translate: 100% 0;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+    scale: 0.99;
+  }
+}
+
+@keyframes text-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes sheet-down {
+  to {
+    translate: 0 100%;
+  }
+}
+
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+}
+
+/* iOS zooms into fields under 16px; keep touch inputs at 16px. */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Checkboxes and radios big enough for a finger; their labels carry the rest of the target. */
+  input[type='checkbox'],
+  input[type='radio'] {
+    min-width: 20px;
+    min-height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Toasts move on transitions, not keyframes, so one that arrives mid-animation retargets instead of
+ * restarting (Emil Kowalski, Sonner). They come in from the edge they sit at, the top on phones and
+ * the bottom from 1024px, rising, unblurring and growing to size (transitions.dev's toast recipe),
+ * and leave the same way, faster.
+ */
+@layer components {
+  .toast-motion {
+    --toast-from: -16px;
+    transition-property: opacity, translate, scale, filter;
+    transition-duration: 350ms;
+    transition-timing-function: var(--ease-pop);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 var(--toast-from);
+      scale: 0.97;
+      filter: blur(2px);
+    }
+
+    &[data-leaving] {
+      opacity: 0;
+      translate: 0 var(--toast-from);
+      scale: 0.97;
+      filter: blur(2px);
+      transition-duration: 200ms;
+    }
+
+    @media (width >= 64rem) {
+      --toast-from: 16px;
+    }
+  }
+}

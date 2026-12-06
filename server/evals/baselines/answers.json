@@ -1,0 +1,40 @@
+{
+  "suite": "answers",
+  "model": "claude-haiku-5-5",
+  "at": "2026-10-12T18:29:51.464Z",
+  "metrics": [
+    {
+      "name": "answerable answered with an expected citation",
+      "value": 90,
+      "bar": {
+        "kind": "min",
+        "value": 85
+      },
+      "unit": "%"
+    },
+    {
+      "name": "unanswerable answered (should stay silent)",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 10
+      },
+      "unit": "%"
+    },
+    {
+      "name": "hallucinated citations in posted answers",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "model citations blocked by the validator",
+      "value": 0,
+      "bar": null,
+      "unit": "count"
+    }
+  ]
+}

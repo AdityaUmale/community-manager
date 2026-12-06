@@ -1,0 +1,23 @@
+[Unit]
+Description=Community manager worker
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cm
+WorkingDirectory=/opt/cm/server
+EnvironmentFile=/opt/cm/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node dist/worker.js
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/cm
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

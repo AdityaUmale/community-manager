@@ -1,0 +1,500 @@
+{
+ "slug": "GITHUB_LIST_RELEASES",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "page": {
+    "type": "integer",
+    "description": "The page number of the results to fetch. For more information, see \"[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).\"",
+    "title": "Page",
+    "default": 1,
+    "examples": [
+     1,
+     2,
+     5
+    ]
+   },
+   "repo": {
+    "type": "string",
+    "description": "The name of the repository, without the `.git` extension. This name is not case-sensitive.",
+    "title": "Repo",
+    "examples": [
+     "Spoon-Knife"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "The account owner of the repository. This name is not case-sensitive.",
+    "title": "Owner",
+    "examples": [
+     "octocat"
+    ]
+   },
+   "per_page": {
+    "type": "integer",
+    "description": "The number of results to return per page. The maximum value is 100. For more information, see \"[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).\"",
+    "title": "Per Page",
+    "default": 30,
+    "examples": [
+     30,
+     50,
+     100
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo"
+  ],
+  "title": "ListReleasesRequest",
+  "description": "Request schema for retrieving a list of releases for a repository."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/ListReleasesResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "ListReleasesResponseWrapper",
+  "$defs": {
+   "Release": {
+    "type": "object",
+    "description": "Represents a GitHub release.",
+    "title": "Release",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the release.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API endpoint URL for the release.",
+      "title": "Url"
+     },
+     "body": {
+      "description": "Text describing the contents of the release (release notes). Can be null.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Body"
+     },
+     "name": {
+      "description": "The title of the release. Can be null.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "draft": {
+      "type": "boolean",
+      "description": "True if this is a draft (unpublished) release, false if published.",
+      "title": "Draft"
+     },
+     "assets": {
+      "type": "array",
+      "description": "Array of release asset files attached to this release.",
+      "title": "Assets",
+      "items": {
+       "$ref": "#/$defs/ReleaseAsset"
+      }
+     },
+     "author": {
+      "description": "Simple User object representing the user who created the release.",
+      "title": "Author",
+      "$ref": "#/$defs/SimpleUser"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL global node identifier.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the release page.",
+      "title": "Html Url"
+     },
+     "tag_name": {
+      "type": "string",
+      "description": "The name of the Git tag associated with the release.",
+      "title": "Tag Name"
+     },
+     "immutable": {
+      "type": "boolean",
+      "description": "Whether the release is immutable.",
+      "title": "Immutable"
+     },
+     "assets_url": {
+      "type": "string",
+      "description": "API endpoint URL for release assets.",
+      "title": "Assets Url"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp of when the release was created (ISO 8601 date-time format).",
+      "title": "Created At"
+     },
+     "prerelease": {
+      "type": "boolean",
+      "description": "True if this release is identified as a pre-release, false if it is a full release.",
+      "title": "Prerelease"
+     },
+     "updated_at": {
+      "description": "Timestamp of when the release was last updated (ISO 8601 date-time format). Can be null.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Updated At"
+     },
+     "upload_url": {
+      "type": "string",
+      "description": "Hypermedia resource URL for uploading assets to this release.",
+      "title": "Upload Url"
+     },
+     "tarball_url": {
+      "description": "Download URL for the tarball archive of the release. Can be null.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tarball Url"
+     },
+     "zipball_url": {
+      "description": "Download URL for the zip archive of the release. Can be null.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Zipball Url"
+     },
+     "published_at": {
+      "description": "Timestamp of when the release was published (ISO 8601 date-time format). Can be null for draft releases.",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Published At"
+     },
+     "target_commitish": {
+      "type": "string",
+      "description": "Specifies the commitish value that determines where the Git tag is created from. Can be any branch or commit SHA.",
+      "title": "Target Commitish"
+     }
+    },
+    "required": [
+     "url",
+     "html_url",
+     "assets_url",
+     "upload_url",
+     "tarball_url",
+     "zipball_url",
+     "id",
+     "node_id",
+     "tag_name",
+     "target_commitish",
+     "name",
+     "body",
+     "draft",
+     "prerelease",
+     "immutable",
+     "created_at",
+     "published_at",
+     "updated_at",
+     "author",
+     "assets"
+    ]
+   },
+   "SimpleUser": {
+    "type": "object",
+    "description": "Represents a GitHub user (author or uploader).",
+    "title": "SimpleUser",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique numeric identifier of the user.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API endpoint URL for the user.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "User's display name. Can be null.",
+      "title": "Name"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of user account (e.g., 'User', 'Organization').",
+      "title": "Type"
+     },
+     "email": {
+      "type": "string",
+      "description": "User's email address. Can be null.",
+      "title": "Email"
+     },
+     "login": {
+      "type": "string",
+      "description": "GitHub username.",
+      "title": "Login"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL global node identifier for the user.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the user's profile page.",
+      "title": "Html Url"
+     },
+     "gists_url": {
+      "type": "string",
+      "description": "API endpoint URL template for the user's gists.",
+      "title": "Gists Url"
+     },
+     "repos_url": {
+      "type": "string",
+      "description": "API endpoint URL for the user's repositories.",
+      "title": "Repos Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "URL of the user's profile avatar image.",
+      "title": "Avatar Url"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API endpoint URL template for the user's events.",
+      "title": "Events Url"
+     },
+     "site_admin": {
+      "type": "boolean",
+      "description": "Whether the user has site administrator privileges.",
+      "title": "Site Admin"
+     },
+     "starred_at": {
+      "type": "string",
+      "description": "Timestamp of when the resource was starred by the user.",
+      "title": "Starred At"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "description": "Legacy Gravatar identifier. Can be null.",
+      "title": "Gravatar Id"
+     },
+     "starred_url": {
+      "type": "string",
+      "description": "API endpoint URL template for the user's starred repositories.",
+      "title": "Starred Url"
+     },
+     "followers_url": {
+      "type": "string",
+      "description": "API endpoint URL for the user's followers list.",
+      "title": "Followers Url"
+     },
+     "following_url": {
+      "type": "string",
+      "description": "API endpoint URL template for the user's following list.",
+      "title": "Following Url"
+     },
+     "user_view_type": {
+      "type": "string",
+      "description": "View type for public visibility.",
+      "title": "User View Type"
+     },
+     "organizations_url": {
+      "type": "string",
+      "description": "API endpoint URL for the user's organizations.",
+      "title": "Organizations Url"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "description": "API endpoint URL for the user's subscriptions.",
+      "title": "Subscriptions Url"
+     },
+     "received_events_url": {
+      "type": "string",
+      "description": "API endpoint URL for events received by the user.",
+      "title": "Received Events Url"
+     }
+    },
+    "required": [
+     "login",
+     "id",
+     "node_id",
+     "avatar_url",
+     "url",
+     "html_url",
+     "followers_url",
+     "following_url",
+     "gists_url",
+     "starred_url",
+     "subscriptions_url",
+     "organizations_url",
+     "repos_url",
+     "events_url",
+     "received_events_url",
+     "type",
+     "site_admin"
+    ]
+   },
+   "ReleaseAsset": {
+    "type": "object",
+    "description": "Represents a release asset file.",
+    "title": "ReleaseAsset",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the asset.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API endpoint URL for the asset.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "The file name of the asset.",
+      "title": "Name"
+     },
+     "size": {
+      "type": "integer",
+      "description": "File size of the asset in bytes.",
+      "title": "Size"
+     },
+     "label": {
+      "type": "string",
+      "description": "Optional label or short description for the asset. Can be null.",
+      "title": "Label"
+     },
+     "state": {
+      "type": "string",
+      "description": "State of the asset upload, typically 'uploaded' or 'open'.",
+      "title": "State"
+     },
+     "digest": {
+      "type": "string",
+      "description": "Hash digest value of the asset. Can be null.",
+      "title": "Digest"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL global node identifier for the asset.",
+      "title": "Node Id"
+     },
+     "uploader": {
+      "description": "Simple User object representing the user who uploaded the asset. Can be null.",
+      "title": "Uploader",
+      "$ref": "#/$defs/SimpleUser"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp of when the asset was created (ISO 8601 date-time format).",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp of when the asset was last updated (ISO 8601 date-time format).",
+      "title": "Updated At"
+     },
+     "content_type": {
+      "type": "string",
+      "description": "MIME type of the asset file.",
+      "title": "Content Type"
+     },
+     "download_count": {
+      "type": "integer",
+      "description": "Total number of times the asset has been downloaded.",
+      "title": "Download Count"
+     },
+     "browser_download_url": {
+      "type": "string",
+      "description": "Direct download URL for the asset file.",
+      "title": "Browser Download Url"
+     }
+    },
+    "required": [
+     "url",
+     "browser_download_url",
+     "id",
+     "node_id",
+     "name",
+     "state",
+     "content_type",
+     "size",
+     "download_count",
+     "created_at",
+     "updated_at"
+    ]
+   },
+   "ListReleasesResponse": {
+    "type": "object",
+    "description": "Response schema for `ListReleases`, containing a list of release objects.",
+    "title": "ListReleasesResponse",
+    "properties": {
+     "releases": {
+      "type": "array",
+      "description": "A list of release objects for the repository. Each object contains details about a release, such as its ID, tag name, release name, publication status, assets, and notes.",
+      "title": "Releases",
+      "items": {
+       "$ref": "#/$defs/Release"
+      }
+     }
+    },
+    "required": [
+     "releases"
+    ]
+   }
+  }
+ }
+}

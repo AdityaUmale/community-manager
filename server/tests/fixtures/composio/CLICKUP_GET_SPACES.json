@@ -1,0 +1,703 @@
+{
+ "slug": "CLICKUP_GET_SPACES",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "team_id": {
+    "type": "string",
+    "description": "Identifier for the Team (Workspace). Obtain valid workspace IDs using the GET /team endpoint.",
+    "title": "Team Id",
+    "examples": [
+     "1234567"
+    ]
+   },
+   "archived": {
+    "type": "boolean",
+    "description": "Filter by archived status (`true` for archived, `false` for active); API default if omitted.",
+    "title": "Archived",
+    "examples": [
+     "true",
+     "false"
+    ]
+   }
+  },
+  "required": [
+   "team_id"
+  ],
+  "title": "GetSpacesRequest",
+  "description": "Request schema for retrieving Spaces within a ClickUp Workspace."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetSpacesResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetSpacesResponseWrapper",
+  "$defs": {
+   "Space": {
+    "type": "object",
+    "description": "Space object available in the workspace.",
+    "title": "Space",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier for the space.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name of the space.",
+      "title": "Name"
+     },
+     "color": {
+      "type": "string",
+      "description": "Color code associated with the space.",
+      "title": "Color"
+     },
+     "avatar": {
+      "type": "string",
+      "description": "Avatar image URL for the space. Can be null.",
+      "title": "Avatar"
+     },
+     "private": {
+      "type": "boolean",
+      "description": "Indicates whether the space is private. Member info is only available in private spaces.",
+      "title": "Private"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Indicates whether the space is archived.",
+      "title": "Archived"
+     },
+     "features": {
+      "title": "Features",
+      "$ref": "#/$defs/SpaceFeatures"
+     },
+     "statuses": {
+      "type": "array",
+      "description": "Array of status configurations available in the space.",
+      "title": "Statuses",
+      "items": {
+       "$ref": "#/$defs/SpaceStatus"
+      }
+     },
+     "admin_can_manage": {
+      "type": "boolean",
+      "description": "Indicates whether workspace admins can manage this space.",
+      "title": "Admin Can Manage"
+     },
+     "multiple_assignees": {
+      "type": "boolean",
+      "description": "Indicates whether multiple people can be assigned to tasks in this space.",
+      "title": "Multiple Assignees"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "private",
+     "statuses",
+     "multiple_assignees",
+     "features",
+     "archived"
+    ]
+   },
+   "Priority": {
+    "type": "object",
+    "description": "Priority configuration.",
+    "title": "Priority",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Priority ID.",
+      "title": "Id"
+     },
+     "color": {
+      "type": "string",
+      "description": "Priority color.",
+      "title": "Color"
+     },
+     "priority": {
+      "type": "string",
+      "description": "Priority name.",
+      "title": "Priority"
+     },
+     "orderindex": {
+      "type": "string",
+      "description": "Priority order index.",
+      "title": "Orderindex"
+     }
+    },
+    "required": [
+     "id",
+     "priority",
+     "color",
+     "orderindex"
+    ]
+   },
+   "SpaceStatus": {
+    "type": "object",
+    "description": "Status configuration available in the space.",
+    "title": "SpaceStatus",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier for the status.",
+      "title": "Id"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of status, either 'open' or 'closed'.",
+      "title": "Type"
+     },
+     "color": {
+      "type": "string",
+      "description": "Hex color code for the status (e.g., '#d3d3d3').",
+      "title": "Color"
+     },
+     "status": {
+      "type": "string",
+      "description": "Display name of the status (e.g., 'to do', 'complete').",
+      "title": "Status"
+     },
+     "orderindex": {
+      "type": "number",
+      "description": "Sort order index for the status.",
+      "title": "Orderindex"
+     }
+    },
+    "required": [
+     "status",
+     "type",
+     "orderindex",
+     "color"
+    ]
+   },
+   "TagsFeature": {
+    "type": "object",
+    "description": "Tags feature configuration.",
+    "title": "TagsFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether tags are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "EmailsFeature": {
+    "type": "object",
+    "description": "Emails feature configuration.",
+    "title": "EmailsFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether emails are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "PointsFeature": {
+    "type": "object",
+    "description": "Points feature configuration.",
+    "title": "PointsFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether points are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "SpaceFeatures": {
+    "type": "object",
+    "description": "Configuration object for enabled/disabled features in the space.",
+    "title": "SpaceFeatures",
+    "properties": {
+     "tags": {
+      "description": "Tags feature configuration.",
+      "title": "Tags",
+      "$ref": "#/$defs/TagsFeature"
+     },
+     "emails": {
+      "description": "Emails feature configuration.",
+      "title": "Emails",
+      "$ref": "#/$defs/EmailsFeature"
+     },
+     "points": {
+      "description": "Points feature configuration.",
+      "title": "Points",
+      "$ref": "#/$defs/PointsFeature"
+     },
+     "sprints": {
+      "description": "Sprints feature configuration.",
+      "title": "Sprints",
+      "$ref": "#/$defs/SprintsFeature"
+     },
+     "due_dates": {
+      "description": "Due date feature configuration.",
+      "title": "Due Dates",
+      "$ref": "#/$defs/DueDatesFeature"
+     },
+     "checklists": {
+      "description": "Checklists feature configuration.",
+      "title": "Checklists",
+      "$ref": "#/$defs/ChecklistsFeature"
+     },
+     "milestones": {
+      "description": "Milestones feature configuration.",
+      "title": "Milestones",
+      "$ref": "#/$defs/MilestonesFeature"
+     },
+     "portfolios": {
+      "description": "Portfolios feature configuration.",
+      "title": "Portfolios",
+      "$ref": "#/$defs/PortfoliosFeature"
+     },
+     "priorities": {
+      "description": "Priorities feature configuration.",
+      "title": "Priorities",
+      "$ref": "#/$defs/PrioritiesFeature"
+     },
+     "status_pies": {
+      "description": "Status pies feature configuration.",
+      "title": "Status Pies",
+      "$ref": "#/$defs/StatusPiesFeature"
+     },
+     "custom_items": {
+      "description": "Custom items feature configuration.",
+      "title": "Custom Items",
+      "$ref": "#/$defs/CustomItemsFeature"
+     },
+     "custom_fields": {
+      "description": "Custom fields feature configuration.",
+      "title": "Custom Fields",
+      "$ref": "#/$defs/CustomFieldsFeature"
+     },
+     "time_tracking": {
+      "description": "Time tracking feature configuration.",
+      "title": "Time Tracking",
+      "$ref": "#/$defs/TimeTrackingFeature"
+     },
+     "time_estimates": {
+      "description": "Time estimates feature configuration.",
+      "title": "Time Estimates",
+      "$ref": "#/$defs/TimeEstimatesFeature"
+     },
+     "check_unresolved": {
+      "description": "Check unresolved feature configuration.",
+      "title": "Check Unresolved",
+      "$ref": "#/$defs/CheckUnresolvedFeature"
+     },
+     "scheduler_enabled": {
+      "type": "boolean",
+      "description": "Whether scheduler is enabled.",
+      "title": "Scheduler Enabled"
+     },
+     "dependency_warning": {
+      "description": "Dependency warning feature configuration.",
+      "title": "Dependency Warning",
+      "$ref": "#/$defs/DependencyWarningFeature"
+     },
+     "multiple_assignees": {
+      "description": "Multiple assignees feature configuration.",
+      "title": "Multiple Assignees",
+      "$ref": "#/$defs/MultipleAssigneesFeature"
+     },
+     "remap_dependencies": {
+      "description": "Dependency remapping feature configuration.",
+      "title": "Remap Dependencies",
+      "$ref": "#/$defs/RemapDependenciesFeature"
+     },
+     "dependency_enforcement": {
+      "description": "Dependency enforcement feature configuration.",
+      "title": "Dependency Enforcement",
+      "$ref": "#/$defs/DependencyEnforcementFeature"
+     },
+     "dependency_type_enabled": {
+      "type": "boolean",
+      "description": "Whether dependency type is enabled.",
+      "title": "Dependency Type Enabled"
+     },
+     "reschedule_closed_dependencies": {
+      "description": "Reschedule closed dependencies feature configuration.",
+      "title": "Reschedule Closed Dependencies",
+      "$ref": "#/$defs/RescheduleClosedDependenciesFeature"
+     }
+    }
+   },
+   "SprintsFeature": {
+    "type": "object",
+    "description": "Sprints feature configuration.",
+    "title": "SprintsFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether sprints are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "DueDatesFeature": {
+    "type": "object",
+    "description": "Due date feature configuration.",
+    "title": "DueDatesFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether due dates are enabled.",
+      "title": "Enabled"
+     },
+     "start_date": {
+      "type": "boolean",
+      "description": "Whether start dates are enabled.",
+      "title": "Start Date"
+     },
+     "remap_due_dates": {
+      "type": "boolean",
+      "description": "Whether due dates should be remapped.",
+      "title": "Remap Due Dates"
+     },
+     "remap_closed_due_date": {
+      "type": "boolean",
+      "description": "Whether closed task due dates should be remapped.",
+      "title": "Remap Closed Due Date"
+     }
+    },
+    "required": [
+     "enabled",
+     "start_date",
+     "remap_due_dates",
+     "remap_closed_due_date"
+    ]
+   },
+   "ChecklistsFeature": {
+    "type": "object",
+    "description": "Checklists feature configuration.",
+    "title": "ChecklistsFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether checklists are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "GetSpacesResponse": {
+    "type": "object",
+    "description": "Response schema for `GetSpaces`, containing Space details.",
+    "title": "GetSpacesResponse",
+    "properties": {
+     "spaces": {
+      "type": "array",
+      "description": "Array of Space objects available in the workspace.",
+      "title": "Spaces",
+      "items": {
+       "$ref": "#/$defs/Space"
+      }
+     }
+    },
+    "required": [
+     "spaces"
+    ]
+   },
+   "MilestonesFeature": {
+    "type": "object",
+    "description": "Milestones feature configuration.",
+    "title": "MilestonesFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether milestones are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "PortfoliosFeature": {
+    "type": "object",
+    "description": "Portfolios feature configuration.",
+    "title": "PortfoliosFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether portfolios are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "PrioritiesFeature": {
+    "type": "object",
+    "description": "Priorities feature configuration.",
+    "title": "PrioritiesFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether priorities are enabled.",
+      "title": "Enabled"
+     },
+     "priorities": {
+      "type": "array",
+      "description": "List of available priorities.",
+      "title": "Priorities",
+      "items": {
+       "$ref": "#/$defs/Priority"
+      }
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "StatusPiesFeature": {
+    "type": "object",
+    "description": "Status pies feature configuration.",
+    "title": "StatusPiesFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether status pies are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "CustomItemsFeature": {
+    "type": "object",
+    "description": "Custom items feature configuration.",
+    "title": "CustomItemsFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether custom items are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "CustomFieldsFeature": {
+    "type": "object",
+    "description": "Custom fields feature configuration.",
+    "title": "CustomFieldsFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether custom fields are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "TimeTrackingFeature": {
+    "type": "object",
+    "description": "Time tracking feature configuration.",
+    "title": "TimeTrackingFeature",
+    "properties": {
+     "rollup": {
+      "type": "boolean",
+      "description": "Whether time tracking rolls up.",
+      "title": "Rollup"
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether time tracking is enabled.",
+      "title": "Enabled"
+     },
+     "harvest": {
+      "type": "boolean",
+      "description": "Whether Harvest integration is enabled.",
+      "title": "Harvest"
+     },
+     "default_to_billable": {
+      "type": "integer",
+      "description": "Default billable status (0=not billable, 1=billable, 2=no default).",
+      "title": "Default To Billable"
+     }
+    }
+   },
+   "TimeEstimatesFeature": {
+    "type": "object",
+    "description": "Time estimates feature configuration.",
+    "title": "TimeEstimatesFeature",
+    "properties": {
+     "rollup": {
+      "type": "boolean",
+      "description": "Whether time estimates roll up.",
+      "title": "Rollup"
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether time estimates are enabled.",
+      "title": "Enabled"
+     },
+     "per_assignee": {
+      "type": "boolean",
+      "description": "Whether time estimates are per assignee.",
+      "title": "Per Assignee"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "CheckUnresolvedFeature": {
+    "type": "object",
+    "description": "Check unresolved feature configuration.",
+    "title": "CheckUnresolvedFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether check unresolved is enabled.",
+      "title": "Enabled"
+     },
+     "comments": {
+      "type": "boolean",
+      "description": "Check unresolved comments.",
+      "title": "Comments"
+     },
+     "subtasks": {
+      "type": "boolean",
+      "description": "Check unresolved subtasks.",
+      "title": "Subtasks"
+     },
+     "checklists": {
+      "type": "boolean",
+      "description": "Check unresolved checklists.",
+      "title": "Checklists"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "DependencyWarningFeature": {
+    "type": "object",
+    "description": "Dependency warning feature configuration.",
+    "title": "DependencyWarningFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether dependency warnings are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "MultipleAssigneesFeature": {
+    "type": "object",
+    "description": "Multiple assignees feature configuration.",
+    "title": "MultipleAssigneesFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether multiple assignees are enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "RemapDependenciesFeature": {
+    "type": "object",
+    "description": "Dependency remapping feature configuration.",
+    "title": "RemapDependenciesFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether dependency remapping is enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   },
+   "DependencyEnforcementFeature": {
+    "type": "object",
+    "description": "Dependency enforcement feature configuration.",
+    "title": "DependencyEnforcementFeature",
+    "properties": {
+     "enforcement_mode": {
+      "type": "integer",
+      "description": "Dependency enforcement mode.",
+      "title": "Enforcement Mode"
+     },
+     "enforcement_enabled": {
+      "type": "boolean",
+      "description": "Whether dependency enforcement is enabled.",
+      "title": "Enforcement Enabled"
+     }
+    },
+    "required": [
+     "enforcement_enabled",
+     "enforcement_mode"
+    ]
+   },
+   "RescheduleClosedDependenciesFeature": {
+    "type": "object",
+    "description": "Reschedule closed dependencies feature configuration.",
+    "title": "RescheduleClosedDependenciesFeature",
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether reschedule closed dependencies is enabled.",
+      "title": "Enabled"
+     }
+    },
+    "required": [
+     "enabled"
+    ]
+   }
+  }
+ }
+}

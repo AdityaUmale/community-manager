@@ -1,0 +1,434 @@
+{
+ "slug": "CLICKUP_GET_FOLDERS",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "archived": {
+    "type": "boolean",
+    "description": "Filter Folders by archived status. `True` for archived, `False` for unarchived. Omit to return both.",
+    "title": "Archived",
+    "examples": [
+     "true",
+     "false"
+    ]
+   },
+   "space_id": {
+    "type": "string",
+    "description": "The unique numeric identifier of the Space from which to retrieve Folders.",
+    "title": "Space Id",
+    "examples": [
+     "1234567",
+     "9876543"
+    ]
+   }
+  },
+  "required": [
+   "space_id"
+  ],
+  "title": "GetFoldersRequest",
+  "description": "Input model for the GetFolders action, specifying the Space ID and an optional filter for archived folders."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetFoldersResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetFoldersResponseWrapper",
+  "$defs": {
+   "List": {
+    "type": "object",
+    "description": "List object contained within the folder.",
+    "title": "List",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier of the list.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the list.",
+      "title": "Name"
+     },
+     "space": {
+      "description": "Reference to the parent space.",
+      "title": "Space",
+      "$ref": "#/$defs/Space"
+     },
+     "folder": {
+      "description": "Reference to the parent folder.",
+      "title": "Folder",
+      "$ref": "#/$defs/FolderReference"
+     },
+     "status": {
+      "description": "Status information of the list.",
+      "title": "Status",
+      "$ref": "#/$defs/ListStatus"
+     },
+     "content": {
+      "type": "string",
+      "description": "Content or description of the list.",
+      "title": "Content"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Whether the list is archived.",
+      "title": "Archived"
+     },
+     "assignee": {
+      "description": "User assigned to the list.",
+      "title": "Assignee",
+      "$ref": "#/$defs/Assignee"
+     },
+     "due_date": {
+      "type": "string",
+      "description": "Due date of the list.",
+      "title": "Due Date"
+     },
+     "priority": {
+      "description": "Priority information of the list.",
+      "title": "Priority",
+      "$ref": "#/$defs/Priority"
+     },
+     "statuses": {
+      "type": "array",
+      "description": "Array of status objects available for tasks in this list.",
+      "title": "Statuses",
+      "items": {
+       "$ref": "#/$defs/Status"
+      }
+     },
+     "orderindex": {
+      "type": "integer",
+      "description": "Order index for sorting lists.",
+      "title": "Orderindex"
+     },
+     "start_date": {
+      "type": "string",
+      "description": "Start date of the list.",
+      "title": "Start Date"
+     },
+     "task_count": {
+      "type": "integer",
+      "description": "Number of tasks in the list.",
+      "title": "Task Count"
+     },
+     "permission_level": {
+      "type": "string",
+      "description": "Permission level for the list.",
+      "title": "Permission Level"
+     },
+     "override_statuses": {
+      "type": "boolean",
+      "description": "Whether the list overrides folder statuses.",
+      "title": "Override Statuses"
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   },
+   "Space": {
+    "type": "object",
+    "description": "Information about the space the folder belongs to.",
+    "title": "Space",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier of the space.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the space.",
+      "title": "Name"
+     },
+     "access": {
+      "type": "boolean",
+      "description": "Whether the user has access to the space.",
+      "title": "Access"
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   },
+   "Folder": {
+    "type": "object",
+    "description": "Folder object in the space.",
+    "title": "Folder",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier of the folder.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the folder.",
+      "title": "Name"
+     },
+     "lists": {
+      "type": "array",
+      "description": "Array of list objects contained within the folder.",
+      "title": "Lists",
+      "items": {
+       "$ref": "#/$defs/List"
+      }
+     },
+     "space": {
+      "title": "Space",
+      "$ref": "#/$defs/Space"
+     },
+     "hidden": {
+      "type": "boolean",
+      "description": "Whether the folder is hidden.",
+      "title": "Hidden"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Whether the folder is archived.",
+      "title": "Archived"
+     },
+     "statuses": {
+      "type": "array",
+      "description": "Array of status objects for the folder.",
+      "title": "Statuses",
+      "items": {
+       "$ref": "#/$defs/Status"
+      }
+     },
+     "orderindex": {
+      "type": "integer",
+      "description": "Order index used for sorting folders.",
+      "title": "Orderindex"
+     },
+     "task_count": {
+      "type": "string",
+      "description": "Number of tasks in the folder as a string.",
+      "title": "Task Count"
+     },
+     "permission_level": {
+      "type": "string",
+      "description": "Permission level for the folder (e.g., 'create', 'edit', 'view').",
+      "title": "Permission Level"
+     },
+     "override_statuses": {
+      "type": "boolean",
+      "description": "Whether the folder overrides the space's statuses with custom statuses.",
+      "title": "Override Statuses"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "override_statuses",
+     "hidden",
+     "space",
+     "task_count",
+     "archived",
+     "statuses",
+     "lists",
+     "permission_level"
+    ]
+   },
+   "Status": {
+    "type": "object",
+    "description": "Status object for the folder.",
+    "title": "Status",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier of the status.",
+      "title": "Id"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of the status (e.g., open, closed, custom).",
+      "title": "Type"
+     },
+     "color": {
+      "type": "string",
+      "description": "Color code for the status.",
+      "title": "Color"
+     },
+     "status": {
+      "type": "string",
+      "description": "Name of the status.",
+      "title": "Status"
+     },
+     "orderindex": {
+      "type": "integer",
+      "description": "Order index for sorting statuses.",
+      "title": "Orderindex"
+     },
+     "status_group": {
+      "type": "string",
+      "description": "Status group identifier for grouping statuses.",
+      "title": "Status Group"
+     }
+    },
+    "required": [
+     "status",
+     "type",
+     "orderindex",
+     "color"
+    ]
+   },
+   "Assignee": {
+    "type": "object",
+    "description": "User assigned to the list.",
+    "title": "Assignee",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the user.",
+      "title": "Id"
+     },
+     "color": {
+      "type": "string",
+      "description": "Hex color code associated with the user.",
+      "title": "Color"
+     },
+     "email": {
+      "type": "string",
+      "description": "Email address of the assignee.",
+      "title": "Email"
+     },
+     "initials": {
+      "type": "string",
+      "description": "User's initials.",
+      "title": "Initials"
+     },
+     "username": {
+      "type": "string",
+      "description": "Username of the assignee.",
+      "title": "Username"
+     },
+     "profilePicture": {
+      "type": "string",
+      "description": "URL to the user's profile picture.",
+      "title": "Profile Picture"
+     }
+    }
+   },
+   "Priority": {
+    "type": "object",
+    "description": "Priority level of the list.",
+    "title": "Priority",
+    "properties": {
+     "color": {
+      "type": "string",
+      "description": "Hex color code representing the priority.",
+      "title": "Color"
+     },
+     "priority": {
+      "type": "string",
+      "description": "Priority label name.",
+      "title": "Priority"
+     }
+    }
+   },
+   "ListStatus": {
+    "type": "object",
+    "description": "Current status of the list.",
+    "title": "ListStatus",
+    "properties": {
+     "color": {
+      "type": "string",
+      "description": "Hex color code representing the status.",
+      "title": "Color"
+     },
+     "status": {
+      "type": "string",
+      "description": "Status label name.",
+      "title": "Status"
+     },
+     "hide_label": {
+      "type": "boolean",
+      "description": "Whether the status label should be hidden.",
+      "title": "Hide Label"
+     }
+    },
+    "required": [
+     "status",
+     "color"
+    ]
+   },
+   "FolderReference": {
+    "type": "object",
+    "description": "Parent folder containing the list.",
+    "title": "FolderReference",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier for the folder.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name of the folder.",
+      "title": "Name"
+     },
+     "access": {
+      "type": "boolean",
+      "description": "Indicates whether the user has access to the folder.",
+      "title": "Access"
+     },
+     "hidden": {
+      "type": "boolean",
+      "description": "Indicates whether the folder is hidden.",
+      "title": "Hidden"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "hidden",
+     "access"
+    ]
+   },
+   "GetFoldersResponse": {
+    "type": "object",
+    "description": "Output model for the GetFolders action, containing the folders array returned by the API.",
+    "title": "GetFoldersResponse",
+    "properties": {
+     "folders": {
+      "type": "array",
+      "description": "Array of folder objects in the space.",
+      "title": "Folders",
+      "items": {
+       "$ref": "#/$defs/Folder"
+      }
+     }
+    },
+    "required": [
+     "folders"
+    ]
+   }
+  }
+ }
+}

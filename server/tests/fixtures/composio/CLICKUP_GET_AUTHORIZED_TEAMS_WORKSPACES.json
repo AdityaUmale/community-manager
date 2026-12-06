@@ -1,0 +1,169 @@
+{
+ "slug": "CLICKUP_GET_AUTHORIZED_TEAMS_WORKSPACES",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {},
+  "title": "GetAuthorizedTeamsWorkspacesRequest",
+  "description": "Request schema for `GetAuthorizedTeamsWorkspaces`"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetAuthorizedTeamsWorkspacesResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetAuthorizedTeamsWorkspacesResponseWrapper",
+  "$defs": {
+   "Team": {
+    "type": "object",
+    "description": "Workspace object. Note: In the ClickUp API, 'team' is the legacy term for what are now called Workspaces.",
+    "title": "Team",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier for the workspace.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the workspace.",
+      "title": "Name"
+     },
+     "color": {
+      "type": "string",
+      "description": "Hexadecimal color code associated with the workspace.",
+      "title": "Color"
+     },
+     "avatar": {
+      "type": "string",
+      "description": "URL of the workspace avatar image.",
+      "title": "Avatar"
+     },
+     "members": {
+      "type": "array",
+      "description": "Array of member objects containing user information.",
+      "title": "Members",
+      "items": {
+       "$ref": "#/$defs/Member"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "color",
+     "members"
+    ]
+   },
+   "User": {
+    "type": "object",
+    "description": "User information object.",
+    "title": "User",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier for the user.",
+      "title": "Id"
+     },
+     "color": {
+      "type": "string",
+      "description": "Hexadecimal color code associated with the user's profile.",
+      "title": "Color"
+     },
+     "email": {
+      "type": "string",
+      "description": "User's email address.",
+      "title": "Email"
+     },
+     "initials": {
+      "type": "string",
+      "description": "User's initials derived from their name.",
+      "title": "Initials"
+     },
+     "timezone": {
+      "type": "string",
+      "description": "User's timezone setting.",
+      "title": "Timezone"
+     },
+     "username": {
+      "type": "string",
+      "description": "User's display name.",
+      "title": "Username"
+     },
+     "profilePicture": {
+      "type": "string",
+      "description": "URL of the user's profile picture.",
+      "title": "Profile Picture"
+     },
+     "week_start_day": {
+      "type": "integer",
+      "description": "User's preferred calendar week start day (0 for Sunday, 1 for Monday).",
+      "title": "Week Start Day"
+     },
+     "global_font_support": {
+      "type": "boolean",
+      "description": "Indicates whether global font support is enabled for the user.",
+      "title": "Global Font Support"
+     }
+    },
+    "required": [
+     "id",
+     "email",
+     "initials"
+    ]
+   },
+   "Member": {
+    "type": "object",
+    "description": "Member object containing user information.",
+    "title": "Member",
+    "properties": {
+     "user": {
+      "title": "User",
+      "$ref": "#/$defs/User"
+     }
+    },
+    "required": [
+     "user"
+    ]
+   },
+   "GetAuthorizedTeamsWorkspacesResponse": {
+    "type": "object",
+    "description": "Response schema for `GetAuthorizedTeamsWorkspaces`",
+    "title": "GetAuthorizedTeamsWorkspacesResponse",
+    "properties": {
+     "teams": {
+      "type": "array",
+      "description": "Collection of workspace objects (historically called teams in API v2).",
+      "title": "Teams",
+      "items": {
+       "$ref": "#/$defs/Team"
+      }
+     }
+    },
+    "required": [
+     "teams"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,1227 @@
+{
+ "slug": "GITHUB_GET_A_REPOSITORY",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "repo": {
+    "type": "string",
+    "description": "The name of the repository, without the `.git` extension. This field is case-insensitive.",
+    "title": "Repo",
+    "minLength": 1,
+    "examples": [
+     "Hello-World",
+     "kubernetes"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "The username of the account that owns the repository. This field is case-insensitive.",
+    "title": "Owner",
+    "minLength": 1,
+    "examples": [
+     "octocat",
+     "kubernetes"
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo"
+  ],
+  "title": "GetARepositoryRequest",
+  "description": "Request schema for retrieving detailed information about a specific GitHub repository."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetARepositoryResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetARepositoryResponseWrapper",
+  "$defs": {
+   "Owner": {
+    "type": "object",
+    "description": "User or organization that owns the repository.",
+    "title": "Owner",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the owner.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the owner.",
+      "title": "Url"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of the owner (User or Organization).",
+      "title": "Type"
+     },
+     "login": {
+      "type": "string",
+      "description": "Username of the owner.",
+      "title": "Login"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "HTML URL for the owner's profile.",
+      "title": "Html Url"
+     },
+     "gists_url": {
+      "type": "string",
+      "description": "API URL for the owner's gists.",
+      "title": "Gists Url"
+     },
+     "repos_url": {
+      "type": "string",
+      "description": "API URL for the owner's repositories.",
+      "title": "Repos Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "URL of the avatar image.",
+      "title": "Avatar Url"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL for the owner's events.",
+      "title": "Events Url"
+     },
+     "site_admin": {
+      "type": "boolean",
+      "description": "Whether the owner is a site administrator.",
+      "title": "Site Admin"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "description": "Gravatar identifier.",
+      "title": "Gravatar Id"
+     },
+     "starred_url": {
+      "type": "string",
+      "description": "API URL for repositories starred by the owner.",
+      "title": "Starred Url"
+     },
+     "followers_url": {
+      "type": "string",
+      "description": "API URL for the owner's followers.",
+      "title": "Followers Url"
+     },
+     "following_url": {
+      "type": "string",
+      "description": "API URL for users the owner is following.",
+      "title": "Following Url"
+     },
+     "user_view_type": {
+      "type": "string",
+      "description": "User view type (e.g., public, private).",
+      "title": "User View Type"
+     },
+     "organizations_url": {
+      "type": "string",
+      "description": "API URL for the owner's organizations.",
+      "title": "Organizations Url"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "description": "API URL for the owner's subscriptions.",
+      "title": "Subscriptions Url"
+     },
+     "received_events_url": {
+      "type": "string",
+      "description": "API URL for events received by the owner.",
+      "title": "Received Events Url"
+     }
+    }
+   },
+   "License": {
+    "type": "object",
+    "description": "License information for the repository.",
+    "title": "License",
+    "properties": {
+     "key": {
+      "type": "string",
+      "description": "License key identifier.",
+      "title": "Key"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the license.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the license.",
+      "title": "Name"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier.",
+      "title": "Node Id"
+     },
+     "spdx_id": {
+      "type": "string",
+      "description": "SPDX license identifier.",
+      "title": "Spdx Id"
+     }
+    }
+   },
+   "Permissions": {
+    "type": "object",
+    "description": "Repository access permissions for the authenticated user.",
+    "title": "Permissions",
+    "properties": {
+     "pull": {
+      "type": "boolean",
+      "description": "Whether the user can pull from the repository.",
+      "title": "Pull"
+     },
+     "push": {
+      "type": "boolean",
+      "description": "Whether the user can push to the repository.",
+      "title": "Push"
+     },
+     "admin": {
+      "type": "boolean",
+      "description": "Whether the user has admin permissions.",
+      "title": "Admin"
+     },
+     "triage": {
+      "type": "boolean",
+      "description": "Whether the user has triage permissions.",
+      "title": "Triage"
+     },
+     "maintain": {
+      "type": "boolean",
+      "description": "Whether the user has maintain permissions.",
+      "title": "Maintain"
+     }
+    }
+   },
+   "SecurityFeature": {
+    "type": "object",
+    "description": "Security feature status configuration.",
+    "title": "SecurityFeature",
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Status of the security feature (enabled or disabled).",
+      "title": "Status"
+     }
+    }
+   },
+   "MinimalRepository": {
+    "type": "object",
+    "description": "Minimal repository information used in parent/source/template fields.",
+    "title": "MinimalRepository",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the repository.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the repository.",
+      "title": "Url"
+     },
+     "fork": {
+      "type": "boolean",
+      "description": "Whether the repository is a fork.",
+      "title": "Fork"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the repository.",
+      "title": "Name"
+     },
+     "size": {
+      "type": "integer",
+      "description": "Size of the repository in kilobytes.",
+      "title": "Size"
+     },
+     "forks": {
+      "type": "integer",
+      "description": "Number of forks (alias).",
+      "title": "Forks"
+     },
+     "owner": {
+      "description": "Owner of the repository.",
+      "title": "Owner",
+      "$ref": "#/$defs/Owner"
+     },
+     "topics": {
+      "type": "array",
+      "description": "List of topics.",
+      "title": "Topics",
+      "items": {
+       "type": "string"
+      }
+     },
+     "git_url": {
+      "type": "string",
+      "description": "Git protocol URL.",
+      "title": "Git Url"
+     },
+     "license": {
+      "description": "License information.",
+      "title": "License",
+      "$ref": "#/$defs/License"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier.",
+      "title": "Node Id"
+     },
+     "private": {
+      "type": "boolean",
+      "description": "Whether the repository is private.",
+      "title": "Private"
+     },
+     "ssh_url": {
+      "type": "string",
+      "description": "SSH URL for the repository.",
+      "title": "Ssh Url"
+     },
+     "svn_url": {
+      "type": "string",
+      "description": "SVN URL for the repository.",
+      "title": "Svn Url"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Whether the repository is archived.",
+      "title": "Archived"
+     },
+     "disabled": {
+      "type": "boolean",
+      "description": "Whether the repository is disabled.",
+      "title": "Disabled"
+     },
+     "has_wiki": {
+      "type": "boolean",
+      "description": "Whether the wiki is enabled.",
+      "title": "Has Wiki"
+     },
+     "homepage": {
+      "type": "string",
+      "description": "Homepage URL for the repository.",
+      "title": "Homepage"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "HTML URL for the repository.",
+      "title": "Html Url"
+     },
+     "keys_url": {
+      "type": "string",
+      "description": "URL template for deploy keys.",
+      "title": "Keys Url"
+     },
+     "language": {
+      "type": "string",
+      "description": "Primary programming language.",
+      "title": "Language"
+     },
+     "tags_url": {
+      "type": "string",
+      "description": "API URL for tags.",
+      "title": "Tags Url"
+     },
+     "watchers": {
+      "type": "integer",
+      "description": "Number of watchers (alias).",
+      "title": "Watchers"
+     },
+     "blobs_url": {
+      "type": "string",
+      "description": "URL template for blobs.",
+      "title": "Blobs Url"
+     },
+     "clone_url": {
+      "type": "string",
+      "description": "HTTPS clone URL for the repository.",
+      "title": "Clone Url"
+     },
+     "forks_url": {
+      "type": "string",
+      "description": "API URL for forks.",
+      "title": "Forks Url"
+     },
+     "full_name": {
+      "type": "string",
+      "description": "Full name of the repository (owner/repo).",
+      "title": "Full Name"
+     },
+     "has_pages": {
+      "type": "boolean",
+      "description": "Whether GitHub Pages is enabled.",
+      "title": "Has Pages"
+     },
+     "hooks_url": {
+      "type": "string",
+      "description": "API URL for webhooks.",
+      "title": "Hooks Url"
+     },
+     "pulls_url": {
+      "type": "string",
+      "description": "URL template for pull requests.",
+      "title": "Pulls Url"
+     },
+     "pushed_at": {
+      "type": "string",
+      "description": "Timestamp of the last push.",
+      "title": "Pushed At"
+     },
+     "teams_url": {
+      "type": "string",
+      "description": "API URL for teams.",
+      "title": "Teams Url"
+     },
+     "trees_url": {
+      "type": "string",
+      "description": "URL template for git trees.",
+      "title": "Trees Url"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp when the repository was created.",
+      "title": "Created At"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL for events.",
+      "title": "Events Url"
+     },
+     "has_issues": {
+      "type": "boolean",
+      "description": "Whether issues are enabled.",
+      "title": "Has Issues"
+     },
+     "issues_url": {
+      "type": "string",
+      "description": "URL template for issues.",
+      "title": "Issues Url"
+     },
+     "labels_url": {
+      "type": "string",
+      "description": "URL template for labels.",
+      "title": "Labels Url"
+     },
+     "merges_url": {
+      "type": "string",
+      "description": "API URL for merges.",
+      "title": "Merges Url"
+     },
+     "mirror_url": {
+      "type": "string",
+      "description": "Mirror URL if the repository is a mirror.",
+      "title": "Mirror Url"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp when the repository was last updated.",
+      "title": "Updated At"
+     },
+     "visibility": {
+      "type": "string",
+      "description": "Visibility of the repository (public, private, or internal).",
+      "title": "Visibility"
+     },
+     "archive_url": {
+      "type": "string",
+      "description": "URL template for repository archives.",
+      "title": "Archive Url"
+     },
+     "commits_url": {
+      "type": "string",
+      "description": "URL template for commits.",
+      "title": "Commits Url"
+     },
+     "compare_url": {
+      "type": "string",
+      "description": "URL template for comparing commits.",
+      "title": "Compare Url"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the repository.",
+      "title": "Description"
+     },
+     "forks_count": {
+      "type": "integer",
+      "description": "Number of forks.",
+      "title": "Forks Count"
+     },
+     "is_template": {
+      "type": "boolean",
+      "description": "Whether the repository is a template.",
+      "title": "Is Template"
+     },
+     "open_issues": {
+      "type": "integer",
+      "description": "Number of open issues (alias).",
+      "title": "Open Issues"
+     },
+     "permissions": {
+      "description": "Permissions for the authenticated user.",
+      "title": "Permissions",
+      "$ref": "#/$defs/Permissions"
+     },
+     "branches_url": {
+      "type": "string",
+      "description": "URL template for branches.",
+      "title": "Branches Url"
+     },
+     "comments_url": {
+      "type": "string",
+      "description": "URL template for comments.",
+      "title": "Comments Url"
+     },
+     "contents_url": {
+      "type": "string",
+      "description": "URL template for repository contents.",
+      "title": "Contents Url"
+     },
+     "git_refs_url": {
+      "type": "string",
+      "description": "URL template for git refs.",
+      "title": "Git Refs Url"
+     },
+     "git_tags_url": {
+      "type": "string",
+      "description": "URL template for git tags.",
+      "title": "Git Tags Url"
+     },
+     "has_projects": {
+      "type": "boolean",
+      "description": "Whether projects are enabled.",
+      "title": "Has Projects"
+     },
+     "releases_url": {
+      "type": "string",
+      "description": "URL template for releases.",
+      "title": "Releases Url"
+     },
+     "statuses_url": {
+      "type": "string",
+      "description": "URL template for commit statuses.",
+      "title": "Statuses Url"
+     },
+     "allow_forking": {
+      "type": "boolean",
+      "description": "Whether forking is allowed.",
+      "title": "Allow Forking"
+     },
+     "assignees_url": {
+      "type": "string",
+      "description": "URL template for assignees.",
+      "title": "Assignees Url"
+     },
+     "downloads_url": {
+      "type": "string",
+      "description": "API URL for downloads.",
+      "title": "Downloads Url"
+     },
+     "has_downloads": {
+      "type": "boolean",
+      "description": "Whether downloads are enabled.",
+      "title": "Has Downloads"
+     },
+     "languages_url": {
+      "type": "string",
+      "description": "API URL for languages.",
+      "title": "Languages Url"
+     },
+     "default_branch": {
+      "type": "string",
+      "description": "Default branch name.",
+      "title": "Default Branch"
+     },
+     "milestones_url": {
+      "type": "string",
+      "description": "URL template for milestones.",
+      "title": "Milestones Url"
+     },
+     "stargazers_url": {
+      "type": "string",
+      "description": "API URL for stargazers.",
+      "title": "Stargazers Url"
+     },
+     "watchers_count": {
+      "type": "integer",
+      "description": "Number of watchers.",
+      "title": "Watchers Count"
+     },
+     "deployments_url": {
+      "type": "string",
+      "description": "API URL for deployments.",
+      "title": "Deployments Url"
+     },
+     "git_commits_url": {
+      "type": "string",
+      "description": "URL template for git commits.",
+      "title": "Git Commits Url"
+     },
+     "has_discussions": {
+      "type": "boolean",
+      "description": "Whether discussions are enabled.",
+      "title": "Has Discussions"
+     },
+     "subscribers_url": {
+      "type": "string",
+      "description": "API URL for subscribers.",
+      "title": "Subscribers Url"
+     },
+     "allow_auto_merge": {
+      "type": "boolean",
+      "description": "Whether auto-merge is allowed.",
+      "title": "Allow Auto Merge"
+     },
+     "contributors_url": {
+      "type": "string",
+      "description": "API URL for repository contributors.",
+      "title": "Contributors Url"
+     },
+     "issue_events_url": {
+      "type": "string",
+      "description": "URL template for issue events.",
+      "title": "Issue Events Url"
+     },
+     "stargazers_count": {
+      "type": "integer",
+      "description": "Number of stargazers.",
+      "title": "Stargazers Count"
+     },
+     "subscription_url": {
+      "type": "string",
+      "description": "API URL for subscription.",
+      "title": "Subscription Url"
+     },
+     "collaborators_url": {
+      "type": "string",
+      "description": "URL template for collaborators.",
+      "title": "Collaborators Url"
+     },
+     "has_pull_requests": {
+      "type": "boolean",
+      "description": "Whether pull requests are enabled.",
+      "title": "Has Pull Requests"
+     },
+     "issue_comment_url": {
+      "type": "string",
+      "description": "URL template for issue comments.",
+      "title": "Issue Comment Url"
+     },
+     "notifications_url": {
+      "type": "string",
+      "description": "URL template for notifications.",
+      "title": "Notifications Url"
+     },
+     "open_issues_count": {
+      "type": "integer",
+      "description": "Number of open issues.",
+      "title": "Open Issues Count"
+     },
+     "allow_merge_commit": {
+      "type": "boolean",
+      "description": "Whether merge commits are allowed.",
+      "title": "Allow Merge Commit"
+     },
+     "allow_rebase_merge": {
+      "type": "boolean",
+      "description": "Whether rebase merging is allowed.",
+      "title": "Allow Rebase Merge"
+     },
+     "allow_squash_merge": {
+      "type": "boolean",
+      "description": "Whether squash merging is allowed.",
+      "title": "Allow Squash Merge"
+     },
+     "delete_branch_on_merge": {
+      "type": "boolean",
+      "description": "Whether to delete head branches on merge.",
+      "title": "Delete Branch On Merge"
+     },
+     "web_commit_signoff_required": {
+      "type": "boolean",
+      "description": "Whether web commit signoff is required.",
+      "title": "Web Commit Signoff Required"
+     },
+     "pull_request_creation_policy": {
+      "type": "string",
+      "description": "Pull request creation policy.",
+      "title": "Pull Request Creation Policy"
+     }
+    },
+    "additionalProperties": true
+   },
+   "SecurityAndAnalysis": {
+    "type": "object",
+    "description": "Security and analysis settings for the repository.",
+    "title": "SecurityAndAnalysis",
+    "properties": {
+     "secret_scanning": {
+      "description": "Secret scanning status.",
+      "title": "Secret Scanning",
+      "$ref": "#/$defs/SecurityFeature"
+     },
+     "advanced_security": {
+      "description": "Advanced security feature status.",
+      "title": "Advanced Security",
+      "$ref": "#/$defs/SecurityFeature"
+     },
+     "secret_scanning_ai_detection": {
+      "description": "Secret scanning AI detection status.",
+      "title": "Secret Scanning Ai Detection",
+      "$ref": "#/$defs/SecurityFeature"
+     },
+     "secret_scanning_push_protection": {
+      "description": "Secret scanning push protection status.",
+      "title": "Secret Scanning Push Protection",
+      "$ref": "#/$defs/SecurityFeature"
+     },
+     "secret_scanning_delegated_bypass": {
+      "description": "Secret scanning delegated bypass status.",
+      "title": "Secret Scanning Delegated Bypass",
+      "$ref": "#/$defs/SecurityFeature"
+     },
+     "secret_scanning_non_provider_patterns": {
+      "description": "Secret scanning non-provider patterns status.",
+      "title": "Secret Scanning Non Provider Patterns",
+      "$ref": "#/$defs/SecurityFeature"
+     },
+     "secret_scanning_delegated_alert_dismissal": {
+      "description": "Secret scanning delegated alert dismissal status.",
+      "title": "Secret Scanning Delegated Alert Dismissal",
+      "$ref": "#/$defs/SecurityFeature"
+     }
+    },
+    "additionalProperties": true
+   },
+   "GetARepositoryResponse": {
+    "type": "object",
+    "description": "Response containing the complete data representation of the fetched repository.",
+    "title": "GetARepositoryResponse",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the repository.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the repository.",
+      "title": "Url"
+     },
+     "fork": {
+      "type": "boolean",
+      "description": "Whether the repository is a fork.",
+      "title": "Fork"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the repository.",
+      "title": "Name"
+     },
+     "size": {
+      "type": "integer",
+      "description": "Size of the repository in kilobytes.",
+      "title": "Size"
+     },
+     "owner": {
+      "description": "Owner of the repository.",
+      "title": "Owner",
+      "$ref": "#/$defs/Owner"
+     },
+     "parent": {
+      "description": "Parent repository if this is a fork.",
+      "title": "Parent",
+      "$ref": "#/$defs/MinimalRepository"
+     },
+     "source": {
+      "description": "Source repository if this is a fork.",
+      "title": "Source",
+      "$ref": "#/$defs/MinimalRepository"
+     },
+     "topics": {
+      "type": "array",
+      "description": "List of topics.",
+      "title": "Topics",
+      "items": {
+       "type": "string"
+      }
+     },
+     "git_url": {
+      "type": "string",
+      "description": "Git protocol URL.",
+      "title": "Git Url"
+     },
+     "license": {
+      "description": "License information.",
+      "title": "License",
+      "$ref": "#/$defs/License"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier.",
+      "title": "Node Id"
+     },
+     "private": {
+      "type": "boolean",
+      "description": "Whether the repository is private.",
+      "title": "Private"
+     },
+     "ssh_url": {
+      "type": "string",
+      "description": "SSH URL for the repository.",
+      "title": "Ssh Url"
+     },
+     "svn_url": {
+      "type": "string",
+      "description": "SVN URL for the repository.",
+      "title": "Svn Url"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Whether the repository is archived.",
+      "title": "Archived"
+     },
+     "disabled": {
+      "type": "boolean",
+      "description": "Whether the repository is disabled.",
+      "title": "Disabled"
+     },
+     "has_wiki": {
+      "type": "boolean",
+      "description": "Whether the wiki is enabled.",
+      "title": "Has Wiki"
+     },
+     "homepage": {
+      "type": "string",
+      "description": "Homepage URL for the repository.",
+      "title": "Homepage"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "HTML URL for the repository.",
+      "title": "Html Url"
+     },
+     "keys_url": {
+      "type": "string",
+      "description": "URL template for deploy keys.",
+      "title": "Keys Url"
+     },
+     "language": {
+      "type": "string",
+      "description": "Primary programming language.",
+      "title": "Language"
+     },
+     "tags_url": {
+      "type": "string",
+      "description": "API URL for tags.",
+      "title": "Tags Url"
+     },
+     "blobs_url": {
+      "type": "string",
+      "description": "URL template for blobs.",
+      "title": "Blobs Url"
+     },
+     "clone_url": {
+      "type": "string",
+      "description": "HTTPS clone URL for the repository.",
+      "title": "Clone Url"
+     },
+     "forks_url": {
+      "type": "string",
+      "description": "API URL for forks.",
+      "title": "Forks Url"
+     },
+     "full_name": {
+      "type": "string",
+      "description": "Full name of the repository (owner/repo).",
+      "title": "Full Name"
+     },
+     "has_pages": {
+      "type": "boolean",
+      "description": "Whether GitHub Pages is enabled.",
+      "title": "Has Pages"
+     },
+     "hooks_url": {
+      "type": "string",
+      "description": "API URL for webhooks.",
+      "title": "Hooks Url"
+     },
+     "pulls_url": {
+      "type": "string",
+      "description": "URL template for pull requests.",
+      "title": "Pulls Url"
+     },
+     "pushed_at": {
+      "type": "string",
+      "description": "Timestamp of the last push.",
+      "title": "Pushed At"
+     },
+     "teams_url": {
+      "type": "string",
+      "description": "API URL for teams.",
+      "title": "Teams Url"
+     },
+     "trees_url": {
+      "type": "string",
+      "description": "URL template for git trees.",
+      "title": "Trees Url"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp when the repository was created.",
+      "title": "Created At"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL for events.",
+      "title": "Events Url"
+     },
+     "has_issues": {
+      "type": "boolean",
+      "description": "Whether issues are enabled.",
+      "title": "Has Issues"
+     },
+     "issues_url": {
+      "type": "string",
+      "description": "URL template for issues.",
+      "title": "Issues Url"
+     },
+     "labels_url": {
+      "type": "string",
+      "description": "URL template for labels.",
+      "title": "Labels Url"
+     },
+     "merges_url": {
+      "type": "string",
+      "description": "API URL for merges.",
+      "title": "Merges Url"
+     },
+     "mirror_url": {
+      "type": "string",
+      "description": "Mirror URL if the repository is a mirror.",
+      "title": "Mirror Url"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp when the repository was last updated.",
+      "title": "Updated At"
+     },
+     "visibility": {
+      "type": "string",
+      "description": "Visibility of the repository (public, private, or internal).",
+      "title": "Visibility"
+     },
+     "archive_url": {
+      "type": "string",
+      "description": "URL template for repository archives.",
+      "title": "Archive Url"
+     },
+     "commits_url": {
+      "type": "string",
+      "description": "URL template for commits.",
+      "title": "Commits Url"
+     },
+     "compare_url": {
+      "type": "string",
+      "description": "URL template for comparing commits.",
+      "title": "Compare Url"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the repository.",
+      "title": "Description"
+     },
+     "forks_count": {
+      "type": "integer",
+      "description": "Number of forks.",
+      "title": "Forks Count"
+     },
+     "is_template": {
+      "type": "boolean",
+      "description": "Whether the repository is a template.",
+      "title": "Is Template"
+     },
+     "permissions": {
+      "description": "Permissions for the authenticated user.",
+      "title": "Permissions",
+      "$ref": "#/$defs/Permissions"
+     },
+     "branches_url": {
+      "type": "string",
+      "description": "URL template for branches.",
+      "title": "Branches Url"
+     },
+     "comments_url": {
+      "type": "string",
+      "description": "URL template for comments.",
+      "title": "Comments Url"
+     },
+     "contents_url": {
+      "type": "string",
+      "description": "URL template for repository contents.",
+      "title": "Contents Url"
+     },
+     "git_refs_url": {
+      "type": "string",
+      "description": "URL template for git refs.",
+      "title": "Git Refs Url"
+     },
+     "git_tags_url": {
+      "type": "string",
+      "description": "URL template for git tags.",
+      "title": "Git Tags Url"
+     },
+     "has_projects": {
+      "type": "boolean",
+      "description": "Whether projects are enabled.",
+      "title": "Has Projects"
+     },
+     "organization": {
+      "description": "Organization that owns the repository.",
+      "title": "Organization",
+      "$ref": "#/$defs/Owner"
+     },
+     "releases_url": {
+      "type": "string",
+      "description": "URL template for releases.",
+      "title": "Releases Url"
+     },
+     "statuses_url": {
+      "type": "string",
+      "description": "URL template for commit statuses.",
+      "title": "Statuses Url"
+     },
+     "allow_forking": {
+      "type": "boolean",
+      "description": "Whether forking is allowed.",
+      "title": "Allow Forking"
+     },
+     "assignees_url": {
+      "type": "string",
+      "description": "URL template for assignees.",
+      "title": "Assignees Url"
+     },
+     "downloads_url": {
+      "type": "string",
+      "description": "API URL for downloads.",
+      "title": "Downloads Url"
+     },
+     "has_downloads": {
+      "type": "boolean",
+      "description": "Whether downloads are enabled.",
+      "title": "Has Downloads"
+     },
+     "languages_url": {
+      "type": "string",
+      "description": "API URL for languages.",
+      "title": "Languages Url"
+     },
+     "network_count": {
+      "type": "integer",
+      "description": "Network count.",
+      "title": "Network Count"
+     },
+     "default_branch": {
+      "type": "string",
+      "description": "Default branch name.",
+      "title": "Default Branch"
+     },
+     "milestones_url": {
+      "type": "string",
+      "description": "URL template for milestones.",
+      "title": "Milestones Url"
+     },
+     "stargazers_url": {
+      "type": "string",
+      "description": "API URL for stargazers.",
+      "title": "Stargazers Url"
+     },
+     "watchers_count": {
+      "type": "integer",
+      "description": "Number of watchers.",
+      "title": "Watchers Count"
+     },
+     "deployments_url": {
+      "type": "string",
+      "description": "API URL for deployments.",
+      "title": "Deployments Url"
+     },
+     "git_commits_url": {
+      "type": "string",
+      "description": "URL template for git commits.",
+      "title": "Git Commits Url"
+     },
+     "has_discussions": {
+      "type": "boolean",
+      "description": "Whether discussions are enabled.",
+      "title": "Has Discussions"
+     },
+     "subscribers_url": {
+      "type": "string",
+      "description": "API URL for subscribers.",
+      "title": "Subscribers Url"
+     },
+     "allow_auto_merge": {
+      "type": "boolean",
+      "description": "Whether auto-merge is allowed.",
+      "title": "Allow Auto Merge"
+     },
+     "contributors_url": {
+      "type": "string",
+      "description": "API URL for repository contributors.",
+      "title": "Contributors Url"
+     },
+     "issue_events_url": {
+      "type": "string",
+      "description": "URL template for issue events.",
+      "title": "Issue Events Url"
+     },
+     "stargazers_count": {
+      "type": "integer",
+      "description": "Number of stargazers.",
+      "title": "Stargazers Count"
+     },
+     "subscription_url": {
+      "type": "string",
+      "description": "API URL for subscription.",
+      "title": "Subscription Url"
+     },
+     "temp_clone_token": {
+      "type": "string",
+      "description": "Temporary clone token.",
+      "title": "Temp Clone Token"
+     },
+     "collaborators_url": {
+      "type": "string",
+      "description": "URL template for collaborators.",
+      "title": "Collaborators Url"
+     },
+     "custom_properties": {
+      "type": "object",
+      "description": "Custom properties configured for the repository.",
+      "title": "Custom Properties",
+      "additionalProperties": true
+     },
+     "issue_comment_url": {
+      "type": "string",
+      "description": "URL template for issue comments.",
+      "title": "Issue Comment Url"
+     },
+     "notifications_url": {
+      "type": "string",
+      "description": "URL template for notifications.",
+      "title": "Notifications Url"
+     },
+     "open_issues_count": {
+      "type": "integer",
+      "description": "Number of open issues.",
+      "title": "Open Issues Count"
+     },
+     "subscribers_count": {
+      "type": "integer",
+      "description": "Number of subscribers.",
+      "title": "Subscribers Count"
+     },
+     "allow_merge_commit": {
+      "type": "boolean",
+      "description": "Whether merge commits are allowed.",
+      "title": "Allow Merge Commit"
+     },
+     "allow_rebase_merge": {
+      "type": "boolean",
+      "description": "Whether rebase merging is allowed.",
+      "title": "Allow Rebase Merge"
+     },
+     "allow_squash_merge": {
+      "type": "boolean",
+      "description": "Whether squash merging is allowed.",
+      "title": "Allow Squash Merge"
+     },
+     "merge_commit_title": {
+      "type": "string",
+      "description": "Default merge commit title.",
+      "title": "Merge Commit Title"
+     },
+     "allow_update_branch": {
+      "type": "boolean",
+      "description": "Whether updating branches is allowed.",
+      "title": "Allow Update Branch"
+     },
+     "template_repository": {
+      "description": "Template repository if this is created from a template.",
+      "title": "Template Repository",
+      "$ref": "#/$defs/MinimalRepository"
+     },
+     "merge_commit_message": {
+      "type": "string",
+      "description": "Default merge commit message.",
+      "title": "Merge Commit Message"
+     },
+     "security_and_analysis": {
+      "description": "Security and analysis settings.",
+      "title": "Security And Analysis",
+      "$ref": "#/$defs/SecurityAndAnalysis"
+     },
+     "delete_branch_on_merge": {
+      "type": "boolean",
+      "description": "Whether to delete head branches on merge.",
+      "title": "Delete Branch On Merge"
+     },
+     "squash_merge_commit_title": {
+      "type": "string",
+      "description": "Default squash merge commit title.",
+      "title": "Squash Merge Commit Title"
+     },
+     "squash_merge_commit_message": {
+      "type": "string",
+      "description": "Default squash merge commit message.",
+      "title": "Squash Merge Commit Message"
+     },
+     "web_commit_signoff_required": {
+      "type": "boolean",
+      "description": "Whether web commit signoff is required.",
+      "title": "Web Commit Signoff Required"
+     },
+     "use_squash_pr_title_as_default": {
+      "type": "boolean",
+      "description": "Whether to use the PR title as the default squash commit message.",
+      "title": "Use Squash Pr Title As Default"
+     }
+    }
+   }
+  }
+ }
+}

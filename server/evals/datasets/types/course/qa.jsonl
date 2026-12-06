@@ -1,0 +1,12 @@
+{"id": "cq01", "question": "when are the live calls", "answerable": true, "expectedPaths": ["/docs"], "notes": "Tuesdays and Thursdays 6 PM UTC."}
+{"id": "cq02", "question": "where are the replays", "answerable": true, "expectedPaths": ["/docs/replays"], "notes": "Portal, Replays, within 24 hours."}
+{"id": "cq03", "question": "can I download the replays to watch offline?", "answerable": true, "expectedPaths": ["/docs/replays"], "notes": "No, stream only."}
+{"id": "cq04", "question": "what's the deadline for the weekly assignment", "answerable": true, "expectedPaths": ["/docs/assignments"], "notes": "Sunday 11:59 PM UTC."}
+{"id": "cq05", "question": "if I submit late do I still get feedback?", "answerable": true, "expectedPaths": ["/docs/assignments"], "notes": "Accepted 3 days late, not picked for live critique."}
+{"id": "cq06", "question": "how do I change my login email", "answerable": true, "expectedPaths": ["/docs/access"], "notes": "Email hello@brightside.example.com."}
+{"id": "cq07", "question": "until when can I get a refund?", "answerable": true, "expectedPaths": ["/docs/refunds-and-certificates"], "notes": "October 6, 2026."}
+{"id": "cq08", "question": "do I need lightroom or can I edit on my phone", "answerable": true, "expectedPaths": ["/docs/gear"], "notes": "Lightroom or Snapseed."}
+{"id": "cq09", "question": "is there a payment plan for the next cohort?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "cq10", "question": "when does cohort 8 start?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "cq11", "question": "does the certificate count for continuing education credits?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "cq12", "question": "can I book a 1:1 mentoring session with lena?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}

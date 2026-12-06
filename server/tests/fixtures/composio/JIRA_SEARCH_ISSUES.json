@@ -1,0 +1,607 @@
+{
+ "slug": "JIRA_SEARCH_ISSUES",
+ "fetchedAt": "2026-11-27",
+ "version": "20261120_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "jql": {
+    "type": "string",
+    "description": "Raw JQL (Jira Query Language) query for advanced users. Takes precedence over filters. Can be a complete JQL query with filters and/or ORDER BY clause, or just an ORDER BY clause. CRITICAL JQL SYNTAX RULES - Every comparison needs field + operator + value: (1) WRONG: '(\"val1\" OR \"val2\")' - bare values without field reference cause 'Expecting operator' errors. (2) RIGHT: 'status = \"val1\" OR status = \"val2\"' - each value has field and operator. (3) BETTER: 'status IN (\"val1\", \"val2\", \"val3\")' - use IN for multiple values on same field. (4) Text search uses ~: 'summary ~ \"keyword\"' or 'text ~ \"keyword\"'. (5) Valid operators: =, !=, <, >, <=, >=, ~, !~, IN, NOT IN, IS, IS NOT. COMMON MISTAKE: Do NOT pass ('value1' OR 'value2') - this is invalid. Instead use: field IN ('value1', 'value2') or field = 'value1' OR field = 'value2'.",
+    "title": "Jql",
+    "examples": [
+     "project = PROJ AND status = 'To Do'",
+     "status IN ('Open', 'In Progress', 'To Do')",
+     "assignee = currentUser() AND priority = High",
+     "labels IN ('urgent', 'customer-facing')",
+     "summary ~ 'bug' OR description ~ 'error'",
+     "project = PROJ AND (status = 'Open' OR status = 'In Progress')",
+     "ORDER BY created DESC"
+    ]
+   },
+   "fields": {
+    "type": "array",
+    "description": "List of fields to return for each issue (for example: summary, status, assignee). If omitted, a sensible default set is requested to populate common fields.",
+    "title": "Fields",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "summary",
+      "status",
+      "assignee",
+      "reporter",
+      "project",
+      "issuetype",
+      "priority",
+      "labels",
+      "components",
+      "fixVersions",
+      "created",
+      "updated",
+      "duedate"
+     ]
+    ]
+   },
+   "labels": {
+    "type": "array",
+    "description": "Filter by labels (all labels must match).",
+    "title": "Labels",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "urgent",
+      "customer-facing"
+     ],
+     [
+      "backend"
+     ]
+    ]
+   },
+   "assignee": {
+    "type": "string",
+    "description": "Filter by assignee. Can be account ID (e.g., '712020:abc...'), email (e.g., 'john@company.com'), display name (e.g., 'John Doe'), or 'unassigned'.",
+    "title": "Assignee",
+    "examples": [
+     "712020:4c3c027d-64e2-4d40-b532-2ae45982b4e1",
+     "john.doe@company.com",
+     "John Doe",
+     "unassigned"
+    ]
+   },
+   "max_results": {
+    "type": "integer",
+    "description": "Maximum number of issues to return per page. Capped at 100 per page; total results per JQL query capped at ~10,000. Use next_page_token to paginate.",
+    "title": "Max Results",
+    "default": 20,
+    "examples": [
+     5,
+     10,
+     25,
+     50
+    ]
+   },
+   "project_key": {
+    "type": "string",
+    "description": "Filter by project key (e.g., 'PROJ').",
+    "title": "Project Key",
+    "examples": [
+     "PROJ",
+     "TEST"
+    ]
+   },
+   "text_search": {
+    "type": "string",
+    "description": "Search in summary and description text.",
+    "title": "Text Search",
+    "examples": [
+     "authentication",
+     "database connection"
+    ]
+   },
+   "created_after": {
+    "type": "string",
+    "description": "Filter issues created after this date. Supports YYYY-MM-DD format or relative dates like '-30m' (last 30 minutes), '-7d' (last 7 days), '-1w' (last week), '-1M' (last month).",
+    "title": "Created After",
+    "examples": [
+     "2024-01-01",
+     "2024-06-15",
+     "-30m",
+     "-7d",
+     "-1w",
+     "-1M"
+    ]
+   },
+   "updated_after": {
+    "type": "string",
+    "description": "Filter issues updated after this date. Supports YYYY-MM-DD format or relative dates like '-30m' (last 30 minutes), '-7d' (last 7 days), '-1w' (last week), '-1M' (last month).",
+    "title": "Updated After",
+    "examples": [
+     "2024-01-01",
+     "2024-06-15",
+     "-30m",
+     "-7d",
+     "-1w",
+     "-1M"
+    ]
+   },
+   "created_before": {
+    "type": "string",
+    "description": "Filter issues created before this date (YYYY-MM-DD format).",
+    "title": "Created Before",
+    "examples": [
+     "2024-12-31",
+     "2024-06-15"
+    ]
+   },
+   "updated_before": {
+    "type": "string",
+    "description": "Filter issues updated before this date (YYYY-MM-DD format).",
+    "title": "Updated Before",
+    "examples": [
+     "2024-12-31",
+     "2024-06-15"
+    ]
+   },
+   "next_page_token": {
+    "type": "string",
+    "description": "Cursor token used to fetch the next page when using enhanced search. Tokens returned by this action include the original search context and can be passed alone. Raw Jira nextPageToken values require the same JQL or filters used for the original search.",
+    "title": "Next Page Token",
+    "examples": [
+     "eyJvZmZzZXQiOjEwMH0="
+    ]
+   },
+   "sprint_id_or_name": {
+    "type": "string",
+    "description": "Filter by sprint. Can be sprint ID (e.g., '123') or name (e.g., 'Sprint 1', 'Release Sprint').",
+    "title": "Sprint Id Or Name",
+    "examples": [
+     "123",
+     "Sprint 1",
+     "Release Sprint"
+    ]
+   },
+   "status_id_or_name": {
+    "type": "string",
+    "description": "Filter by status. Can be either a status ID (e.g., '10001') or name (e.g., 'To Do', 'In Progress', 'Done').",
+    "title": "Status Id Or Name",
+    "examples": [
+     "10001",
+     "10009",
+     "To Do",
+     "In Progress",
+     "Done"
+    ]
+   },
+   "preserved_order_by": {
+    "type": "string",
+    "description": "Internal: preserved ORDER BY clause from ORDER-BY-only JQL input",
+    "title": "Preserved Order By"
+   },
+   "priority_id_or_name": {
+    "type": "string",
+    "description": "Filter by priority. Can be either a priority ID (e.g., '1', '2') or name (e.g., 'High', 'Medium', 'Low').",
+    "title": "Priority Id Or Name",
+    "examples": [
+     "1",
+     "2",
+     "3",
+     "High",
+     "Medium",
+     "Low"
+    ]
+   },
+   "issue_type_id_or_name": {
+    "type": "string",
+    "description": "Filter by issue type. Can be either an issue type ID (e.g., '10001') or name (e.g., 'Bug', 'Task', 'Story').",
+    "title": "Issue Type Id Or Name",
+    "examples": [
+     "10001",
+     "10002",
+     "Bug",
+     "Task",
+     "Story",
+     "Epic"
+    ]
+   }
+  },
+  "title": "SearchIssuesRequest",
+  "description": "Request model for advanced issue search."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/SearchIssuesResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "SearchIssuesResponseWrapper",
+  "$defs": {
+   "JiraUser": {
+    "type": "object",
+    "description": "Jira user information without avatar URLs or self links.",
+    "title": "JiraUser",
+    "properties": {
+     "time_zone": {
+      "type": "string",
+      "description": "User's timezone",
+      "title": "Time Zone"
+     },
+     "account_id": {
+      "type": "string",
+      "description": "Atlassian account ID",
+      "title": "Account Id"
+     },
+     "display_name": {
+      "type": "string",
+      "description": "User's display name",
+      "title": "Display Name"
+     },
+     "email_address": {
+      "type": "string",
+      "description": "User's email address",
+      "title": "Email Address"
+     }
+    },
+    "required": [
+     "account_id",
+     "display_name"
+    ]
+   },
+   "JiraIssue": {
+    "type": "object",
+    "description": "Clean, typed representation of a Jira issue without unnecessary fields.",
+    "title": "JiraIssue",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Issue ID",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "description": "Issue key (e.g., 'PROJ-123')",
+      "title": "Key"
+     },
+     "labels": {
+      "type": "array",
+      "description": "Issue labels",
+      "title": "Labels",
+      "items": {
+       "type": "string"
+      }
+     },
+     "status": {
+      "description": "Current status",
+      "title": "Status",
+      "$ref": "#/$defs/JiraStatus"
+     },
+     "created": {
+      "type": "string",
+      "description": "Creation timestamp (ISO format)",
+      "title": "Created"
+     },
+     "project": {
+      "description": "Project information",
+      "title": "Project",
+      "$ref": "#/$defs/JiraProject"
+     },
+     "summary": {
+      "type": "string",
+      "description": "Issue summary/title",
+      "title": "Summary"
+     },
+     "updated": {
+      "type": "string",
+      "description": "Last update timestamp (ISO format)",
+      "title": "Updated"
+     },
+     "assignee": {
+      "description": "Assigned user",
+      "title": "Assignee",
+      "$ref": "#/$defs/JiraUser"
+     },
+     "due_date": {
+      "type": "string",
+      "description": "Due date (YYYY-MM-DD format)",
+      "title": "Due Date"
+     },
+     "priority": {
+      "description": "Priority level",
+      "title": "Priority",
+      "$ref": "#/$defs/JiraPriority"
+     },
+     "reporter": {
+      "description": "User who reported the issue",
+      "title": "Reporter",
+      "$ref": "#/$defs/JiraUser"
+     },
+     "components": {
+      "type": "array",
+      "description": "Project components",
+      "title": "Components",
+      "items": {
+       "$ref": "#/$defs/JiraComponent"
+      }
+     },
+     "expansions": {
+      "type": "object",
+      "description": "Expanded sections from Jira response when requested via 'expand'",
+      "title": "Expansions",
+      "additionalProperties": true
+     },
+     "issue_type": {
+      "description": "Issue type",
+      "title": "Issue Type",
+      "$ref": "#/$defs/JiraIssueType"
+     },
+     "properties": {
+      "type": "object",
+      "description": "Issue properties returned from Jira when requested",
+      "title": "Properties",
+      "additionalProperties": true
+     },
+     "browser_url": {
+      "type": "string",
+      "description": "URL to view the issue in Jira web interface",
+      "title": "Browser Url"
+     },
+     "description": {
+      "type": "string",
+      "description": "Issue description in markdown format",
+      "title": "Description"
+     },
+     "fix_versions": {
+      "type": "array",
+      "description": "Fix versions",
+      "title": "Fix Versions",
+      "items": {
+       "$ref": "#/$defs/JiraVersion"
+      }
+     }
+    },
+    "required": [
+     "id",
+     "key",
+     "summary",
+     "project",
+     "status",
+     "issue_type",
+     "created",
+     "updated"
+    ]
+   },
+   "JiraStatus": {
+    "type": "object",
+    "description": "Jira issue status information.",
+    "title": "JiraStatus",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Status ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Status name (e.g., 'To Do', 'In Progress')",
+      "title": "Name"
+     },
+     "category": {
+      "type": "string",
+      "description": "Status category (e.g., 'To Do', 'In Progress', 'Done')",
+      "title": "Category"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "category"
+    ]
+   },
+   "JiraProject": {
+    "type": "object",
+    "description": "Jira project information without avatar URLs or self links.",
+    "title": "JiraProject",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Project ID",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "description": "Project key (e.g., 'PROJ')",
+      "title": "Key"
+     },
+     "name": {
+      "type": "string",
+      "description": "Project name",
+      "title": "Name"
+     },
+     "project_type": {
+      "type": "string",
+      "description": "Project type (e.g., 'business', 'software')",
+      "title": "Project Type"
+     }
+    },
+    "required": [
+     "id",
+     "key",
+     "name"
+    ]
+   },
+   "JiraVersion": {
+    "type": "object",
+    "description": "Jira version information.",
+    "title": "JiraVersion",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Version ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Version name",
+      "title": "Name"
+     },
+     "released": {
+      "type": "boolean",
+      "description": "Whether the version is released",
+      "title": "Released",
+      "default": false
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   },
+   "JiraPriority": {
+    "type": "object",
+    "description": "Jira issue priority information.",
+    "title": "JiraPriority",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Priority ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Priority name (e.g., 'High', 'Medium', 'Low')",
+      "title": "Name"
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   },
+   "JiraComponent": {
+    "type": "object",
+    "description": "Jira component information.",
+    "title": "JiraComponent",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Component ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Component name",
+      "title": "Name"
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   },
+   "JiraIssueType": {
+    "type": "object",
+    "description": "Jira issue type information.",
+    "title": "JiraIssueType",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Issue type ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Issue type name (e.g., 'Bug', 'Task', 'Story')",
+      "title": "Name"
+     },
+     "subtask": {
+      "type": "boolean",
+      "description": "Whether this is a subtask type",
+      "title": "Subtask",
+      "default": false
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ]
+   },
+   "SearchIssuesResponse": {
+    "type": "object",
+    "description": "Response model for issue search.",
+    "title": "SearchIssuesResponse",
+    "properties": {
+     "total": {
+      "type": "integer",
+      "description": "Total number of issues matching the search criteria.",
+      "title": "Total"
+     },
+     "issues": {
+      "type": "array",
+      "description": "List of Jira issues matching the search criteria.",
+      "title": "Issues",
+      "items": {
+       "$ref": "#/$defs/JiraIssue"
+      }
+     },
+     "jql_used": {
+      "type": "string",
+      "description": "The actual JQL query that was executed.",
+      "title": "Jql Used"
+     },
+     "max_results": {
+      "type": "integer",
+      "description": "Maximum number of issues returned in this response.",
+      "title": "Max Results"
+     },
+     "search_method": {
+      "type": "string",
+      "description": "The method used for the search (filters or jql).",
+      "title": "Search Method",
+      "examples": [
+       "filters",
+       "jql"
+      ]
+     },
+     "ai_explanation": {
+      "type": "string",
+      "description": "Additional explanation of the search query (currently unused).",
+      "title": "Ai Explanation"
+     },
+     "next_page_token": {
+      "type": "string",
+      "description": "Cursor token to fetch the next page of results. Pass this value as next_page_token in the next request to paginate.",
+      "title": "Next Page Token"
+     }
+    },
+    "required": [
+     "issues",
+     "total",
+     "max_results",
+     "jql_used",
+     "search_method"
+    ]
+   }
+  }
+ }
+}

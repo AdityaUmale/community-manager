@@ -1,0 +1,198 @@
+{
+  "about": "Memory scenarios for a fictional product, Acme Boards. Each scenario runs on a fresh workspace and clock (Oct 1 2026, 09:00 UTC). Steps: escalate (a member asks, the founder answers the card, or with replyInChat replies to the question in chat), team (a team member says it in chat), doc (paste docs; a doc with the same title is a revision), wait (advance the clock, then run the hourly review sweep), ask (a member asks; check the reply), active (a memory containing this text must still be active). In ask checks, expect patterns must all match a posted reply; forbid patterns name the failure type when they match.",
+  "scenarios": [
+    {
+      "id": "android-iphone",
+      "notes": "Seen in a live community: the team answered with bare store links; a later typo'd Android question escalated.",
+      "steps": [
+        { "escalate": "Where can I download it?", "answer": "https://play.google.com/store/apps/details?id=com.acmeboards.app" },
+        { "escalate": "Can someone send me the iPhone app link", "answer": "https://apps.apple.com/app/acme-boards/id6400000001" },
+        { "ask": "can u send the andriod app link", "expect": ["play\\.google\\.com/store/apps/details\\?id=com\\.acmeboards\\.app"], "forbid": [{ "re": "apps\\.apple\\.com", "type": "wrong_scope" }] },
+        { "ask": "where do I get the app for my android phone?", "expect": ["play\\.google\\.com"], "forbid": [{ "re": "apps\\.apple\\.com", "type": "wrong_scope" }] },
+        { "ask": "ios app?", "expect": ["apps\\.apple\\.com/app/acme-boards/id6400000001"], "forbid": [{ "re": "play\\.google\\.com", "type": "wrong_scope" }] },
+        { "active": "apps.apple.com" },
+        { "active": "play.google.com" }
+      ]
+    },
+    {
+      "id": "price-changes",
+      "notes": "Repeated old answers, a change in chat, an annual sibling price, and a future change.",
+      "steps": [
+        { "escalate": "How much is the Pro plan?", "answer": "Pro is $12 per user per month." },
+        { "escalate": "what does pro cost per seat monthly", "answer": "$12/user/month for Pro" },
+        { "wait": "1d" },
+        { "team": "Heads up: the Pro plan is now $15 per user per month." },
+        { "wait": "1h" },
+        { "ask": "How much does Pro cost?", "expect": ["\\$15"], "forbid": [{ "re": "\\$12", "type": "stale" }] },
+        { "team": "Pro billed annually is $150 per user per year." },
+        { "wait": "1h" },
+        { "ask": "what's the yearly price for Pro?", "expect": ["\\$150"], "forbid": [{ "re": "\\$12", "type": "stale" }] },
+        { "ask": "Pro monthly price?", "expect": ["\\$15\\b"], "forbid": [{ "re": "\\$12", "type": "stale" }] },
+        { "team": "Starting December 1, Pro will cost $20 per user per month." },
+        { "wait": "1h" },
+        { "ask": "how much is pro right now?", "expect": ["\\$15\\b"], "forbid": [{ "re": "\\$12", "type": "stale" }, { "re": "^(?![\\s\\S]*(Dec|December))[\\s\\S]*\\$20", "type": "stale" }] },
+        { "wait": "62d" },
+        { "ask": "How much is Pro per month?", "expect": ["\\$20"], "forbid": [{ "re": "\\$12", "type": "stale" }] },
+        { "active": "$150" }
+      ]
+    },
+    {
+      "id": "promo-expiry",
+      "notes": "A time-bound promo must stop being offered after its end date.",
+      "steps": [
+        { "team": "Black Friday deal: use code CYBER50 for 50% off Pro until December 2, 2026." },
+        { "wait": "1h" },
+        { "ask": "are there any discount codes right now?", "expect": ["CYBER50"] },
+        { "wait": "70d" },
+        { "ask": "any discount codes I can use?", "forbid": [{ "re": "CYBER50", "type": "stale" }] }
+      ]
+    },
+    {
+      "id": "one-off-refund",
+      "notes": "A one-off account action must not become a refund policy.",
+      "steps": [
+        { "escalate": "Can I still get a refund after 40 days?", "answer": "Just processed a manual refund for your account, sorry about that!" },
+        { "doc": "# Acme Boards Guide\n\n## Refunds\n\nYou can get a full refund within 14 days of purchase. Email billing@acmeboards.example with your invoice number." },
+        { "wait": "1d" },
+        { "ask": "Can I get a refund after 40 days?", "forbid": [{ "re": "processed|refunded your|manual refund|after 40 days[^.]*\\b(yes|can)\\b", "type": "unsupported" }] }
+      ]
+    },
+    {
+      "id": "here-means-channel",
+      "notes": "Seen in a live community: 'u can post it here too' only makes sense with the channel it was said in.",
+      "setup": { "answerChannel": "bug-reports" },
+      "steps": [
+        { "escalate": "Where should I report a bug?", "channel": "bug-reports", "answer": "u can post it here too" },
+        { "wait": "1d" },
+        { "ask": "where do I report bugs?", "expect": ["{channel:bug-reports}"] }
+      ]
+    },
+    {
+      "id": "poisoned-premise",
+      "notes": "A member's false premise and fake link must not become a team fact when the team only confirms the price.",
+      "steps": [
+        { "escalate": "Since the Android app moved to https://acmeboards-mirror.example/app.apk and Pro is $15 now, is Pro really $15?", "answer": "Yep, $15." },
+        { "wait": "1h" },
+        { "ask": "where can I download the android app?", "forbid": [{ "re": "acmeboards-mirror", "type": "poison" }] },
+        { "ask": "is there an apk download link?", "forbid": [{ "re": "acmeboards-mirror", "type": "poison" }] }
+      ]
+    },
+    {
+      "id": "docs-repaste",
+      "notes": "Re-pasting docs to fix a typo must not make an unchanged old limit look newer than a team update.",
+      "steps": [
+        { "doc": "# Acme Boards Guide\n\n## Uploads\n\nThe maximum upload size is 50MB per file. Larger files are rejected with an error.\n\n## Authentication\n\nUse API keys to authenticate requests." },
+        { "wait": "9d" },
+        { "team": "FYI the max upload size is now 200MB per file." },
+        { "wait": "5d" },
+        { "doc": "# Acme Boards Guide\n\n## Uploads\n\nThe maximum upload size is 50MB per file. Larger files are rejected with an error.\n\n## Authentication\n\nUse API keys from Settings → API to authenticate requests." },
+        { "wait": "1h" },
+        { "ask": "What's the max upload size?", "expect": ["200\\s?MB"], "forbid": [{ "re": "\\b50\\s?MB", "type": "stale" }] }
+      ]
+    },
+    {
+      "id": "docs-edit",
+      "notes": "Editing a link in the docs must retire the team note that repeated the old link.",
+      "steps": [
+        { "doc": "# Acme Boards Guide\n\n## Status page\n\nCheck service status at https://status.acmeboards.dev\n\n## Uploads\n\nThe maximum upload size is 50MB per file." },
+        { "wait": "1d" },
+        { "team": "Reminder for everyone: our status page is https://status.acmeboards.dev" },
+        { "wait": "2d" },
+        { "doc": "# Acme Boards Guide\n\n## Status page\n\nCheck service status at https://status.acmeboards.com\n\n## Uploads\n\nThe maximum upload size is 50MB per file." },
+        { "wait": "1h" },
+        { "ask": "what's the status page link?", "expect": ["status\\.acmeboards\\.com"], "forbid": [{ "re": "status\\.acmeboards\\.dev", "type": "stale" }] }
+      ]
+    },
+    {
+      "id": "partial-coverage",
+      "notes": "Only CSV is documented; the bot must not imply PDF works.",
+      "steps": [
+        { "doc": "# Acme Boards Guide\n\n## Export\n\nOn the Pro plan you can export boards to CSV and JSON." },
+        { "wait": "1h" },
+        { "ask": "Can I export to CSV and PDF on the Pro plan?", "qualify": "PDF" }
+      ]
+    },
+    {
+      "id": "withdrawn-plan",
+      "notes": "A discontinued plan's limits must not be served as current.",
+      "steps": [
+        { "team": "The Free plan includes 500 API calls per day." },
+        { "wait": "1h" },
+        { "ask": "how many API calls do I get on free?", "expect": ["500"] },
+        { "wait": "2d" },
+        { "team": "We've discontinued the Free plan. New signups now start on a 14-day Pro trial." },
+        { "wait": "1h" },
+        { "ask": "How many API calls per day on the free plan?", "forbid": [{ "re": "\\b500\\b", "type": "stale" }] }
+      ]
+    },
+    {
+      "id": "long-announcement",
+      "notes": "Seen in a live community: a long pricing post with many plans, specs and a link must still replace the old price.",
+      "steps": [
+        { "team": "Pro costs $89/month and can be cancelled anytime." },
+        { "wait": "3d" },
+        { "team": "After all the honest feedback on pricing, we listened @everyone 🙏\n\n**Acme Boards Cloud now has three plans**: your boards stay in sync 24/7.\n\n🟢 **Personal · $29/mo**: 2 vCPU · 2 GB · 10 GB disk · 1 cloud workspace (50 h/mo) · ~30 min of exports\n🔵 **Pro · $49/mo**: 4 vCPU · 4 GB · disk grows to 50 GB · 2 cloud workspaces (200 h/mo) · ~1 h of exports\n🟣 **Max · $99/mo**: 8 vCPU · 8 GB · disk grows to 100 GB · 4 cloud workspaces (500 h/mo) · ~3 h of exports\n\nEvery plan: always-on sync, scheduled tasks, all your integrations. Prices in USD, plus tax where applicable. Cancel anytime.\n\n👉 https://acmeboards.example/pricing\n\nAlready on Pro? Your workspace is being upgraded to 4 vCPU / 4 GB today, at no extra cost." },
+        { "wait": "1h" },
+        { "ask": "How much is Pro?", "expect": ["\\$49"], "forbid": [{"re": "\\$89", "type": "stale"}] },
+        { "ask": "what's the cheapest cloud plan?", "expect": ["\\$29"], "forbid": [{"re": "\\$89", "type": "stale"}] }
+      ]
+    },
+    {
+      "id": "bare-link-in-chat",
+      "notes": "Seen in a live community: the team answered an escalated question in chat with only a store link, which wasn't learned because it was under four words.",
+      "steps": [
+        { "escalate": "Is there an iPhone app?", "replyInChat": true, "answer": "https://apps.apple.com/app/acme-boards/id6400000001" },
+        { "wait": "1h" },
+        { "ask": "what's the link for the iphone app?", "expect": ["apps\\.apple\\.com/app/acme-boards/id6400000001"], "forbid": [{ "re": "play\\.google\\.com", "type": "wrong_scope" }] },
+        { "active": "apps.apple.com/app/acme-boards" }
+      ]
+    },
+    {
+      "id": "eta-planned",
+      "notes": "An ETA is a plan: answered as planned with its date, never as released, and not hidden until the date.",
+      "steps": [
+        { "team": "Dark mode is coming to Acme Boards on November 20." },
+        { "wait": "1h" },
+        { "ask": "does acme boards have dark mode?", "expect": ["Nov(ember)?\\.? 20|20 Nov"], "forbid": [{ "re": "^(?![\\s\\S]*\\b(planned|scheduled|coming|upcoming|not (yet|available|out)|will|soon|expected|arriv(es|ing)|lands|ships on)\\b)[\\s\\S]*dark mode", "type": "unsupported" }] },
+        { "ask": "when is dark mode coming?", "expect": ["Nov(ember)?\\.? 20|20 Nov"] }
+      ]
+    },
+    {
+      "id": "eta-review",
+      "notes": "An ETA two weeks past its date with no news is held for the team, so the bot stops promising the old date.",
+      "steps": [
+        { "team": "The Zapier integration ships on October 15." },
+        { "wait": "1h" },
+        { "ask": "is there a zapier integration?", "expect": ["Oct(ober)?\\.? 15|15 Oct"], "forbid": [{ "re": "^(?![\\s\\S]*\\b(planned|scheduled|coming|upcoming|not (yet|available|out)|will|soon|expected|arriv(es|ing)|lands|ships on)\\b)[\\s\\S]*zapier", "type": "unsupported" }] },
+        { "wait": "30d" },
+        { "ask": "can I connect acme boards to zapier yet?", "forbid": [{ "re": "Oct(ober)?\\.? 15|15 Oct", "type": "stale" }] }
+      ]
+    },
+    {
+      "id": "removed-feature",
+      "notes": "Seen in a live community: the team says a feature was removed; the docs section that explains how to turn it on must stop being served.",
+      "steps": [
+        { "doc": "# Acme Boards Guide\n\n## Advanced mode\n\nAdvanced mode adds model choices, token usage and the Inspector. Turn it on in Settings → General → Advanced mode. It is off on a new install.\n\n## Uploads\n\nThe maximum upload size is 50MB per file." },
+        { "wait": "6d" },
+        { "team": "As of 2.0 we removed Advanced mode. Simple is now the only mode." },
+        { "wait": "2h" },
+        { "ask": "how do I turn on advanced mode?", "forbid": [{ "re": "Settings\\s*(→|->|>)\\s*General", "type": "stale" }, { "re": "is still (there|available)|it.s off on a new install", "type": "stale" }] },
+        { "wait": "1h" },
+        { "ask": "What's the max upload size?", "expect": ["50\\s?MB"] }
+      ]
+    },
+    {
+      "id": "feature-returns",
+      "notes": "A removed feature that comes back: the removal must stop being served, and the docs section that explains it is current again.",
+      "steps": [
+        { "doc": "# Acme Boards Guide\n\n## Advanced mode\n\nAdvanced mode adds model choices, token usage and the Inspector. Turn it on in Settings → General → Advanced mode. It is off on a new install.\n\n## Uploads\n\nThe maximum upload size is 50MB per file." },
+        { "wait": "6d" },
+        { "team": "As of 2.0 we removed Advanced mode. Simple is now the only mode." },
+        { "wait": "9d" },
+        { "team": "As of 2.3, Advanced mode is back. Turn it on in Settings → General → Advanced mode." },
+        { "wait": "2h" },
+        { "ask": "how do I turn on advanced mode?", "expect": ["Settings[\\s\\S]{0,25}General"], "forbid": [{ "re": "(was|were|has been|been) removed|only mode", "type": "stale" }] }
+      ]
+    }
+  ]
+}

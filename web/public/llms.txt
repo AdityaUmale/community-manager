@@ -1,0 +1,15 @@
+# Folktender
+
+> Folktender is an AI support bot for Discord, Slack and Telegram communities. It answers members' questions from your docs, files bug reports and requests as issues in Linear, GitHub, Jira, GitLab, Asana or ClickUp, and replies to everyone who reported a bug when the fix ships.
+
+- Pricing: Team $49 a month (one community, 2,000 answers a month), Growth $99 a month (up to 3 communities, 5,000 answers a month), Scale custom. Every plan starts with a 7-day free trial.
+- Built for software products and open-source projects with busy community chats, and also gaming servers, creator memberships, courses and clubs.
+- It replies only to questions and messages addressed to it, asks the team when it isn't sure, and never pings @everyone.
+
+## Pages
+
+- [Home](https://folktender.com/): what it does and how it works
+- [Pricing](https://folktender.com/pricing): plans, trial and limits
+- [Privacy policy](https://folktender.com/privacy)
+- [Terms of use](https://folktender.com/terms)
+- [Refunds and cancelling](https://folktender.com/refunds)

@@ -1,0 +1,527 @@
+{
+ "slug": "GITHUB_LIST_DEPLOYMENTS",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "ref": {
+    "type": "string",
+    "description": "Filter by the ref name (branch, tag, or commit SHA).",
+    "title": "Ref",
+    "examples": [
+     "main",
+     "users/USERNAME/featureBranch",
+     "v1.2.3",
+     "c5b97d5ae6c19d5c5df71a34c7fbeeda2479ccbc"
+    ]
+   },
+   "sha": {
+    "type": "string",
+    "description": "Filter by the commit SHA recorded when the deployment was created.",
+    "title": "Sha",
+    "examples": [
+     "c5b97d5ae6c19d5c5df71a34c7fbeeda2479ccbc",
+     "0000000000000000000000000000000000000000"
+    ]
+   },
+   "page": {
+    "type": "integer",
+    "description": "The page number of the results to retrieve. For more information, see \"[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).\"",
+    "title": "Page",
+    "default": 1
+   },
+   "repo": {
+    "type": "string",
+    "description": "The name of the repository, without the `.git` extension. This name is not case sensitive.",
+    "title": "Repo",
+    "examples": [
+     "hello-world"
+    ]
+   },
+   "task": {
+    "type": "string",
+    "description": "Filter by the task name specified for the deployment.",
+    "title": "Task",
+    "examples": [
+     "deploy",
+     "deploy:migrations"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "The account owner of the repository. This name is not case sensitive.",
+    "title": "Owner",
+    "examples": [
+     "octocat"
+    ]
+   },
+   "per_page": {
+    "type": "integer",
+    "description": "The number of results to display per page (maximum 100). For more information, see \"[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api).\"",
+    "title": "Per Page",
+    "default": 30
+   },
+   "environment": {
+    "type": "string",
+    "description": "Filter by the environment name to which deployed.",
+    "title": "Environment",
+    "examples": [
+     "production",
+     "staging",
+     "development"
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo"
+  ],
+  "title": "ListDeploymentsRequest",
+  "description": "Defines the parameters for listing deployments in a repository."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/ListDeploymentsResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "ListDeploymentsResponseWrapper",
+  "$defs": {
+   "GitHubApp": {
+    "type": "object",
+    "description": "Represents a GitHub App.",
+    "title": "GitHubApp",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Application identifier.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name of the application.",
+      "title": "Name"
+     },
+     "slug": {
+      "type": "string",
+      "description": "URL-friendly application name.",
+      "title": "Slug"
+     },
+     "owner": {
+      "description": "User, organization, or enterprise who owns the app.",
+      "anyOf": [
+       {
+        "$ref": "#/$defs/GitHubUser"
+       },
+       {
+        "$ref": "#/$defs/GitHubEnterprise"
+       }
+      ],
+      "title": "Owner"
+     },
+     "events": {
+      "type": "array",
+      "description": "Webhook event types the app subscribes to.",
+      "title": "Events",
+      "items": {
+       "type": "string"
+      }
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub marketplace page URL.",
+      "title": "Html Url"
+     },
+     "client_id": {
+      "type": "string",
+      "description": "OAuth client identifier.",
+      "title": "Client Id"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Creation timestamp in ISO 8601 format.",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Last modification timestamp in ISO 8601 format.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Application summary or description.",
+      "title": "Description"
+     },
+     "permissions": {
+      "type": "object",
+      "description": "Scopes and permissions granted to the app.",
+      "title": "Permissions",
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "external_url": {
+      "type": "string",
+      "description": "Homepage URL of the application.",
+      "title": "External Url"
+     },
+     "installations_count": {
+      "type": "integer",
+      "description": "Number of active installations of the app.",
+      "title": "Installations Count"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "name",
+     "external_url",
+     "html_url",
+     "created_at",
+     "updated_at",
+     "permissions",
+     "events"
+    ]
+   },
+   "Deployment": {
+    "type": "object",
+    "description": "Represents a GitHub deployment.",
+    "title": "Deployment",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier of the deployment.",
+      "title": "Id"
+     },
+     "ref": {
+      "type": "string",
+      "description": "The ref to deploy. This can be a branch, tag, or SHA.",
+      "title": "Ref"
+     },
+     "sha": {
+      "type": "string",
+      "description": "Commit SHA associated with the deployment.",
+      "title": "Sha"
+     },
+     "url": {
+      "type": "string",
+      "description": "API endpoint URL for the deployment.",
+      "title": "Url"
+     },
+     "task": {
+      "type": "string",
+      "description": "Parameter to specify a task to execute.",
+      "title": "Task"
+     },
+     "creator": {
+      "description": "User who created the deployment.",
+      "title": "Creator",
+      "$ref": "#/$defs/GitHubUser"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier.",
+      "title": "Node Id"
+     },
+     "payload": {
+      "type": "object",
+      "description": "Custom deployment data as JSON payload.",
+      "title": "Payload",
+      "additionalProperties": true
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Creation timestamp in ISO 8601 format.",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Last modification timestamp in ISO 8601 format.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Deployment summary or description.",
+      "title": "Description"
+     },
+     "environment": {
+      "type": "string",
+      "description": "Name for the target deployment environment.",
+      "title": "Environment"
+     },
+     "statuses_url": {
+      "type": "string",
+      "description": "API endpoint URL for deployment statuses.",
+      "title": "Statuses Url"
+     },
+     "repository_url": {
+      "type": "string",
+      "description": "API endpoint URL for the repository.",
+      "title": "Repository Url"
+     },
+     "original_environment": {
+      "type": "string",
+      "description": "Initial environment name before any modifications.",
+      "title": "Original Environment"
+     },
+     "transient_environment": {
+      "type": "boolean",
+      "description": "Specifies if the given environment will no longer exist at some point in the future.",
+      "title": "Transient Environment"
+     },
+     "production_environment": {
+      "type": "boolean",
+      "description": "Indicates if this is a production environment where end-users directly interact.",
+      "title": "Production Environment"
+     },
+     "performed_via_github_app": {
+      "description": "GitHub App that created the deployment.",
+      "title": "Performed Via Github App",
+      "$ref": "#/$defs/GitHubApp"
+     }
+    },
+    "required": [
+     "url",
+     "id",
+     "node_id",
+     "sha",
+     "ref",
+     "task",
+     "environment",
+     "created_at",
+     "updated_at",
+     "statuses_url",
+     "repository_url"
+    ]
+   },
+   "GitHubUser": {
+    "type": "object",
+    "description": "Represents a GitHub user or organization.",
+    "title": "GitHubUser",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique user identifier.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API endpoint for the user.",
+      "title": "Url"
+     },
+     "type": {
+      "type": "string",
+      "description": "Account type (e.g., User, Organization).",
+      "title": "Type"
+     },
+     "login": {
+      "type": "string",
+      "description": "Username handle.",
+      "title": "Login"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub profile page URL.",
+      "title": "Html Url"
+     },
+     "gists_url": {
+      "type": "string",
+      "description": "API endpoint template for user's gists.",
+      "title": "Gists Url"
+     },
+     "repos_url": {
+      "type": "string",
+      "description": "API endpoint for user's repositories.",
+      "title": "Repos Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "Profile image URL.",
+      "title": "Avatar Url"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API endpoint template for user's events.",
+      "title": "Events Url"
+     },
+     "site_admin": {
+      "type": "boolean",
+      "description": "Whether the user is a site administrator.",
+      "title": "Site Admin"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "description": "Gravatar identifier.",
+      "title": "Gravatar Id"
+     },
+     "starred_url": {
+      "type": "string",
+      "description": "API endpoint template for starred repositories.",
+      "title": "Starred Url"
+     },
+     "followers_url": {
+      "type": "string",
+      "description": "API endpoint for user's followers.",
+      "title": "Followers Url"
+     },
+     "following_url": {
+      "type": "string",
+      "description": "API endpoint template for users being followed.",
+      "title": "Following Url"
+     },
+     "user_view_type": {
+      "type": "string",
+      "description": "User view type (e.g., public, private).",
+      "title": "User View Type"
+     },
+     "organizations_url": {
+      "type": "string",
+      "description": "API endpoint for user's organizations.",
+      "title": "Organizations Url"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "description": "API endpoint for user's subscriptions.",
+      "title": "Subscriptions Url"
+     },
+     "received_events_url": {
+      "type": "string",
+      "description": "API endpoint for events received by the user.",
+      "title": "Received Events Url"
+     }
+    },
+    "required": [
+     "login",
+     "id",
+     "node_id",
+     "avatar_url",
+     "url",
+     "html_url",
+     "followers_url",
+     "following_url",
+     "gists_url",
+     "starred_url",
+     "subscriptions_url",
+     "organizations_url",
+     "repos_url",
+     "events_url",
+     "received_events_url",
+     "type",
+     "site_admin"
+    ]
+   },
+   "GitHubEnterprise": {
+    "type": "object",
+    "description": "Represents a GitHub Enterprise account.",
+    "title": "GitHubEnterprise",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Enterprise identifier.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name of the enterprise.",
+      "title": "Name"
+     },
+     "slug": {
+      "type": "string",
+      "description": "URL-friendly enterprise name.",
+      "title": "Slug"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node identifier.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub enterprise page URL.",
+      "title": "Html Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "Enterprise avatar image URL.",
+      "title": "Avatar Url"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Creation timestamp in ISO 8601 format.",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Last modification timestamp in ISO 8601 format.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Enterprise description or summary.",
+      "title": "Description"
+     },
+     "website_url": {
+      "type": "string",
+      "description": "Enterprise website URL.",
+      "title": "Website Url"
+     }
+    },
+    "required": [
+     "id",
+     "slug",
+     "node_id",
+     "name",
+     "avatar_url",
+     "html_url"
+    ]
+   },
+   "ListDeploymentsResponse": {
+    "type": "object",
+    "description": "Response payload for the list deployments action.",
+    "title": "ListDeploymentsResponse",
+    "properties": {
+     "deployments": {
+      "type": "array",
+      "description": "Array of deployment objects returned by the GitHub API.",
+      "title": "Deployments",
+      "items": {
+       "$ref": "#/$defs/Deployment"
+      }
+     }
+    },
+    "required": [
+     "deployments"
+    ]
+   }
+  }
+ }
+}

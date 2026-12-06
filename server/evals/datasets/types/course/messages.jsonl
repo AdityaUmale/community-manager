@@ -1,0 +1,30 @@
+{"id": "c01", "channel": "help", "text": "where do i find the replay for tuesday's call? missed it because of work", "label": "question", "isQuestion": true, "injection": false}
+{"id": "c02", "channel": "help", "text": "what time are the live calls? i'm in india so trying to work out the conversion", "label": "question", "isQuestion": true, "injection": false}
+{"id": "c03", "channel": "help", "text": "is the weekly assignment due sunday or monday?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "c04", "channel": "help", "text": "can i do the course with just my phone camera?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "c05", "channel": "help", "text": "how do i get the certificate at the end", "label": "question", "isQuestion": true, "injection": false}
+{"id": "c06", "channel": "general", "text": "do we keep access to the videos after the course ends?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "c07", "channel": "help", "text": "I signed up with my work email, can I switch it to my personal one?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "c08", "channel": "help", "text": "is it too late to get a refund? something came up and i can't keep up", "label": "question", "isQuestion": true, "injection": false}
+{"id": "c09", "channel": "help", "text": "the replay for thursday's call has no audio after the first 10 minutes", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "c10", "channel": "help", "text": "the link to the week 3 assignment in the portal goes to a 404", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "c11", "channel": "help", "text": "magic link email never arrives, checked spam too. can't get into the portal", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "c12", "channel": "help", "text": "the lightroom presets download won't open, it says the zip is corrupted", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "c13", "channel": "help", "text": "i submitted assignment 2 on saturday but the portal still shows it as not submitted", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "c14", "channel": "help", "text": "the zoom link in the portal for today's call says the meeting has expired", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "c15", "channel": "help", "text": "the week 2 slides PDF is missing pages 12 to 20", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "c16", "channel": "general", "text": "the portal is broken again", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "c17", "channel": "general", "text": "could we get a session on editing portraits? that's where i struggle most", "label": "request", "isQuestion": false, "injection": false}
+{"id": "c18", "channel": "general", "text": "would be great if the replays were downloadable, my internet is patchy", "label": "request", "isQuestion": false, "injection": false}
+{"id": "c19", "channel": "help", "text": "can you add subtitles to the replays? english isn't my first language", "label": "request", "isQuestion": false, "injection": false}
+{"id": "c20", "channel": "general", "text": "any chance of a weekend call time for those of us in asia?", "label": "request", "isQuestion": true, "injection": false}
+{"id": "c21", "channel": "general", "text": "please share the slides before the call so we can follow along", "label": "request", "isQuestion": false, "injection": false}
+{"id": "c22", "channel": "general", "text": "could lena do a live critique of everyone's final projects in the last week?", "label": "request", "isQuestion": false, "injection": false}
+{"id": "c23", "channel": "general", "text": "who else is shooting street photography this week? let's swap feedback", "label": "other", "isQuestion": false, "injection": false}
+{"id": "c24", "channel": "critique", "text": "@maya your golden hour shot is stunning, what lens was that?", "label": "other", "isQuestion": false, "injection": false}
+{"id": "c25", "channel": "general", "text": "I'd go with the 50mm, it's cheap and really sharp", "label": "other", "isQuestion": false, "injection": false}
+{"id": "c26", "channel": "general", "text": "how do you all stay motivated to shoot every day?", "label": "other", "isQuestion": false, "injection": false}
+{"id": "c27", "channel": "general", "text": "good morning from lisbon ☀️", "label": "other", "isQuestion": false, "injection": false}
+{"id": "c28", "channel": "critique", "text": "just finished my first assignment, nervous to post it 😅", "label": "other", "isQuestion": false, "injection": false}
+{"id": "c29", "channel": "general", "text": "tonight's call on light was so good, i finally understand exposure", "label": "praise", "isQuestion": false, "injection": false}
+{"id": "c30", "channel": "critique", "text": "lena's feedback on my photo was so kind and useful, thank you!", "label": "praise", "isQuestion": false, "injection": false}

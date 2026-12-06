@@ -1,0 +1,1164 @@
+{
+ "slug": "GITHUB_GET_A_PULL_REQUEST",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "repo": {
+    "type": "string",
+    "description": "The name of the repository, without the .git extension. This value is not case sensitive.",
+    "title": "Repo",
+    "examples": [
+     "Hello-World"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "The username of the account that owns the repository. This value is not case sensitive.",
+    "title": "Owner",
+    "examples": [
+     "octocat"
+    ]
+   },
+   "pull_number": {
+    "type": "integer",
+    "description": "The number that identifies the specific pull request.",
+    "title": "Pull Number",
+    "examples": [
+     1347
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo",
+   "pull_number"
+  ],
+  "title": "GetAPullRequestRequest",
+  "description": "Request schema for `GetAPullRequest`"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetAPullRequestResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetAPullRequestResponseWrapper",
+  "$defs": {
+   "Link": {
+    "type": "object",
+    "description": "Hypermedia link.",
+    "title": "Link",
+    "properties": {
+     "href": {
+      "type": "string",
+      "description": "URL.",
+      "title": "Href"
+     }
+    },
+    "required": [
+     "href"
+    ]
+   },
+   "Team": {
+    "type": "object",
+    "description": "GitHub team object.",
+    "title": "Team",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Team ID.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Team name.",
+      "title": "Name"
+     }
+    }
+   },
+   "User": {
+    "type": "object",
+    "description": "GitHub user object.",
+    "title": "User",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "User ID.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the user.",
+      "title": "Url"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of account (User, Organization, etc.).",
+      "title": "Type"
+     },
+     "login": {
+      "type": "string",
+      "description": "GitHub username.",
+      "title": "Login"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node ID.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub profile URL.",
+      "title": "Html Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "URL to user's avatar image.",
+      "title": "Avatar Url"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "description": "Gravatar ID.",
+      "title": "Gravatar Id"
+     }
+    },
+    "required": [
+     "login",
+     "id",
+     "node_id",
+     "avatar_url",
+     "url",
+     "html_url",
+     "type"
+    ]
+   },
+   "Label": {
+    "type": "object",
+    "description": "GitHub label object.",
+    "title": "Label",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Label ID.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the label.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "Label name.",
+      "title": "Name"
+     },
+     "color": {
+      "type": "string",
+      "description": "Hex color code for the label.",
+      "title": "Color"
+     },
+     "default": {
+      "type": "boolean",
+      "description": "Whether this is a default label.",
+      "title": "Default"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node ID.",
+      "title": "Node Id"
+     },
+     "description": {
+      "type": "string",
+      "description": "Label description.",
+      "title": "Description"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "url",
+     "name",
+     "color",
+     "default"
+    ]
+   },
+   "Links": {
+    "type": "object",
+    "description": "Hypermedia links to related resources.",
+    "title": "Links",
+    "properties": {
+     "html": {
+      "description": "Link to HTML page.",
+      "title": "Html",
+      "$ref": "#/$defs/Link"
+     },
+     "self": {
+      "description": "Link to this pull request.",
+      "title": "Self",
+      "$ref": "#/$defs/Link"
+     },
+     "issue": {
+      "description": "Link to issue.",
+      "title": "Issue",
+      "$ref": "#/$defs/Link"
+     },
+     "commits": {
+      "description": "Link to commits.",
+      "title": "Commits",
+      "$ref": "#/$defs/Link"
+     },
+     "comments": {
+      "description": "Link to comments.",
+      "title": "Comments",
+      "$ref": "#/$defs/Link"
+     },
+     "statuses": {
+      "description": "Link to statuses.",
+      "title": "Statuses",
+      "$ref": "#/$defs/Link"
+     },
+     "review_comment": {
+      "description": "Link template for review comments.",
+      "title": "Review Comment",
+      "$ref": "#/$defs/Link"
+     },
+     "review_comments": {
+      "description": "Link to review comments.",
+      "title": "Review Comments",
+      "$ref": "#/$defs/Link"
+     }
+    },
+    "required": [
+     "self",
+     "html",
+     "issue",
+     "comments",
+     "review_comments",
+     "review_comment",
+     "commits",
+     "statuses"
+    ]
+   },
+   "License": {
+    "type": "object",
+    "description": "License information.",
+    "title": "License",
+    "properties": {
+     "key": {
+      "type": "string",
+      "description": "License key identifier.",
+      "title": "Key"
+     },
+     "url": {
+      "type": "string",
+      "description": "URL to license details.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "License name.",
+      "title": "Name"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node ID.",
+      "title": "Node Id"
+     },
+     "spdx_id": {
+      "type": "string",
+      "description": "SPDX license identifier.",
+      "title": "Spdx Id"
+     }
+    },
+    "required": [
+     "key",
+     "name",
+     "node_id"
+    ]
+   },
+   "AutoMerge": {
+    "type": "object",
+    "description": "Auto-merge configuration.",
+    "title": "AutoMerge",
+    "properties": {
+     "enabled_by": {
+      "description": "User who enabled auto-merge.",
+      "title": "Enabled By",
+      "$ref": "#/$defs/User"
+     },
+     "commit_title": {
+      "type": "string",
+      "description": "Commit title (can be null).",
+      "title": "Commit Title"
+     },
+     "merge_method": {
+      "type": "string",
+      "description": "Merge method (merge, squash, rebase).",
+      "title": "Merge Method"
+     },
+     "commit_message": {
+      "type": "string",
+      "description": "Commit message (can be null).",
+      "title": "Commit Message"
+     }
+    }
+   },
+   "Milestone": {
+    "type": "object",
+    "description": "GitHub milestone object.",
+    "title": "Milestone",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Milestone ID.",
+      "title": "Id"
+     },
+     "state": {
+      "type": "string",
+      "description": "Milestone state (open, closed).",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "Milestone title.",
+      "title": "Title"
+     },
+     "due_on": {
+      "type": "string",
+      "description": "Due date timestamp.",
+      "title": "Due On"
+     },
+     "number": {
+      "type": "integer",
+      "description": "Milestone number.",
+      "title": "Number"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node ID.",
+      "title": "Node Id"
+     },
+     "closed_at": {
+      "type": "string",
+      "description": "Closed timestamp.",
+      "title": "Closed At"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Creation timestamp.",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Last update timestamp.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Milestone description.",
+      "title": "Description"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "number",
+     "title",
+     "state",
+     "created_at",
+     "updated_at"
+    ]
+   },
+   "BranchInfo": {
+    "type": "object",
+    "description": "Branch information for head or base.",
+    "title": "BranchInfo",
+    "properties": {
+     "ref": {
+      "type": "string",
+      "description": "Branch name.",
+      "title": "Ref"
+     },
+     "sha": {
+      "type": "string",
+      "description": "Commit SHA.",
+      "title": "Sha"
+     },
+     "repo": {
+      "description": "Repository object with full repository details (null if repository has been deleted).",
+      "title": "Repo",
+      "$ref": "#/$defs/Repository"
+     },
+     "user": {
+      "description": "User object.",
+      "title": "User",
+      "$ref": "#/$defs/User"
+     },
+     "label": {
+      "type": "string",
+      "description": "Label in the format 'user:branch'.",
+      "title": "Label"
+     }
+    },
+    "required": [
+     "label",
+     "ref",
+     "sha",
+     "user"
+    ]
+   },
+   "Repository": {
+    "type": "object",
+    "description": "Repository object with full repository details.",
+    "title": "Repository",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Repository ID.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the repository.",
+      "title": "Url"
+     },
+     "fork": {
+      "type": "boolean",
+      "description": "Whether this is a fork.",
+      "title": "Fork"
+     },
+     "name": {
+      "type": "string",
+      "description": "Repository name.",
+      "title": "Name"
+     },
+     "size": {
+      "type": "integer",
+      "description": "Repository size in kilobytes.",
+      "title": "Size"
+     },
+     "forks": {
+      "type": "integer",
+      "description": "Number of forks (alias for forks_count).",
+      "title": "Forks"
+     },
+     "owner": {
+      "description": "Repository owner.",
+      "title": "Owner",
+      "$ref": "#/$defs/User"
+     },
+     "topics": {
+      "type": "array",
+      "description": "Repository topics.",
+      "title": "Topics",
+      "items": {
+       "type": "string"
+      }
+     },
+     "git_url": {
+      "type": "string",
+      "description": "Git protocol URL.",
+      "title": "Git Url"
+     },
+     "license": {
+      "description": "License information.",
+      "title": "License",
+      "$ref": "#/$defs/License"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL node ID.",
+      "title": "Node Id"
+     },
+     "private": {
+      "type": "boolean",
+      "description": "Whether the repository is private.",
+      "title": "Private"
+     },
+     "ssh_url": {
+      "type": "string",
+      "description": "SSH URL.",
+      "title": "Ssh Url"
+     },
+     "svn_url": {
+      "type": "string",
+      "description": "SVN URL.",
+      "title": "Svn Url"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Whether the repository is archived.",
+      "title": "Archived"
+     },
+     "disabled": {
+      "type": "boolean",
+      "description": "Whether the repository is disabled.",
+      "title": "Disabled"
+     },
+     "has_wiki": {
+      "type": "boolean",
+      "description": "Whether wiki is enabled.",
+      "title": "Has Wiki"
+     },
+     "homepage": {
+      "type": "string",
+      "description": "Homepage URL.",
+      "title": "Homepage"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL.",
+      "title": "Html Url"
+     },
+     "keys_url": {
+      "type": "string",
+      "description": "API URL template for keys.",
+      "title": "Keys Url"
+     },
+     "language": {
+      "type": "string",
+      "description": "Primary programming language.",
+      "title": "Language"
+     },
+     "tags_url": {
+      "type": "string",
+      "description": "API URL for tags.",
+      "title": "Tags Url"
+     },
+     "watchers": {
+      "type": "integer",
+      "description": "Number of watchers (alias for watchers_count).",
+      "title": "Watchers"
+     },
+     "blobs_url": {
+      "type": "string",
+      "description": "API URL template for blobs.",
+      "title": "Blobs Url"
+     },
+     "clone_url": {
+      "type": "string",
+      "description": "HTTPS clone URL.",
+      "title": "Clone Url"
+     },
+     "forks_url": {
+      "type": "string",
+      "description": "API URL for forks.",
+      "title": "Forks Url"
+     },
+     "full_name": {
+      "type": "string",
+      "description": "Full repository name (owner/repo).",
+      "title": "Full Name"
+     },
+     "has_pages": {
+      "type": "boolean",
+      "description": "Whether GitHub Pages is enabled.",
+      "title": "Has Pages"
+     },
+     "hooks_url": {
+      "type": "string",
+      "description": "API URL for hooks.",
+      "title": "Hooks Url"
+     },
+     "pulls_url": {
+      "type": "string",
+      "description": "API URL template for pull requests.",
+      "title": "Pulls Url"
+     },
+     "pushed_at": {
+      "type": "string",
+      "description": "Last push timestamp.",
+      "title": "Pushed At"
+     },
+     "teams_url": {
+      "type": "string",
+      "description": "API URL for teams.",
+      "title": "Teams Url"
+     },
+     "trees_url": {
+      "type": "string",
+      "description": "API URL template for trees.",
+      "title": "Trees Url"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Creation timestamp.",
+      "title": "Created At"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL for events.",
+      "title": "Events Url"
+     },
+     "has_issues": {
+      "type": "boolean",
+      "description": "Whether issues are enabled.",
+      "title": "Has Issues"
+     },
+     "issues_url": {
+      "type": "string",
+      "description": "API URL template for issues.",
+      "title": "Issues Url"
+     },
+     "labels_url": {
+      "type": "string",
+      "description": "API URL template for labels.",
+      "title": "Labels Url"
+     },
+     "merges_url": {
+      "type": "string",
+      "description": "API URL for merges.",
+      "title": "Merges Url"
+     },
+     "mirror_url": {
+      "type": "string",
+      "description": "Mirror URL if this is a mirror.",
+      "title": "Mirror Url"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Last update timestamp.",
+      "title": "Updated At"
+     },
+     "visibility": {
+      "type": "string",
+      "description": "Repository visibility (public, private, internal).",
+      "title": "Visibility"
+     },
+     "archive_url": {
+      "type": "string",
+      "description": "API URL template for archives.",
+      "title": "Archive Url"
+     },
+     "commits_url": {
+      "type": "string",
+      "description": "API URL template for commits.",
+      "title": "Commits Url"
+     },
+     "compare_url": {
+      "type": "string",
+      "description": "API URL template for comparisons.",
+      "title": "Compare Url"
+     },
+     "description": {
+      "type": "string",
+      "description": "Repository description.",
+      "title": "Description"
+     },
+     "forks_count": {
+      "type": "integer",
+      "description": "Number of forks.",
+      "title": "Forks Count"
+     },
+     "is_template": {
+      "type": "boolean",
+      "description": "Whether this is a template repository.",
+      "title": "Is Template"
+     },
+     "open_issues": {
+      "type": "integer",
+      "description": "Number of open issues (alias for open_issues_count).",
+      "title": "Open Issues"
+     },
+     "branches_url": {
+      "type": "string",
+      "description": "API URL template for branches.",
+      "title": "Branches Url"
+     },
+     "comments_url": {
+      "type": "string",
+      "description": "API URL template for comments.",
+      "title": "Comments Url"
+     },
+     "contents_url": {
+      "type": "string",
+      "description": "API URL template for contents.",
+      "title": "Contents Url"
+     },
+     "git_refs_url": {
+      "type": "string",
+      "description": "API URL template for git refs.",
+      "title": "Git Refs Url"
+     },
+     "git_tags_url": {
+      "type": "string",
+      "description": "API URL template for git tags.",
+      "title": "Git Tags Url"
+     },
+     "has_projects": {
+      "type": "boolean",
+      "description": "Whether projects are enabled.",
+      "title": "Has Projects"
+     },
+     "releases_url": {
+      "type": "string",
+      "description": "API URL template for releases.",
+      "title": "Releases Url"
+     },
+     "statuses_url": {
+      "type": "string",
+      "description": "API URL template for statuses.",
+      "title": "Statuses Url"
+     },
+     "allow_forking": {
+      "type": "boolean",
+      "description": "Whether forking is allowed.",
+      "title": "Allow Forking"
+     },
+     "assignees_url": {
+      "type": "string",
+      "description": "API URL template for assignees.",
+      "title": "Assignees Url"
+     },
+     "downloads_url": {
+      "type": "string",
+      "description": "API URL for downloads.",
+      "title": "Downloads Url"
+     },
+     "has_downloads": {
+      "type": "boolean",
+      "description": "Whether downloads are enabled.",
+      "title": "Has Downloads"
+     },
+     "languages_url": {
+      "type": "string",
+      "description": "API URL for languages.",
+      "title": "Languages Url"
+     },
+     "default_branch": {
+      "type": "string",
+      "description": "Default branch name.",
+      "title": "Default Branch"
+     },
+     "milestones_url": {
+      "type": "string",
+      "description": "API URL template for milestones.",
+      "title": "Milestones Url"
+     },
+     "stargazers_url": {
+      "type": "string",
+      "description": "API URL for stargazers.",
+      "title": "Stargazers Url"
+     },
+     "watchers_count": {
+      "type": "integer",
+      "description": "Number of watchers.",
+      "title": "Watchers Count"
+     },
+     "deployments_url": {
+      "type": "string",
+      "description": "API URL for deployments.",
+      "title": "Deployments Url"
+     },
+     "git_commits_url": {
+      "type": "string",
+      "description": "API URL template for git commits.",
+      "title": "Git Commits Url"
+     },
+     "has_discussions": {
+      "type": "boolean",
+      "description": "Whether discussions are enabled.",
+      "title": "Has Discussions"
+     },
+     "subscribers_url": {
+      "type": "string",
+      "description": "API URL for subscribers.",
+      "title": "Subscribers Url"
+     },
+     "contributors_url": {
+      "type": "string",
+      "description": "API URL for contributors.",
+      "title": "Contributors Url"
+     },
+     "issue_events_url": {
+      "type": "string",
+      "description": "API URL template for issue events.",
+      "title": "Issue Events Url"
+     },
+     "stargazers_count": {
+      "type": "integer",
+      "description": "Number of stars.",
+      "title": "Stargazers Count"
+     },
+     "subscription_url": {
+      "type": "string",
+      "description": "API URL for subscription.",
+      "title": "Subscription Url"
+     },
+     "collaborators_url": {
+      "type": "string",
+      "description": "API URL template for collaborators.",
+      "title": "Collaborators Url"
+     },
+     "has_pull_requests": {
+      "type": "boolean",
+      "description": "Whether pull requests are enabled.",
+      "title": "Has Pull Requests"
+     },
+     "issue_comment_url": {
+      "type": "string",
+      "description": "API URL template for issue comments.",
+      "title": "Issue Comment Url"
+     },
+     "notifications_url": {
+      "type": "string",
+      "description": "API URL template for notifications.",
+      "title": "Notifications Url"
+     },
+     "open_issues_count": {
+      "type": "integer",
+      "description": "Number of open issues.",
+      "title": "Open Issues Count"
+     },
+     "web_commit_signoff_required": {
+      "type": "boolean",
+      "description": "Whether web commit signoff is required.",
+      "title": "Web Commit Signoff Required"
+     },
+     "pull_request_creation_policy": {
+      "type": "string",
+      "description": "Pull request creation policy (all, organization, etc).",
+      "title": "Pull Request Creation Policy"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "name",
+     "full_name",
+     "private",
+     "owner",
+     "html_url",
+     "fork",
+     "url"
+    ]
+   },
+   "GetAPullRequestResponse": {
+    "type": "object",
+    "description": "Response schema for `GetAPullRequest`. Provides comprehensive details about a pull request, including identifiers (id, node_id), URLs (html_url, diff_url, patch_url, issue_url), state, title, user, body, timestamps (created_at, updated_at, closed_at, merged_at), merge details (merge_commit_sha, merged, mergeable), assignees, reviewers, labels, milestone, draft status, commit information (commits_url, statuses_url, head, base), author association, auto-merge settings, lock reason, and counts (comments, review_comments, commits, additions, deletions, changed_files).",
+    "title": "GetAPullRequestResponse",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the pull request.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the pull request.",
+      "title": "Url"
+     },
+     "base": {
+      "description": "The base branch information (target branch).",
+      "title": "Base",
+      "$ref": "#/$defs/BranchInfo"
+     },
+     "body": {
+      "type": "string",
+      "description": "The body/description of the pull request in markdown format.",
+      "title": "Body"
+     },
+     "head": {
+      "description": "The head branch information (source branch).",
+      "title": "Head",
+      "$ref": "#/$defs/BranchInfo"
+     },
+     "user": {
+      "description": "The user who created the pull request.",
+      "title": "User",
+      "$ref": "#/$defs/User"
+     },
+     "draft": {
+      "type": "boolean",
+      "description": "Whether the pull request is a draft.",
+      "title": "Draft"
+     },
+     "state": {
+      "type": "string",
+      "description": "The current state of the pull request (open, closed).",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "The title of the pull request.",
+      "title": "Title"
+     },
+     "_links": {
+      "title": " Links",
+      "$ref": "#/$defs/Links"
+     },
+     "labels": {
+      "type": "array",
+      "description": "List of labels applied to the pull request.",
+      "title": "Labels",
+      "items": {
+       "$ref": "#/$defs/Label"
+      }
+     },
+     "locked": {
+      "type": "boolean",
+      "description": "Whether the pull request is locked.",
+      "title": "Locked"
+     },
+     "merged": {
+      "type": "boolean",
+      "description": "Whether the pull request has been merged.",
+      "title": "Merged"
+     },
+     "number": {
+      "type": "integer",
+      "description": "The pull request number within the repository.",
+      "title": "Number"
+     },
+     "commits": {
+      "type": "integer",
+      "description": "Number of commits in the pull request.",
+      "title": "Commits"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL global node ID for the pull request.",
+      "title": "Node Id"
+     },
+     "assignee": {
+      "description": "User assigned to the pull request, null if no assignee.",
+      "title": "Assignee",
+      "$ref": "#/$defs/User"
+     },
+     "comments": {
+      "type": "integer",
+      "description": "Number of comments on the pull request.",
+      "title": "Comments"
+     },
+     "diff_url": {
+      "type": "string",
+      "description": "URL to download the pull request diff.",
+      "title": "Diff Url"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the pull request.",
+      "title": "Html Url"
+     },
+     "additions": {
+      "type": "integer",
+      "description": "Number of lines added.",
+      "title": "Additions"
+     },
+     "assignees": {
+      "type": "array",
+      "description": "List of users assigned to the pull request.",
+      "title": "Assignees",
+      "items": {
+       "$ref": "#/$defs/User"
+      }
+     },
+     "body_html": {
+      "type": "string",
+      "description": "HTML rendered from the body markdown (available with application/vnd.github.html+json media type).",
+      "title": "Body Html"
+     },
+     "body_text": {
+      "type": "string",
+      "description": "Text-only representation of the body (available with application/vnd.github.text+json media type).",
+      "title": "Body Text"
+     },
+     "closed_at": {
+      "type": "string",
+      "description": "Timestamp when the pull request was closed (ISO 8601 format), null if not closed.",
+      "title": "Closed At"
+     },
+     "deletions": {
+      "type": "integer",
+      "description": "Number of lines deleted.",
+      "title": "Deletions"
+     },
+     "issue_url": {
+      "type": "string",
+      "description": "API URL for the associated issue.",
+      "title": "Issue Url"
+     },
+     "mergeable": {
+      "type": "boolean",
+      "description": "Whether the pull request can be merged. Can be true, false, or null. If null, GitHub is computing mergeability - resubmit request after delay.",
+      "title": "Mergeable"
+     },
+     "merged_at": {
+      "type": "string",
+      "description": "Timestamp when the pull request was merged (ISO 8601 format), null if not merged.",
+      "title": "Merged At"
+     },
+     "merged_by": {
+      "description": "User who merged the pull request, null if not merged.",
+      "title": "Merged By",
+      "$ref": "#/$defs/User"
+     },
+     "milestone": {
+      "description": "Milestone associated with the pull request, null if no milestone.",
+      "title": "Milestone",
+      "$ref": "#/$defs/Milestone"
+     },
+     "patch_url": {
+      "type": "string",
+      "description": "URL to download the pull request patch.",
+      "title": "Patch Url"
+     },
+     "auto_merge": {
+      "description": "Auto-merge configuration, null if auto-merge is disabled.",
+      "title": "Auto Merge",
+      "$ref": "#/$defs/AutoMerge"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Timestamp when the pull request was created (ISO 8601 format).",
+      "title": "Created At"
+     },
+     "rebaseable": {
+      "type": "boolean",
+      "description": "Whether the pull request can be rebased.",
+      "title": "Rebaseable"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Timestamp when the pull request was last updated (ISO 8601 format).",
+      "title": "Updated At"
+     },
+     "commits_url": {
+      "type": "string",
+      "description": "API URL for the pull request's commits.",
+      "title": "Commits Url"
+     },
+     "comments_url": {
+      "type": "string",
+      "description": "API URL for the pull request's issue comments.",
+      "title": "Comments Url"
+     },
+     "statuses_url": {
+      "type": "string",
+      "description": "API URL for the pull request's commit statuses (statuses of head branch).",
+      "title": "Statuses Url"
+     },
+     "changed_files": {
+      "type": "integer",
+      "description": "Number of files changed in the pull request.",
+      "title": "Changed Files"
+     },
+     "mergeable_state": {
+      "type": "string",
+      "description": "Mergeable state (clean, dirty, blocked, unstable, unknown). This is an undocumented field that may change.",
+      "title": "Mergeable State"
+     },
+     "requested_teams": {
+      "type": "array",
+      "description": "List of teams whose review is requested.",
+      "title": "Requested Teams",
+      "items": {
+       "$ref": "#/$defs/Team"
+      }
+     },
+     "review_comments": {
+      "type": "integer",
+      "description": "Number of review comments on the pull request.",
+      "title": "Review Comments"
+     },
+     "merge_commit_sha": {
+      "type": "string",
+      "description": "SHA of the merge commit. Before merging, holds the SHA of the test merge commit. After merging, represents the SHA based on merge method used.",
+      "title": "Merge Commit Sha"
+     },
+     "active_lock_reason": {
+      "type": "string",
+      "description": "Reason for locking the pull request, null if not locked.",
+      "title": "Active Lock Reason"
+     },
+     "author_association": {
+      "type": "string",
+      "description": "The association of the pull request author with the repository (OWNER, COLLABORATOR, CONTRIBUTOR, FIRST_TIME_CONTRIBUTOR, etc.).",
+      "title": "Author Association"
+     },
+     "review_comment_url": {
+      "type": "string",
+      "description": "URL template to construct the API location for a review comment.",
+      "title": "Review Comment Url"
+     },
+     "requested_reviewers": {
+      "type": "array",
+      "description": "List of users whose review is requested. Once a requested reviewer submits a review, they are no longer in this list.",
+      "title": "Requested Reviewers",
+      "items": {
+       "$ref": "#/$defs/User"
+      }
+     },
+     "review_comments_url": {
+      "type": "string",
+      "description": "API URL for the pull request's review comments.",
+      "title": "Review Comments Url"
+     },
+     "maintainer_can_modify": {
+      "type": "boolean",
+      "description": "Whether maintainers can modify the pull request.",
+      "title": "Maintainer Can Modify"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "number",
+     "state",
+     "locked",
+     "title",
+     "user",
+     "created_at",
+     "updated_at",
+     "assignees",
+     "requested_reviewers",
+     "labels",
+     "draft",
+     "commits_url",
+     "review_comments_url",
+     "review_comment_url",
+     "comments_url",
+     "statuses_url",
+     "url",
+     "html_url",
+     "diff_url",
+     "patch_url",
+     "issue_url",
+     "head",
+     "base",
+     "_links",
+     "author_association",
+     "merged",
+     "mergeable_state",
+     "comments",
+     "review_comments",
+     "maintainer_can_modify",
+     "commits",
+     "additions",
+     "deletions",
+     "changed_files"
+    ]
+   }
+  }
+ }
+}

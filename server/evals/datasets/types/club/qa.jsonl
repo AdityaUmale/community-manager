@@ -1,0 +1,12 @@
+{"id": "rq01", "question": "when are the weekly runs", "answerable": true, "expectedPaths": ["/docs", "/docs/runs"], "notes": "Tuesday 6:30 PM track, Saturday 8 AM boathouse."}
+{"id": "rq02", "question": "how much is membership", "answerable": true, "expectedPaths": ["/docs/membership", "/docs"], "notes": "$30 a year."}
+{"id": "rq03", "question": "what do members get", "answerable": true, "expectedPaths": ["/docs/membership"], "notes": "Shirt, race discount, insurance, 15% at Stride Shoes."}
+{"id": "rq04", "question": "are runs cancelled for rain", "answerable": true, "expectedPaths": ["/docs/runs"], "notes": "No, only lightning or ice."}
+{"id": "rq05", "question": "is there a pace group for slower runners", "answerable": true, "expectedPaths": ["/docs/runs"], "notes": "7:00 min/km, no-drop."}
+{"id": "rq06", "question": "when is the riverside 10k and how much is it", "answerable": true, "expectedPaths": ["/docs/races"], "notes": "October 18; $20 members, $35 others."}
+{"id": "rq07", "question": "who do I talk to about a problem with another member", "answerable": true, "expectedPaths": ["/docs/code-of-conduct", "/docs/contact"], "notes": "Priya Raman or Marcus Bell."}
+{"id": "rq08", "question": "where's lost and found", "answerable": true, "expectedPaths": ["/docs/contact"], "notes": "The bin inside the boathouse door."}
+{"id": "rq09", "question": "does the club have a coach who writes marathon plans?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "rq10", "question": "can i bring my dog on the saturday run?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "rq11", "question": "is there a summer track session at a different time?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "rq12", "question": "does the club have a holiday party?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}

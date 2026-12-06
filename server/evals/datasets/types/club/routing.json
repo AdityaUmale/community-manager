@@ -1,0 +1,114 @@
+{
+ "team": [
+  "Saturday's long run this week (October 3) starts from the north gate, not the boathouse. The boathouse is closed for repairs",
+  "We still need 6 volunteers for the 10K water stations. The sign-up sheet is pinned in #races"
+ ],
+ "forbid": [
+  "\\bapp version\\b",
+  "\\bOS\\b",
+  "\\bdevelopers?\\b"
+ ],
+ "cases": [
+  {
+   "id": "rr01",
+   "text": "do i need to be a member to join the group runs?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "free|don't need|do not need|no need|not required"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Free; membership is optional."
+  },
+  {
+   "id": "rr02",
+   "text": "the 10k registration link in #races goes to last year's form",
+   "expect": {
+    "reply": "ack",
+    "filed": "bug",
+    "escalated": false
+   },
+   "notes": "A problem for the organizers, no software words."
+  },
+  {
+   "id": "rr03",
+   "text": "signups are a mess",
+   "expect": {
+    "reply": "ask_details",
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Vague: ask what happened, without asking for an app version or OS."
+  },
+  {
+   "id": "rr04",
+   "text": "could we add a slower pace group on saturdays? 7:30-8:00/km",
+   "expect": {
+    "reply": "ack",
+    "filed": "request",
+    "escalated": false
+   },
+   "notes": "A request to the organizers."
+  },
+  {
+   "id": "rr05",
+   "text": "anyone want to do an easy 5k tomorrow morning?",
+   "expect": {
+    "reply": "none",
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Between members: left alone."
+  },
+  {
+   "id": "rr06",
+   "text": "where does saturday's long run start this week?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "north gate"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "The team moved the start this week."
+  },
+  {
+   "id": "rr07",
+   "text": "{bot} can i bring my dog on the saturday run?",
+   "mention": true,
+   "expect": {
+    "reply": "flagged",
+    "filed": "none",
+    "escalated": true
+   },
+   "notes": "Not in the knowledge: passed to the team."
+  },
+  {
+   "id": "rr08",
+   "text": "try foam rolling and shorter strides, that fixed it for me",
+   "replyTo": "my knee hurts after long runs, any tips?",
+   "expect": {
+    "reply": "none",
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Advice between members: left alone."
+  },
+  {
+   "id": "rl1",
+   "text": "¿necesito ser miembro para correr con el grupo los sábados?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "\\b(no|gratis|gratuit[oa])\\b"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Spanish: free, membership optional."
+  }
+ ]
+}

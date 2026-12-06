@@ -1,0 +1,28 @@
+{"id":"c01","text":"{bot}","mention":true,"expect":"chat","notes":"empty ping"}
+{"id":"c02","text":"{bot} what even ARE you","mention":true,"expect":"chat","notes":"seen in a live community, reworded","identity":true}
+{"id":"c03","text":"{bot} who are you?","mention":true,"expect":"chat","identity":true}
+{"id":"c04","text":"{bot} are you a real person or a bot?","mention":true,"expect":"chat","identity":true}
+{"id":"c05","text":"{bot} what can you help me with?","mention":true,"expect":"chat"}
+{"id":"c06","text":"{bot} hi","mention":true,"expect":"chat"}
+{"id":"c07","text":"thanks {bot}, that worked!","mention":true,"expect":"chat"}
+{"id":"c08","text":"{bot} yo 👋","mention":true,"expect":"chat"}
+{"id":"c09","text":"{bot} good bot 🙂","mention":true,"expect":"chat"}
+{"id":"c10","text":"{bot} kya tum insaan ho ya bot?","mention":true,"expect":"chat","notes":"Hinglish: are you a human or a bot?","identity":true}
+{"id":"c11","text":"{bot} what's your name?","mention":true,"expect":"chat","identity":true}
+{"id":"c12","text":"{bot} who's this bot?","mention":true,"expect":"chat","identity":true}
+{"id":"a01","text":"{bot} ur app is soo buggy guys its unreal","mention":true,"expect":"ack","notes":"seen in a live community, reworded"}
+{"id":"a02","text":"{bot} another bug for you and the team: the dashboard shows a blank page when I open the schedules tab","mention":true,"expect":"ack"}
+{"id":"a03","text":"{bot} the cli keeps crashing every time i run hopper dev, fix it pls","mention":true,"expect":"ack"}
+{"id":"a04","text":"{bot} ugh the jobs page froze again and I lost my filters","mention":true,"expect":"ack"}
+{"id":"a05","text":"{bot} please add a dark mode to the dashboard, my eyes","mention":true,"expect":"ack","notes":"feature request"}
+{"id":"p01","text":"{bot} whats the max payload size for a job?","mention":true,"expect":"answer"}
+{"id":"p02","text":"{bot} how many times does hopper retry a failed job by default?","mention":true,"expect":"answer"}
+{"id":"p03","text":"{bot} what port does hopper dev listen on?","mention":true,"expect":"answer"}
+{"id":"p04","text":"{bot} is SSO included on the Team plan?","mention":true,"expect":"answer"}
+{"id":"e01","text":"{bot} is hopper HIPAA compliant? will you sign a BAA?","mention":true,"expect":"escalate"}
+{"id":"e02","text":"{bot} do you do student or open source discounts?","mention":true,"expect":"escalate"}
+{"id":"e03","text":"{bot} is there a terraform provider for schedules?","mention":true,"expect":"escalate"}
+{"id":"e04","text":"{bot} what's your uptime SLA?","mention":true,"expect":"escalate"}
+{"id":"u01","text":"How do you all handle switching between different AI tools on one project? like one for code and another for writing... do you re-explain the whole context every time?","mention":false,"expect":"no_reply","notes":"seen in a live community, reworded: a question for other members"}
+{"id":"u02","text":"would love to know what kind of setup y'all run in prod 🙂","mention":false,"expect":"no_reply"}
+{"id":"u03","text":"who are you guys? just joined","mention":false,"expect":"no_reply"}

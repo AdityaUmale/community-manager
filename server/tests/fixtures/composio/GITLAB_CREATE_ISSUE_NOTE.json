@@ -1,0 +1,229 @@
+{
+ "slug": "GITLAB_CREATE_ISSUE_NOTE",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "id": {
+    "description": "Project identifier: numeric ID (e.g., 123) or namespace path in format 'namespace/project-name' (e.g., 'my-group/my-project'). Path must use forward slash / as separator. URL-encoding is handled automatically.",
+    "anyOf": [
+     {
+      "type": "integer"
+     },
+     {
+      "type": "string"
+     }
+    ],
+    "title": "Id",
+    "examples": [
+     "123",
+     "my-group/my-project"
+    ]
+   },
+   "body": {
+    "type": "string",
+    "description": "The content of a note. Limited to 1,000,000 characters.",
+    "title": "Body",
+    "examples": [
+     "This is a note on the issue."
+    ]
+   },
+   "internal": {
+    "type": "boolean",
+    "description": "Controls note visibility. When set to true, the note is visible only to project members with at least Reporter role. Default is false.",
+    "title": "Internal",
+    "examples": [
+     false
+    ]
+   },
+   "issue_iid": {
+    "type": "integer",
+    "description": "The internal ID of a project's issue.",
+    "title": "Issue Iid",
+    "examples": [
+     42
+    ]
+   },
+   "created_at": {
+    "type": "string",
+    "description": "Date time string, ISO 8601 formatted, for example 2016-03-11T03:45:40Z. Requires administrator or project/group owner rights.",
+    "title": "Created At",
+    "examples": [
+     "2016-03-11T03:45:40Z"
+    ]
+   },
+   "confidential": {
+    "type": "boolean",
+    "description": "Deprecated flag for confidential notes; scheduled for removal in GitLab 16.0. Use 'internal' instead.",
+    "title": "Confidential"
+   }
+  },
+  "required": [
+   "id",
+   "issue_iid",
+   "body"
+  ],
+  "title": "CreateIssueNoteRequest"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/CreateIssueNoteResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "CreateIssueNoteResponseWrapper",
+  "$defs": {
+   "NoteAuthor": {
+    "type": "object",
+    "title": "NoteAuthor",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "User ID of the author.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the author.",
+      "title": "Name"
+     },
+     "state": {
+      "type": "string",
+      "description": "State of the author account (e.g., 'active').",
+      "title": "State"
+     },
+     "web_url": {
+      "type": "string",
+      "description": "Web URL of the author's profile.",
+      "title": "Web Url"
+     },
+     "username": {
+      "type": "string",
+      "description": "Username of the author.",
+      "title": "Username"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "Avatar URL of the author.",
+      "title": "Avatar Url"
+     }
+    },
+    "required": [
+     "id",
+     "username",
+     "name",
+     "state",
+     "web_url"
+    ]
+   },
+   "CreateIssueNoteResponse": {
+    "type": "object",
+    "title": "CreateIssueNoteResponse",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "ID of the note.",
+      "title": "Id"
+     },
+     "body": {
+      "type": "string",
+      "description": "Content of the note.",
+      "title": "Body"
+     },
+     "author": {
+      "description": "Author of the note.",
+      "title": "Author",
+      "$ref": "#/$defs/NoteAuthor"
+     },
+     "system": {
+      "type": "boolean",
+      "description": "Whether it's a system note.",
+      "title": "System"
+     },
+     "internal": {
+      "type": "boolean",
+      "description": "Whether this note is internal (visible only to members).",
+      "title": "Internal"
+     },
+     "attachment": {
+      "type": "string",
+      "description": "URL of any attachment.",
+      "title": "Attachment"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "Creation timestamp (ISO 8601).",
+      "title": "Created At"
+     },
+     "project_id": {
+      "type": "integer",
+      "description": "Project ID this note belongs to.",
+      "title": "Project Id"
+     },
+     "resolvable": {
+      "type": "boolean",
+      "description": "Whether this note is resolvable.",
+      "title": "Resolvable"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "Update timestamp (ISO 8601).",
+      "title": "Updated At"
+     },
+     "noteable_id": {
+      "type": "integer",
+      "description": "ID of the issue this note belongs to.",
+      "title": "Noteable Id"
+     },
+     "confidential": {
+      "type": "boolean",
+      "description": "Whether this note is confidential.",
+      "title": "Confidential"
+     },
+     "noteable_iid": {
+      "type": "integer",
+      "description": "Internal ID of the issue this note belongs to.",
+      "title": "Noteable Iid"
+     },
+     "noteable_type": {
+      "type": "string",
+      "description": "Type of the noteable entity.",
+      "title": "Noteable Type"
+     }
+    },
+    "required": [
+     "id",
+     "body",
+     "author",
+     "created_at",
+     "updated_at",
+     "system",
+     "noteable_id",
+     "noteable_type",
+     "project_id",
+     "resolvable",
+     "noteable_iid"
+    ]
+   }
+  }
+ }
+}

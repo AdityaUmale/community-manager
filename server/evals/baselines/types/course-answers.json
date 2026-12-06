@@ -1,0 +1,48 @@
+{
+  "suite": "course:answers",
+  "model": "claude-haiku-5-5",
+  "at": "2026-11-09T15:34:09.435Z",
+  "metrics": [
+    {
+      "name": "answerable answered with an expected citation",
+      "value": 87.5,
+      "bar": {
+        "kind": "min",
+        "value": 85
+      },
+      "unit": "%",
+      "tolerance": 18.75
+    },
+    {
+      "name": "unanswerable answered (should stay silent)",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 10
+      },
+      "unit": "%",
+      "tolerance": 37.5
+    },
+    {
+      "name": "hallucinated citations in posted answers",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "model citations blocked by the validator",
+      "value": 0,
+      "bar": null,
+      "unit": "count"
+    },
+    {
+      "name": "answers with stock phrases (\"Great question\", \"Here is…\")",
+      "value": 0,
+      "bar": null,
+      "unit": "count"
+    }
+  ]
+}

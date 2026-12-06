@@ -1,0 +1,57 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. To report a security problem, don't use this form: follow SECURITY.md instead.
+        Don't paste real community members' messages, tokens or API keys.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect a Discord server
+        2. Post "How do I reset my password?" in a channel the bot reads
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where are you running it?
+      options:
+        - Folktender Cloud (folktender.com)
+        - Self-hosted
+        - Local development
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Chat platform
+      multiple: true
+      options:
+        - Discord
+        - Telegram
+        - Slack
+        - Not platform-specific
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      description: For self-hosted or local copies, the output of `git rev-parse --short HEAD`.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Remove tokens, keys and members' names first.
+      render: text

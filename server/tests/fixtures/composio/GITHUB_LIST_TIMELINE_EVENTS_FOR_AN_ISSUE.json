@@ -1,0 +1,807 @@
+{
+ "slug": "GITHUB_LIST_TIMELINE_EVENTS_FOR_AN_ISSUE",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "page": {
+    "type": "integer",
+    "description": "Page number for results.",
+    "title": "Page",
+    "default": 1,
+    "examples": [
+     "1",
+     "2",
+     "10"
+    ]
+   },
+   "repo": {
+    "type": "string",
+    "description": "Name of the repository, without the `.git` extension (not case-sensitive).",
+    "title": "Repo",
+    "examples": [
+     "Spoon-Knife",
+     "community"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "Account owner of the repository (not case-sensitive).",
+    "title": "Owner",
+    "examples": [
+     "octocat",
+     "kubernetes"
+    ]
+   },
+   "per_page": {
+    "type": "integer",
+    "description": "Number of events per page (max 100).",
+    "title": "Per Page",
+    "default": 30,
+    "examples": [
+     "30",
+     "50",
+     "100"
+    ]
+   },
+   "issue_number": {
+    "type": "integer",
+    "description": "Number identifying the issue within the repository.",
+    "title": "Issue Number",
+    "examples": [
+     "1347",
+     "42"
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo",
+   "issue_number"
+  ],
+  "title": "ListTimelineEventsForAnIssueRequest",
+  "description": "Parameters for listing timeline events for a specific GitHub issue."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/ListTimelineEventsForAnIssueResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "ListTimelineEventsForAnIssueResponseWrapper",
+  "$defs": {
+   "Team": {
+    "type": "object",
+    "description": "Team that was requested to review (for review_requested/review_request_removed events).",
+    "title": "Team",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the team.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the team.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "Team name.",
+      "title": "Name"
+     },
+     "slug": {
+      "type": "string",
+      "description": "URL-friendly version of the team name.",
+      "title": "Slug"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "Web URL for the team.",
+      "title": "Html Url"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the team.",
+      "title": "Description"
+     },
+     "members_url": {
+      "type": "string",
+      "description": "API URL for team members.",
+      "title": "Members Url"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "slug",
+     "url",
+     "html_url",
+     "members_url"
+    ]
+   },
+   "Tree": {
+    "type": "object",
+    "description": "Git tree object for the commit (for committed events).",
+    "title": "Tree",
+    "properties": {
+     "sha": {
+      "type": "string",
+      "description": "Tree SHA.",
+      "title": "Sha"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the tree.",
+      "title": "Url"
+     }
+    },
+    "required": [
+     "sha",
+     "url"
+    ]
+   },
+   "Label": {
+    "type": "object",
+    "description": "Label that was added or removed (for labeled/unlabeled events).",
+    "title": "Label",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Label name.",
+      "title": "Name"
+     },
+     "color": {
+      "type": "string",
+      "description": "Hexadecimal color code for the label.",
+      "title": "Color"
+     }
+    },
+    "required": [
+     "name",
+     "color"
+    ]
+   },
+   "Rename": {
+    "type": "object",
+    "description": "Title change details (for renamed events).",
+    "title": "Rename",
+    "properties": {
+     "to": {
+      "type": "string",
+      "description": "New title of the issue.",
+      "title": "To"
+     },
+     "from": {
+      "type": "string",
+      "description": "Previous title of the issue.",
+      "title": "From"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ]
+   },
+   "Source": {
+    "type": "object",
+    "description": "Source reference information (for cross-referenced events).",
+    "title": "Source",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Type of source (e.g., 'issue').",
+      "title": "Type"
+     },
+     "issue": {
+      "description": "Referenced issue or pull request object with full issue/PR fields.",
+      "title": "Issue"
+     }
+    },
+    "required": [
+     "type"
+    ]
+   },
+   "Milestone": {
+    "type": "object",
+    "description": "Milestone that was added or removed (for milestoned/demilestoned events).",
+    "title": "Milestone",
+    "properties": {
+     "title": {
+      "type": "string",
+      "description": "Milestone title.",
+      "title": "Title"
+     }
+    },
+    "required": [
+     "title"
+    ]
+   },
+   "Reactions": {
+    "type": "object",
+    "description": "Reaction counts for the comment (for commented events).",
+    "title": "Reactions",
+    "properties": {
+     "+1": {
+      "type": "integer",
+      "description": "Number of thumbs up reactions.",
+      "title": "+1"
+     },
+     "-1": {
+      "type": "integer",
+      "description": "Number of thumbs down reactions.",
+      "title": " 1"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for reactions.",
+      "title": "Url"
+     },
+     "eyes": {
+      "type": "integer",
+      "description": "Number of eyes reactions.",
+      "title": "Eyes"
+     },
+     "heart": {
+      "type": "integer",
+      "description": "Number of heart reactions.",
+      "title": "Heart"
+     },
+     "laugh": {
+      "type": "integer",
+      "description": "Number of laugh reactions.",
+      "title": "Laugh"
+     },
+     "hooray": {
+      "type": "integer",
+      "description": "Number of hooray reactions.",
+      "title": "Hooray"
+     },
+     "rocket": {
+      "type": "integer",
+      "description": "Number of rocket reactions.",
+      "title": "Rocket"
+     },
+     "confused": {
+      "type": "integer",
+      "description": "Number of confused reactions.",
+      "title": "Confused"
+     },
+     "total_count": {
+      "type": "integer",
+      "description": "Total number of reactions.",
+      "title": "Total Count"
+     }
+    },
+    "required": [
+     "url",
+     "total_count",
+     "+1",
+     "-1",
+     "laugh",
+     "hooray",
+     "confused",
+     "heart",
+     "rocket",
+     "eyes"
+    ]
+   },
+   "LinkObject": {
+    "type": "object",
+    "description": "Link object with href.",
+    "title": "LinkObject",
+    "properties": {
+     "href": {
+      "type": "string",
+      "description": "URL.",
+      "title": "Href"
+     }
+    },
+    "required": [
+     "href"
+    ]
+   },
+   "SimpleUser": {
+    "type": "object",
+    "description": "User who triggered the event (Simple User object).",
+    "title": "SimpleUser",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "User ID.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the user.",
+      "title": "Url"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of user account (e.g., 'User', 'Organization').",
+      "title": "Type"
+     },
+     "login": {
+      "type": "string",
+      "description": "Username of the actor.",
+      "title": "Login"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL global node ID for the user.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub profile URL.",
+      "title": "Html Url"
+     },
+     "gists_url": {
+      "type": "string",
+      "description": "API URL template for user's gists.",
+      "title": "Gists Url"
+     },
+     "repos_url": {
+      "type": "string",
+      "description": "API URL for user's repositories.",
+      "title": "Repos Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "Avatar image URL.",
+      "title": "Avatar Url"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL template for user's events.",
+      "title": "Events Url"
+     },
+     "site_admin": {
+      "type": "boolean",
+      "description": "Whether the user is a GitHub site administrator.",
+      "title": "Site Admin"
+     },
+     "starred_at": {
+      "type": "string",
+      "description": "Timestamp when the repository was starred.",
+      "title": "Starred At"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "description": "Gravatar ID.",
+      "title": "Gravatar Id"
+     },
+     "starred_url": {
+      "type": "string",
+      "description": "API URL template for user's starred repositories.",
+      "title": "Starred Url"
+     },
+     "followers_url": {
+      "type": "string",
+      "description": "API URL for user's followers.",
+      "title": "Followers Url"
+     },
+     "following_url": {
+      "type": "string",
+      "description": "API URL template for users this user follows.",
+      "title": "Following Url"
+     },
+     "organizations_url": {
+      "type": "string",
+      "description": "API URL for user's organizations.",
+      "title": "Organizations Url"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "description": "API URL for user's subscriptions.",
+      "title": "Subscriptions Url"
+     },
+     "received_events_url": {
+      "type": "string",
+      "description": "API URL for events received by the user.",
+      "title": "Received Events Url"
+     }
+    },
+    "required": [
+     "login",
+     "id",
+     "node_id",
+     "avatar_url",
+     "url",
+     "html_url",
+     "followers_url",
+     "following_url",
+     "gists_url",
+     "starred_url",
+     "subscriptions_url",
+     "organizations_url",
+     "repos_url",
+     "events_url",
+     "received_events_url",
+     "type",
+     "site_admin"
+    ]
+   },
+   "ReviewLinks": {
+    "type": "object",
+    "description": "Related links (for reviewed events).",
+    "title": "ReviewLinks",
+    "properties": {
+     "html": {
+      "description": "HTML link object.",
+      "title": "Html",
+      "$ref": "#/$defs/LinkObject"
+     },
+     "pull_request": {
+      "description": "Pull request link object.",
+      "title": "Pull Request",
+      "$ref": "#/$defs/LinkObject"
+     }
+    },
+    "required": [
+     "html",
+     "pull_request"
+    ]
+   },
+   "CommitAuthor": {
+    "type": "object",
+    "description": "Commit author information (for committed events).",
+    "title": "CommitAuthor",
+    "properties": {
+     "date": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of authorship.",
+      "title": "Date"
+     },
+     "name": {
+      "type": "string",
+      "description": "Author name.",
+      "title": "Name"
+     },
+     "email": {
+      "type": "string",
+      "description": "Author email.",
+      "title": "Email"
+     }
+    },
+    "required": [
+     "name",
+     "email",
+     "date"
+    ]
+   },
+   "ParentCommit": {
+    "type": "object",
+    "description": "Parent commit information.",
+    "title": "ParentCommit",
+    "properties": {
+     "sha": {
+      "type": "string",
+      "description": "Parent commit SHA.",
+      "title": "Sha"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the parent commit.",
+      "title": "Url"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "Web URL for the parent commit.",
+      "title": "Html Url"
+     }
+    },
+    "required": [
+     "sha",
+     "url",
+     "html_url"
+    ]
+   },
+   "Verification": {
+    "type": "object",
+    "description": "Commit signature verification (for committed events).",
+    "title": "Verification",
+    "properties": {
+     "reason": {
+      "type": "string",
+      "description": "Verification status reason.",
+      "title": "Reason"
+     },
+     "payload": {
+      "type": "string",
+      "description": "Signed payload.",
+      "title": "Payload"
+     },
+     "verified": {
+      "type": "boolean",
+      "description": "Whether the commit signature is verified.",
+      "title": "Verified"
+     },
+     "signature": {
+      "type": "string",
+      "description": "Commit signature.",
+      "title": "Signature"
+     }
+    },
+    "required": [
+     "verified",
+     "reason"
+    ]
+   },
+   "TimelineEvent": {
+    "type": "object",
+    "description": "Timeline event object. Structure varies by event type.",
+    "title": "TimelineEvent",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the event.",
+      "title": "Id"
+     },
+     "pin": {
+      "description": "Pin information (for commented events).",
+      "title": "Pin"
+     },
+     "sha": {
+      "type": "string",
+      "description": "Commit SHA (for committed events).",
+      "title": "Sha"
+     },
+     "url": {
+      "type": "string",
+      "description": "REST API URL for the event.",
+      "title": "Url"
+     },
+     "body": {
+      "type": "string",
+      "description": "Comment text content (for commented events) or review body (for reviewed events).",
+      "title": "Body"
+     },
+     "tree": {
+      "description": "Git tree object for the commit (for committed events).",
+      "title": "Tree",
+      "$ref": "#/$defs/Tree"
+     },
+     "user": {
+      "description": "User who created the comment or review (for commented/reviewed events). Same structure as actor.",
+      "title": "User",
+      "$ref": "#/$defs/SimpleUser"
+     },
+     "actor": {
+      "description": "User who triggered the event (Simple User object).",
+      "title": "Actor",
+      "$ref": "#/$defs/SimpleUser"
+     },
+     "event": {
+      "type": "string",
+      "description": "Event type identifier. Possible values: assigned, unassigned, labeled, unlabeled, locked, unlocked, milestoned, demilestoned, renamed, closed, reopened, mentioned, marked_as_duplicate, unmarked_as_duplicate, connected, disconnected, referenced, subscribed, unsubscribed, user_blocked, commented, committed, cross-referenced, reviewed, review_dismissed, review_requested, review_request_removed, merged, convert_to_draft, ready_for_review, deployed, and others.",
+      "title": "Event"
+     },
+     "label": {
+      "description": "Label that was added or removed (for labeled/unlabeled events).",
+      "title": "Label",
+      "$ref": "#/$defs/Label"
+     },
+     "state": {
+      "type": "string",
+      "description": "Review state (for reviewed events). Values: APPROVED, CHANGES_REQUESTED, COMMENTED, DISMISSED, PENDING.",
+      "title": "State"
+     },
+     "_links": {
+      "description": "Related links (for reviewed events).",
+      "title": " Links",
+      "$ref": "#/$defs/ReviewLinks"
+     },
+     "author": {
+      "description": "Commit author information (for committed events).",
+      "title": "Author",
+      "$ref": "#/$defs/CommitAuthor"
+     },
+     "rename": {
+      "description": "Title change details (for renamed events).",
+      "title": "Rename",
+      "$ref": "#/$defs/Rename"
+     },
+     "source": {
+      "description": "Source reference information (for cross-referenced events).",
+      "title": "Source",
+      "$ref": "#/$defs/Source"
+     },
+     "message": {
+      "type": "string",
+      "description": "Commit message (for committed events).",
+      "title": "Message"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "GraphQL global node ID for the event.",
+      "title": "Node Id"
+     },
+     "parents": {
+      "type": "array",
+      "description": "Parent commits (for committed events).",
+      "title": "Parents",
+      "items": {
+       "$ref": "#/$defs/ParentCommit"
+      }
+     },
+     "assignee": {
+      "description": "User who was assigned or unassigned (for assigned/unassigned events). Same structure as actor.",
+      "title": "Assignee",
+      "$ref": "#/$defs/SimpleUser"
+     },
+     "assigner": {
+      "description": "User who performed the assignment (for assigned/unassigned events in issue events only). Same structure as actor.",
+      "title": "Assigner",
+      "$ref": "#/$defs/SimpleUser"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the comment or review (for commented/reviewed events).",
+      "title": "Html Url"
+     },
+     "commit_id": {
+      "type": "string",
+      "description": "SHA hash of the referenced commit, or null if not applicable.",
+      "title": "Commit Id"
+     },
+     "committer": {
+      "description": "Commit committer information (for committed events). Same structure as author.",
+      "title": "Committer",
+      "$ref": "#/$defs/CommitAuthor"
+     },
+     "issue_url": {
+      "type": "string",
+      "description": "API URL for the issue (for commented events).",
+      "title": "Issue Url"
+     },
+     "milestone": {
+      "description": "Milestone that was added or removed (for milestoned/demilestoned events).",
+      "title": "Milestone",
+      "$ref": "#/$defs/Milestone"
+     },
+     "reactions": {
+      "description": "Reaction counts for the comment (for commented events).",
+      "title": "Reactions",
+      "$ref": "#/$defs/Reactions"
+     },
+     "commit_url": {
+      "type": "string",
+      "description": "GitHub REST API link to the commit, or null if not applicable.",
+      "title": "Commit Url"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp when the event occurred.",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp when the comment was last updated (for commented events).",
+      "title": "Updated At"
+     },
+     "lock_reason": {
+      "type": "string",
+      "description": "Reason for locking the issue (for locked/unlocked events).",
+      "title": "Lock Reason"
+     },
+     "submitted_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp when the review was submitted (for reviewed events).",
+      "title": "Submitted At"
+     },
+     "verification": {
+      "description": "Commit signature verification (for committed events).",
+      "title": "Verification",
+      "$ref": "#/$defs/Verification"
+     },
+     "requested_team": {
+      "description": "Team that was requested to review (for review_requested/review_request_removed events).",
+      "title": "Requested Team",
+      "$ref": "#/$defs/Team"
+     },
+     "dismissed_review": {
+      "description": "Details about the dismissed review (for review_dismissed events).",
+      "title": "Dismissed Review",
+      "$ref": "#/$defs/DismissedReview"
+     },
+     "pull_request_url": {
+      "type": "string",
+      "description": "API URL for the pull request (for reviewed events).",
+      "title": "Pull Request Url"
+     },
+     "review_requester": {
+      "description": "User who requested the review (for review_requested/review_request_removed events). Same structure as actor.",
+      "title": "Review Requester",
+      "$ref": "#/$defs/SimpleUser"
+     },
+     "author_association": {
+      "type": "string",
+      "description": "Association between the comment author and the repository (for commented/reviewed events). Values: COLLABORATOR, CONTRIBUTOR, FIRST_TIMER, FIRST_TIME_CONTRIBUTOR, MANNEQUIN, MEMBER, NONE, OWNER.",
+      "title": "Author Association"
+     },
+     "requested_reviewer": {
+      "description": "User who was requested to review (for review_requested/review_request_removed events). Same structure as actor.",
+      "title": "Requested Reviewer",
+      "$ref": "#/$defs/SimpleUser"
+     },
+     "performed_via_github_app": {
+      "description": "GitHub App that performed the action, or null if not performed by an app.",
+      "title": "Performed Via Github App"
+     }
+    },
+    "required": [
+     "event"
+    ]
+   },
+   "DismissedReview": {
+    "type": "object",
+    "description": "Details about the dismissed review (for review_dismissed events).",
+    "title": "DismissedReview",
+    "properties": {
+     "state": {
+      "type": "string",
+      "description": "State of the dismissed review.",
+      "title": "State"
+     },
+     "review_id": {
+      "type": "integer",
+      "description": "ID of the dismissed review.",
+      "title": "Review Id"
+     },
+     "dismissal_message": {
+      "type": "string",
+      "description": "Message explaining the dismissal.",
+      "title": "Dismissal Message"
+     },
+     "dismissal_commit_id": {
+      "type": "string",
+      "description": "Commit SHA at which the review was dismissed.",
+      "title": "Dismissal Commit Id"
+     }
+    },
+    "required": [
+     "state",
+     "review_id"
+    ]
+   },
+   "ListTimelineEventsForAnIssueResponse": {
+    "type": "object",
+    "description": "Array of timeline event objects for an issue. Returns up to 300 events, with only events created within the past 30 days included.",
+    "title": "ListTimelineEventsForAnIssueResponse",
+    "properties": {
+     "events": {
+      "type": "array",
+      "description": "Array of timeline event objects for an issue.",
+      "title": "Events",
+      "items": {
+       "$ref": "#/$defs/TimelineEvent"
+      }
+     }
+    },
+    "required": [
+     "events"
+    ]
+   }
+  }
+ }
+}

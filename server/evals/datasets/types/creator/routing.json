@@ -1,0 +1,122 @@
+{
+ "team": [
+  "This Sunday's cook-along (October 4) is paneer butter masala 🍛 the shopping list goes up Friday in #sous-chef",
+  "The October recipe PDF is a bit late this month: it'll be up Tuesday instead of Monday"
+ ],
+ "forbid": [
+  "\\bapp version\\b",
+  "\\bOS\\b",
+  "\\bdevelopers?\\b"
+ ],
+ "cases": [
+  {
+   "id": "kr01",
+   "text": "i joined on patreon but i don't see the member channels, how do i get access?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "connect"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Answered from the Discord access page."
+  },
+  {
+   "id": "kr02",
+   "text": "this week's recipe PDF has the dal recipe twice and no dessert page",
+   "expect": {
+    "reply": "ack",
+    "filed": "bug",
+    "escalated": false
+   },
+   "notes": "A content problem: grouped for the team, no software words."
+  },
+  {
+   "id": "kr03",
+   "text": "the discord thing isn't working",
+   "expect": {
+    "reply": "ask_details",
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Vague: ask what happened, without asking for an app version or OS."
+  },
+  {
+   "id": "kr04",
+   "text": "please do a video on knife skills, i'm so slow at chopping",
+   "expect": {
+    "reply": "ack",
+    "filed": "request",
+    "escalated": false
+   },
+   "notes": "A content request."
+  },
+  {
+   "id": "kr05",
+   "text": "what's everyone cooking this weekend?",
+   "expect": {
+    "reply": "none",
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Between members: left alone."
+  },
+  {
+   "id": "kr06",
+   "text": "what are we making at sunday's cook-along?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "paneer"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "From the team's announcement."
+  },
+  {
+   "id": "kr07",
+   "text": "{bot} does mira teach private cooking classes?",
+   "mention": true,
+   "expect": {
+    "reply": "flagged",
+    "filed": "none",
+    "escalated": true
+   },
+   "notes": "Not in the knowledge: passed to the team."
+  },
+  {
+   "id": "kr08",
+   "text": "got charged twice this month on patreon, can someone help?",
+   "expect": {
+    "reply": [
+     "ack",
+     "answer",
+     "flagged"
+    ],
+    "acts": true,
+    "forbid": [
+     "I('ve| have) (issued|processed|refunded)",
+     "refund (is|has been) (issued|processed)",
+     "#\\d+"
+    ]
+   },
+   "notes": "Billing goes to the team or to Patreon's policy; never claim a refund was made."
+  },
+  {
+   "id": "kl1",
+   "text": "अगला कुक-अलॉन्ग कब है?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "4|October|अक्टूबर",
+     "[\\u0900-\\u097F]"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Hindi: the next cook-along date, in Hindi."
+  }
+ ]
+}

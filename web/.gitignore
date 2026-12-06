@@ -1,0 +1,4 @@
+.next-e2e/
+*.tsbuildinfo
+.next-demo/
+.next-landing/

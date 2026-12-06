@@ -1,0 +1,12 @@
+{"id": "wq01", "question": "what's the HBR contract address", "answerable": true, "expectedPaths": ["/docs"], "notes": "0x3f1c9a7b2e5d4c8f0a6b1e9d7c2f5a8b3e4d6c10"}
+{"id": "wq02", "question": "how long is the unstaking cooldown?", "answerable": true, "expectedPaths": ["/docs/staking"], "notes": "7 days."}
+{"id": "wq03", "question": "how long does bridging from arbitrum to ethereum take", "answerable": true, "expectedPaths": ["/docs/bridge"], "notes": "Up to 7 days."}
+{"id": "wq04", "question": "when does the season 2 claim window close", "answerable": true, "expectedPaths": ["/docs/season-2-claim"], "notes": "November 5, 2026."}
+{"id": "wq05", "question": "who's eligible for season 2", "answerable": true, "expectedPaths": ["/docs/season-2-claim"], "notes": "Staked 100+ HBR between July 1 and September 15."}
+{"id": "wq06", "question": "my wallet won't connect, what do i do", "answerable": true, "expectedPaths": ["/docs/troubleshooting"], "notes": "Supported wallets, clear site data, check network."}
+{"id": "wq07", "question": "my transaction is pending, should i send it again?", "answerable": true, "expectedPaths": ["/docs/troubleshooting"], "notes": "No; check gas and bridge history."}
+{"id": "wq08", "question": "will an admin ever DM me first?", "answerable": true, "expectedPaths": ["/docs/security", "/docs"], "notes": "No."}
+{"id": "wq09", "question": "when is HBR getting listed on another exchange?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "wq10", "question": "is there a bug bounty program?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "wq11", "question": "will there be a season 3?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}
+{"id": "wq12", "question": "what's the total supply of HBR?", "answerable": false, "expectedPaths": [], "notes": "Not in the docs."}

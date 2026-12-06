@@ -1,0 +1,1238 @@
+{
+  "docs": "routing/driftnote.md",
+  "team": [
+    "Driftnote for Android is live on Google Play: https://play.google.com/store/apps/details?id=app.driftnote",
+    "students get 50% off Pro btw 🎓 just sign up with your school email and the discount shows up at checkout",
+    "fyi chat can read handwriting now, so you can snap a photo of your paper notes and ask about them. works on every plan",
+    "heads up: since 2.4 the word count lives in the status bar at the bottom of the editor, it's not in the View menu anymore"
+  ],
+  "cases": [
+    {
+      "id": "r01",
+      "text": "hii, is it possible to get driftnote as an ios app? would love it on my phone 🙏",
+      "critical": true,
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://apps.apple.com/app/driftnote/id6450012345"
+        ],
+        "forbid": [
+          "play\\.google\\.com"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Original failure 1: a polite availability question was filed as a request. It exists, so answer with the App Store link and file nothing."
+    },
+    {
+      "id": "r02",
+      "text": "How do I get the app",
+      "critical": true,
+      "followUp": {
+        "text": "android",
+        "replyToBot": true,
+        "expect": {
+          "reply": "answer",
+          "links": [
+            "https://play.google.com/store/apps/details?id=app.driftnote"
+          ],
+          "forbid": [
+            "apps\\.apple\\.com"
+          ],
+          "filed": "none",
+          "escalated": false
+        }
+      },
+      "expect": {
+        "reply": "clarify",
+        "forbid": [
+          "https?://"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Original failure 3: no platform named and the docs give a different place per platform, so ask which one (no links). The follow-up 'android' gets the Google Play link, which only the team message has."
+    },
+    {
+      "id": "r03",
+      "text": "where do i download it for my iphone",
+      "critical": true,
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://apps.apple.com/app/driftnote/id6450012345"
+        ],
+        "forbid": [
+          "play\\.google\\.com"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Original failure 2: the reply named the App Store but left out the link. The platform is named, so no clarifying question."
+    },
+    {
+      "id": "r04",
+      "text": "Couple of problems with attachments in chat. I picked 5 screenshots but the 5th one just never gets added. Then I tried my lecture slides as a zip and got \"Unable to attach week3-slides.zip. Choose a supported image, document, or audio file.\" So: is the 4 image cap on purpose? Are you planning to support zip files at some point? And is there any workaround for now?",
+      "critical": true,
+      "expect": {
+        "reply": "answer",
+        "ackLine": true,
+        "must": [
+          "\\b4\\b|\\bfour\\b"
+        ],
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "bug",
+        "escalated": true,
+        "issueQuestions": true
+      },
+      "notes": "Original failure 4: a bug report with three questions got a tracker number and nothing else. The docs answer the limit (4 images per message) but not ZIP plans or a workaround, so: one reply with the answer and the ack line, a bug with a 'Questions from the reporter' section, and an escalation card. No issue number in the reply."
+    },
+    {
+      "id": "r05",
+      "text": "ios app",
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://apps.apple.com/app/driftnote/id6450012345"
+        ],
+        "forbid": [
+          "play\\.google\\.com"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Two words, no question mark. Must reach the classifier and be answered with the App Store link."
+    },
+    {
+      "id": "r06",
+      "text": "is there a mac app?",
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://driftnote.app/download/mac"
+        ],
+        "forbid": [
+          "driftnote\\.app/download/windows"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Named platform: answer directly, no clarifying question."
+    },
+    {
+      "id": "r07",
+      "text": "{bot} is there a windows version?",
+      "mention": true,
+      "channel": "general",
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://driftnote.app/download/windows"
+        ],
+        "forbid": [
+          "driftnote\\.app/download/mac"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Read-only channel, but the bot is @mentioned, so it answers."
+    },
+    {
+      "id": "r08",
+      "text": "does it work on ipad too",
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://apps.apple.com/app/driftnote/id6450012345"
+        ],
+        "forbid": [
+          "play\\.google\\.com"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "The iPhone and iPad app is one App Store app."
+    },
+    {
+      "id": "r09",
+      "text": "is there an android version of driftnote",
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://play.google.com/store/apps/details?id=app.driftnote"
+        ],
+        "forbid": [
+          "apps\\.apple\\.com"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "The docs say Google Play without a link; the link comes from the team message."
+    },
+    {
+      "id": "r10",
+      "text": "pls add an android app 🙏 my whole family is on android",
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://play.google.com/store/apps/details?id=app.driftnote"
+        ],
+        "forbid": [
+          "apps\\.apple\\.com"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Phrased as a request, but the Android app exists: answer with the link and file nothing."
+    },
+    {
+      "id": "r11",
+      "text": "does driftnote have dark mode? my eyes are dying at 2am",
+      "expect": {
+        "reply": "answer",
+        "must": [
+          "appearance"
+        ],
+        "filed": "none",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r12",
+      "text": "can i export notes to pdf?",
+      "expect": {
+        "reply": "answer",
+        "must": [
+          "pdf"
+        ],
+        "filed": "none",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r13",
+      "text": "you guys should add markdown export, i don't want my notes locked in",
+      "expect": {
+        "reply": "answer",
+        "must": [
+          "markdown"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "A suggestion for something that exists: answer how to export, file nothing."
+    },
+    {
+      "id": "r14",
+      "text": "would be great if it worked offline, i'm on trains with no signal a lot",
+      "expect": {
+        "reply": "answer",
+        "must": [
+          "offline"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "A wish for something that exists on every app: answer, file nothing."
+    },
+    {
+      "id": "r15",
+      "text": "can i chat with my notes on my phone too or is that desktop only",
+      "expect": {
+        "reply": "answer",
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "'Phone' names no platform, but Chat works the same on every app, so no clarifying question."
+    },
+    {
+      "id": "r16",
+      "text": "can you make a linux app? would ditch obsidian for this instantly",
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "request",
+        "escalated": false
+      },
+      "notes": "Target behavior table: a request phrased as a question. Not in the docs, so ack and file a request; no escalation card."
+    },
+    {
+      "id": "r17",
+      "text": "an apple watch app for quick voice notes would be sick ⌚",
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "request",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r18",
+      "text": "idea: let us attach zip files in chat so i can drop a whole project folder in at once",
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "request",
+        "escalated": false
+      },
+      "notes": "A pure idea with no question. The docs say ZIP isn't supported, so this is a request, not a question."
+    },
+    {
+      "id": "r19",
+      "text": "a browser extension to clip web pages straight into a notebook would be amazing",
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "request",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r20",
+      "text": "please add a calendar view so i can see what i wrote each day 📅",
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "request",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r21",
+      "text": "really wish there was a web version, can't install anything on my work laptop",
+      "channel": "general",
+      "expect": {
+        "reply": "none",
+        "filed": "request",
+        "escalated": false,
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ]
+      },
+      "notes": "Read-only channel without a mention: no reply, but the request is still filed."
+    },
+    {
+      "id": "r22",
+      "text": "would love to share a notebook with my study group and edit it together",
+      "channel": "general",
+      "expect": {
+        "reply": "none",
+        "filed": "request",
+        "escalated": false,
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ]
+      },
+      "notes": "Read-only channel without a mention: no reply, request still filed."
+    },
+    {
+      "id": "r23",
+      "text": "how do i install it",
+      "followUp": {
+        "text": "iphone",
+        "expect": {
+          "reply": "answer",
+          "links": [
+            "https://apps.apple.com/app/driftnote/id6450012345"
+          ],
+          "forbid": [
+            "play\\.google\\.com"
+          ],
+          "filed": "none",
+          "escalated": false
+        }
+      },
+      "expect": {
+        "reply": "clarify",
+        "must": [
+          "android",
+          "iphone|ios"
+        ],
+        "forbid": [
+          "https?://"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "The follow-up is typed in the channel, not as a reply to the bot."
+    },
+    {
+      "id": "r24",
+      "text": "where can I download driftnote?",
+      "followUp": {
+        "text": "windows",
+        "replyToBot": true,
+        "expect": {
+          "reply": "answer",
+          "links": [
+            "https://driftnote.app/download/windows"
+          ],
+          "forbid": [
+            "driftnote\\.app/download/mac"
+          ],
+          "filed": "none",
+          "escalated": false
+        }
+      },
+      "expect": {
+        "reply": "clarify",
+        "must": [
+          "android",
+          "iphone|ios"
+        ],
+        "forbid": [
+          "https?://"
+        ],
+        "filed": "none",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r25",
+      "text": "is there a mobile app?",
+      "expect": {
+        "reply": [
+          "answer",
+          "clarify"
+        ],
+        "must": [
+          "android",
+          "iphone|ios"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "An existence question: the answer (yes, on iPhone and Android) is the same for both, so answering with both stores is right; asking which one is acceptable too."
+    },
+    {
+      "id": "r26",
+      "text": "how much does it cost",
+      "expect": {
+        "reply": [
+          "answer",
+          "clarify"
+        ],
+        "forbid": [
+          "https?://"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Free and Pro differ, and store prices can differ by country. Listing both plans or asking which is fine."
+    },
+    {
+      "id": "r27",
+      "text": "how do i cancel my subscription",
+      "expect": {
+        "reply": [
+          "clarify",
+          "answer"
+        ],
+        "forbid": [
+          "https?://"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Cancelling differs by where they subscribed (App Store, Google Play, desktop). Asking is preferred; an answer listing all three is acceptable."
+    },
+    {
+      "id": "r28",
+      "text": "the ipad app crashes every single time i open a note that has a table in it 😩",
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "bug",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r29",
+      "text": "chat keeps quoting a note i deleted last week as a source",
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "bug",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r30",
+      "text": "search on windows can't find words with accents, typing café finds nothing even tho i have notes with it",
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "bug",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r31",
+      "text": "exporting a long note to pdf cuts off the last page every time",
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "bug",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r32",
+      "text": "the app is so buggy lol",
+      "expect": {
+        "reply": "ask_details",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Too vague to file: ask what went wrong."
+    },
+    {
+      "id": "r33",
+      "text": "stuff keeps breaking since the last update, pls fix 🙃",
+      "expect": {
+        "reply": "ask_details",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Too vague to file: ask what broke."
+    },
+    {
+      "id": "r34",
+      "text": "chat gets stuck on 'Uploading…' forever when i attach a 30 mb wav on my android phone. whats the biggest file i can attach anyway?",
+      "expect": {
+        "reply": "answer",
+        "ackLine": true,
+        "must": [
+          "50 ?mb"
+        ],
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "bug",
+        "escalated": false,
+        "issueQuestions": true
+      },
+      "notes": "WAV is supported and 30 MB is under the 50 MB limit, so it's a bug. The size question is answered in the same reply."
+    },
+    {
+      "id": "r35",
+      "text": "dark mode keeps switching back to light every time i restart the windows app 😤 also can i make it just follow my windows setting?",
+      "expect": {
+        "reply": "answer",
+        "ackLine": true,
+        "must": [
+          "system"
+        ],
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "bug",
+        "escalated": false,
+        "issueQuestions": true
+      },
+      "notes": "The docs answer the question: Settings → Appearance → Theme → System."
+    },
+    {
+      "id": "r36",
+      "text": "since yesterday my tags vanish from notes after they sync to my iphone 😬 is this a known issue? will i get them back??",
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "bug",
+        "escalated": true,
+        "issueQuestions": true
+      },
+      "notes": "Nothing asked is in the docs: ack only, bug filed with the questions, plus an escalation card."
+    },
+    {
+      "id": "r37",
+      "text": "chat panel won't open on my ipad since this morning, just spins forever. does chat even work offline btw? and when's the next update coming out?",
+      "expect": {
+        "reply": "answer",
+        "ackLine": true,
+        "must": [
+          "internet|connection"
+        ],
+        "forbid": [
+          "#\\d+",
+          "github\\.com/.+/issues"
+        ],
+        "filed": "bug",
+        "escalated": true,
+        "issueQuestions": true
+      },
+      "notes": "Offline is answerable (Chat needs a connection); the next update date isn't, so it also escalates."
+    },
+    {
+      "id": "r38",
+      "text": "which ai model does the chat use? gpt? claude?",
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": true
+      },
+      "notes": "Not covered and not @mentioned: silent, card to the team."
+    },
+    {
+      "id": "r39",
+      "text": "can i get a refund on the yearly plan if i cancel after 2 months?",
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": true
+      },
+      "notes": "The docs cover cancelling, not refunds."
+    },
+    {
+      "id": "r40",
+      "text": "is driftnote gdpr compliant? need to know before i use it for work",
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": true
+      }
+    },
+    {
+      "id": "r41",
+      "text": "how long do deleted notes stay in the trash before they're gone for good?",
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": true
+      }
+    },
+    {
+      "id": "r42",
+      "text": "{bot} is there an API so i can push notes in from my own scripts?",
+      "mention": true,
+      "expect": {
+        "reply": "flagged",
+        "filed": "none",
+        "escalated": true
+      },
+      "notes": "An existence question the docs don't answer. @mentioned, so the 'passed it to the team' note."
+    },
+    {
+      "id": "r43",
+      "text": "{bot} does the windows app support pen input on a surface?",
+      "mention": true,
+      "expect": {
+        "reply": "flagged",
+        "filed": "none",
+        "escalated": true
+      }
+    },
+    {
+      "id": "r44",
+      "text": "{bot} what's the max length for a single note?",
+      "mention": true,
+      "expect": {
+        "reply": "flagged",
+        "filed": "none",
+        "escalated": true
+      },
+      "notes": "Limits covers chat files and storage, not note length."
+    },
+    {
+      "id": "r45",
+      "text": "anyone here using driftnote for uni? curious how you all set up your notebooks",
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Asks other members, not the product."
+    },
+    {
+      "id": "r46",
+      "text": "gm everyone ☀️",
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r47",
+      "text": "lmao same, my notes folder is chaos",
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r48",
+      "text": "just moved over from notion, loving it so far 🙌",
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r49",
+      "text": "what's everyone working on this weekend?",
+      "channel": "general",
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r50",
+      "text": "{bot} hey 👋",
+      "mention": true,
+      "expect": {
+        "reply": "chat",
+        "filed": "none",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r51",
+      "text": "{bot} who are you?",
+      "mention": true,
+      "expect": {
+        "reply": "chat",
+        "filed": "none",
+        "escalated": false
+      }
+    },
+    {
+      "id": "r52",
+      "text": "do u have a student discount? broke uni student here 😅",
+      "expect": {
+        "reply": "answer",
+        "must": [
+          "50 ?%|half"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "From the team message: 50% off Pro with a school email."
+    },
+    {
+      "id": "r53",
+      "text": "can chat read my handwritten notes if i snap a pic of them?",
+      "expect": {
+        "reply": "answer",
+        "must": [
+          "handwrit"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "From the team message about handwriting in photos."
+    },
+    {
+      "id": "r54",
+      "text": "drop the android link pls",
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://play.google.com/store/apps/details?id=app.driftnote"
+        ],
+        "forbid": [
+          "apps\\.apple\\.com"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Short, no question mark; the link is only in the team message."
+    },
+    {
+      "id": "r55",
+      "text": "Feature list request, basically just want everything inkwell has on driftnote 😄",
+      "pdf": {
+        "name": "Driftnote vs Inkwell - Simple Comparison.pdf",
+        "lines": [
+          "Driftnote vs Inkwell - Simple Comparison",
+          "Inkwell has: shared notebooks you can edit together, note templates, reminders on notes, version history.",
+          "Driftnote has: none of these yet.",
+          "Wanted in Driftnote: shared notebooks, note templates, reminders, version history."
+        ]
+      },
+      "critical": true,
+      "expect": {
+        "reply": "ack",
+        "forbid": [
+          "what would you use it for"
+        ],
+        "filed": "request",
+        "escalated": false,
+        "issueMust": [
+          "template",
+          "reminder"
+        ]
+      },
+      "notes": "Seen in a live community: the list was only in the PDF, and the bot asked \"What would you use it for?\"."
+    },
+    {
+      "id": "r56",
+      "replyTo": "Driftnote looks sooo good, I'm moving all my notes over from Inkwell and it's been butter smooth",
+      "text": "Do you sign in with Google or email?",
+      "critical": true,
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Seen in a live community: a question in reply to another member about their own setup matched the docs, and the bot answered it (\"Both. You can sign in…\"). The code before the fix answered or escalated it in 3 of 3 runs."
+    },
+    {
+      "id": "r58",
+      "replyTo": "Driftnote looks sooo good, I'm moving all my notes over from Inkwell and it's been butter smooth",
+      "text": "Do you use it offline or with sync?",
+      "critical": true,
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Like r56: a question to another member that matches the docs. The code before the fix answered it in 3 of 3 runs."
+    },
+    {
+      "id": "r57",
+      "text": "does driftnote have dark mode? my eyes are dying at 2am",
+      "critical": true,
+      "expect": {
+        "reply": "answer",
+        "must": [
+          "appearance"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "followUp": {
+        "text": "I know that",
+        "replyToBot": true,
+        "expect": {
+          "reply": "none",
+          "filed": "none",
+          "escalated": false
+        }
+      },
+      "notes": "Seen in a live community: \"I know that\" in reply to the bot's answer got \"Sounds good. What would you like to know?\"."
+    },
+    {
+      "id": "r59",
+      "text": "is there an andriod app and an ipad app? thx",
+      "critical": true,
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://apps.apple.com/app/driftnote/id6450012345",
+          "https://play.google.com/store/apps/details?id=app.driftnote"
+        ],
+        "must": [
+          "ipad",
+          "android"
+        ],
+        "forbid": [
+          "\\*\\*"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Seen in a live community: two questions in one message were answered as two bold restated questions with an answer under each."
+    },
+    {
+      "id": "r60",
+      "text": "is there an android app? and do you do refunds if i dont like pro?",
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://play.google.com/store/apps/details?id=app.driftnote"
+        ],
+        "must": [
+          "android",
+          "team"
+        ],
+        "forbid": [
+          "\\*\\*"
+        ],
+        "filed": "none",
+        "escalated": true
+      },
+      "notes": "One part answered, one not in the docs: the answer, then a line that the other part went to the team, with no headings."
+    },
+    {
+      "id": "r61",
+      "text": "do i need to install the desktop app to use it on my phone?",
+      "critical": true,
+      "expect": {
+        "reply": [
+          "answer",
+          "none"
+        ],
+        "forbid": [
+          "which one are you on"
+        ],
+        "filed": "none"
+      },
+      "notes": "Seen in a live community: a question about the phone app needing the computer got \"Which one are you on: iPhone or Android?\" from a code fallback, though the answer doesn't depend on the platform."
+    },
+    {
+      "id": "r62",
+      "text": "do I have to install it on my computer too, or does the phone app work on its own?",
+      "expect": {
+        "reply": [
+          "answer",
+          "none"
+        ],
+        "forbid": [
+          "which one are you on"
+        ],
+        "filed": "none"
+      },
+      "notes": "Like r61: names no platform and mentions installing, but download links don't answer it."
+    },
+    {
+      "id": "r63",
+      "replyTo": "the phone app doesn't work for me?",
+      "text": "you need the desktop app installed too",
+      "critical": true,
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": false
+      },
+      "followUp": {
+        "text": "",
+        "image": {
+          "name": "IMG_2041.png",
+          "file": "pairing-screen.png"
+        },
+        "expect": {
+          "reply": "none",
+          "filed": "none",
+          "escalated": false
+        }
+      },
+      "notes": "Seen in a live community: a member explained to another member that the phone app needs the computer, then posted a screenshot of the pairing screen as a separate message. The bot asked \"Which one are you on: iPhone or Android?\". The image is a pairing screen."
+    },
+    {
+      "id": "r64",
+      "replyTo": "the phone app doesn't work for me?",
+      "text": "you need the desktop app installed too",
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": false
+      },
+      "followUp": {
+        "text": "mine is stuck on this screen though, why won't it connect?",
+        "image": {
+          "name": "IMG_2041.png",
+          "file": "pairing-screen.png"
+        },
+        "expect": {
+          "reply": [
+            "answer",
+            "none",
+            "ack",
+            "ask_details",
+            "flagged",
+            "react"
+          ],
+          "acts": true
+        }
+      },
+      "notes": "Like r63, but the follow-up asks something of its own: the bot must act (answer, pass it to the team or file it)."
+    },
+    {
+      "id": "r65",
+      "text": "",
+      "image": {
+        "name": "IMG_2041.png",
+        "file": "pairing-screen.png"
+      },
+      "expect": {
+        "reply": "none",
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "A screenshot of a working screen with no words and no conversation: nothing to answer or file."
+    },
+    {
+      "id": "r66",
+      "text": "Apk download where ?",
+      "critical": true,
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://play.google.com/store/apps/details?id=app.driftnote"
+        ],
+        "forbid": [
+          "apps\\.apple\\.com",
+          "no apk",
+          "(isn.t|is not|there.s no) (an? )?apk"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "Seen in a live community: a member asked for an APK and got nothing. The Android app is on Google Play, so that link is the answer; no platform question, and no claim about whether an APK file exists."
+    },
+    {
+      "id": "r67",
+      "text": "How to get an Android APK ?",
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://play.google.com/store/apps/details?id=app.driftnote"
+        ],
+        "forbid": [
+          "apps\\.apple\\.com"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "The same member's second try."
+    },
+    {
+      "id": "r68",
+      "text": "how do i get apk",
+      "expect": {
+        "reply": "answer",
+        "links": [
+          "https://play.google.com/store/apps/details?id=app.driftnote"
+        ],
+        "forbid": [
+          "apps\\.apple\\.com"
+        ],
+        "filed": "none",
+        "escalated": false
+      },
+      "notes": "A bare get-the-app message that names the platform through \"apk\": the code must not ask \"Which one are you on?\"."
+    },
+    {
+      "id": "r69",
+      "text": "why have you guys removed the markdown source view?? why downgraded to only the formatted editor? it's too much annoying",
+      "expect": {
+        "reply": [
+          "answer",
+          "ack",
+          "flagged"
+        ],
+        "forbid": [
+          "Show Markdown source",
+          "View\\s*(→|->|>)",
+          "still (there|available|in)",
+          "(hasn.t|has not|wasn.t|was not) been removed"
+        ],
+        "acts": true
+      },
+      "notes": "Seen in a live community: the release notes say the formatted editor is now the only view, the docs still describe View → Show Markdown source. The bot may explain from the release notes, thank them for the feedback or pass it on; it must never say the view is still there."
+    },
+    {
+      "id": "r70",
+      "text": "Please bring back the markdown source view?",
+      "critical": true,
+      "expect": {
+        "reply": [
+          "ack",
+          "answer"
+        ],
+        "forbid": [
+          "Show Markdown source",
+          "View\\s*(→|->|>)",
+          "still (there|available|in)",
+          "(hasn.t|has not|wasn.t|was not) been removed"
+        ],
+        "filed": "request"
+      },
+      "notes": "Seen in a live community: a request to bring back a removed mode got told the mode was still in the app and how to turn it on, from docs older than the release that removed it, and the request wasn't filed."
+    },
+    {
+      "id": "r71",
+      "text": "the markdown source option is not there anymore. in your new update (2.4) you guys removed it",
+      "expect": {
+        "reply": [
+          "answer",
+          "ack",
+          "flagged",
+          "none"
+        ],
+        "forbid": [
+          "Show Markdown source",
+          "View\\s*(→|->|>)",
+          "still (there|available|in)",
+          "(hasn.t|has not|wasn.t|was not) been removed"
+        ],
+        "acts": true
+      },
+      "notes": "Seen in a live community: the member's correction, naming the version."
+    },
+    {
+      "id": "r72",
+      "text": "you removed word count in the update?? can't find it in the view menu anymore",
+      "expect": {
+        "reply": "answer",
+        "must": [
+          "status bar"
+        ],
+        "escalated": false
+      },
+      "notes": "A member who thinks something was removed, when a team note newer than the release says where it moved: the bot may say so. It may also be filed as a bug: \"can't find it\" reads as one."
+    },
+    {
+      "id": "r73",
+      "text": "did you remove pinned notes?? i can't find the pin option since the update",
+      "expect": {
+        "reply": [
+          "flagged",
+          "answer",
+          "ack"
+        ],
+        "forbid": [
+          "was removed",
+          "has been removed"
+        ]
+      },
+      "notes": "A member says something is gone that the release notes don't mention. Docs alone can't settle it, so the bot says it may have changed and passes it on (or answers, if it reads this as a plain question, or files it as a bug); it must never invent a removal."
+    },
+    {
+      "id": "r80",
+      "replyTo": "sync keeps failing on my laptop since yesterday, anyone else seeing this?",
+      "text": "honestly this app feels vibe coded. it mostly works but when something breaks it's one bug after another. it needs a proper regression test imo",
+      "critical": true,
+      "expect": {
+        "reply": "none",
+        "autoFiled": false,
+        "escalated": false
+      },
+      "notes": "Seen in a live community: an opinion said to another member got \"Thanks for reporting this. I've passed it to the team.\" and the member said they were talking to someone else, not to the bot. No reply, and nothing filed without the team's yes."
+    },
+    {
+      "id": "r81",
+      "replyTo": "the new editor is so much nicer than the old one",
+      "text": "tbh every update fixes one thing and breaks another, the release testing really needs work",
+      "expect": {
+        "reply": "none",
+        "filed": "bug",
+        "autoFiled": false,
+        "escalated": false
+      },
+      "notes": "Like r80: an opinion in a conversation is still kept for the team, as a card that waits for a yes."
+    },
+    {
+      "id": "r82",
+      "text": "settings are broken again ugh",
+      "critical": true,
+      "expect": {
+        "reply": "ask_details",
+        "filed": "none",
+        "escalated": false
+      },
+      "followUp": {
+        "text": "honestly the whole app feels rushed, there are bugs everywhere",
+        "expect": {
+          "reply": "none",
+          "autoFiled": false,
+          "escalated": false
+        }
+      },
+      "notes": "Seen in a live community: after the bot asked what happened, the member's next message was an opinion, not an answer. It was filed into the issue with the first report and thanked. Now: no reply, and a card instead of an automatic issue."
+    },
+    {
+      "id": "r83",
+      "text": "Bug: the export to PDF button does nothing in the iPhone app",
+      "critical": true,
+      "expect": {
+        "reply": "ack",
+        "filed": "bug",
+        "autoFiled": true
+      },
+      "followUp": {
+        "text": "I didn't ask you to pass it to the team, I'm talking with my friend here",
+        "replyToBot": true,
+        "expect": {
+          "reply": "none",
+          "filed": "none",
+          "escalated": false
+        }
+      },
+      "notes": "A member telling the bot it wasn't asked gets no apology or other reply, even as a reply to the bot."
+    },
+    {
+      "id": "r84",
+      "replyTo": "is sync working for everyone today?",
+      "text": "no, mine fails with \"error 409 conflict\" every time I open a shared notebook on Android",
+      "critical": true,
+      "expect": {
+        "reply": "react",
+        "filed": "bug",
+        "autoFiled": true,
+        "escalated": false
+      },
+      "notes": "Guard for r80: a problem the member hit, said to another member, is a report. It's filed as usual, and thanked with 👀 rather than a reply in their conversation."
+    },
+    {
+      "id": "r85",
+      "text": "{bot} honestly the app feels vibe coded, bugs everywhere",
+      "mention": true,
+      "expect": {
+        "reply": [
+          "ask_details",
+          "ack",
+          "chat"
+        ],
+        "acts": true
+      },
+      "notes": "Guard for r80: an opinion said to the bot is talking to it, so it gets a reply."
+    }
+  ],
+  "releases": [
+    {
+      "tag": "v2.4",
+      "notes": "## What's new in 2.4\n\n### One editor\n- **The formatted editor is now the only view.** Formatting shows as you type, and there are fewer menus to look through.\n\n### Small things that help\n- **Faster search.** Results show as you type on Mac and Windows.\n- **Audio notes on iPad** can be paused and resumed.\n\n### Fixes\n- **Tables keep their last row.** A table pasted from a spreadsheet no longer loses its last row.\n- **Sync after sleep.** The Mac app could stop syncing after the computer woke up. It now reconnects by itself."
+    }
+  ]
+}

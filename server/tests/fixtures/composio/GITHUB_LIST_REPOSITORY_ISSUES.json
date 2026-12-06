@@ -1,0 +1,845 @@
+{
+ "slug": "GITHUB_LIST_REPOSITORY_ISSUES",
+ "fetchedAt": "2026-11-27",
+ "version": "20261124_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "page": {
+    "type": "integer",
+    "description": "Page number for the set of results. Refer to GitHub's REST API documentation for pagination details.",
+    "title": "Page",
+    "default": 1,
+    "examples": [
+     "1",
+     "5"
+    ]
+   },
+   "repo": {
+    "type": "string",
+    "description": "REQUIRED. The name of the repository (without .git extension). For 'octocat/Hello-World', repo is 'Hello-World'. Not case-sensitive. Must be provided together with 'owner'.",
+    "title": "Repo",
+    "examples": [
+     "Hello-World",
+     "vscode",
+     "react"
+    ]
+   },
+   "sort": {
+    "type": "string",
+    "description": "The field to sort the results by.",
+    "title": "Sort",
+    "default": "created",
+    "enum": [
+     "created",
+     "updated",
+     "comments"
+    ],
+    "examples": [
+     "created",
+     "updated",
+     "comments"
+    ]
+   },
+   "type": {
+    "type": "string",
+    "description": "Filter issues by type name. Use '*' for issues with any type, 'none' for issues without a type, or specify a type name.",
+    "title": "Type",
+    "examples": [
+     "bug",
+     "feature",
+     "*",
+     "none"
+    ]
+   },
+   "owner": {
+    "type": "string",
+    "description": "REQUIRED. The GitHub account owner (user or organization) of the repository. For 'octocat/Hello-World', owner is 'octocat'. Not case-sensitive. Must be provided together with 'repo'.",
+    "title": "Owner",
+    "examples": [
+     "octocat",
+     "microsoft",
+     "facebook"
+    ]
+   },
+   "since": {
+    "type": "string",
+    "description": "Filters issues to include only those updated at or after the specified time. This should be a timestamp in ISO 8601 format (e.g., `YYYY-MM-DDTHH:MM:SSZ`).",
+    "title": "Since",
+    "examples": [
+     "2023-01-15T10:00:00Z",
+     "2024-03-10T00:00:00+05:30"
+    ]
+   },
+   "state": {
+    "type": "string",
+    "description": "Filters issues based on their state.",
+    "title": "State",
+    "default": "open",
+    "enum": [
+     "open",
+     "closed",
+     "all"
+    ],
+    "examples": [
+     "open",
+     "closed",
+     "all"
+    ]
+   },
+   "labels": {
+    "type": "string",
+    "description": "A comma-separated list of label names to filter issues by. Example: 'bug,ui,@high'.",
+    "title": "Labels",
+    "examples": [
+     "bug,ui,@high",
+     "enhancement",
+     "help wanted,good first issue"
+    ]
+   },
+   "creator": {
+    "type": "string",
+    "description": "Filter issues by the username of the user who created the issue.",
+    "title": "Creator",
+    "examples": [
+     "octocat"
+    ]
+   },
+   "assignee": {
+    "type": "string",
+    "description": "Filter issues by assignee's username. Use 'none' for issues with no assignee, or '*' for issues assigned to any user.",
+    "title": "Assignee",
+    "examples": [
+     "codertocat",
+     "none",
+     "*"
+    ]
+   },
+   "per_page": {
+    "type": "integer",
+    "description": "Number of results per page (max 100). Default is 30, which matches GitHub's API default. Refer to GitHub's REST API documentation for pagination details.",
+    "title": "Per Page",
+    "default": 30,
+    "examples": [
+     "30",
+     "100"
+    ]
+   },
+   "direction": {
+    "type": "string",
+    "description": "The direction of the sort.",
+    "title": "Direction",
+    "default": "desc",
+    "enum": [
+     "asc",
+     "desc"
+    ],
+    "examples": [
+     "asc",
+     "desc"
+    ]
+   },
+   "mentioned": {
+    "type": "string",
+    "description": "Filter issues by a user mentioned in the issue's description or comments. Provide the username.",
+    "title": "Mentioned",
+    "examples": [
+     "octodocs",
+     "hubot"
+    ]
+   },
+   "milestone": {
+    "type": "string",
+    "description": "Filter issues by milestone. Provide the milestone `number` as a string, '*' for issues with any milestone, or 'none' for issues without a milestone.",
+    "title": "Milestone",
+    "examples": [
+     "1",
+     "*",
+     "none"
+    ]
+   }
+  },
+  "required": [
+   "owner",
+   "repo"
+  ],
+  "title": "ListRepositoryIssuesRequest",
+  "description": "Request parameters for listing issues from a GitHub repository.\n\nIMPORTANT: GitHub repositories are identified by BOTH 'owner' AND 'repo'.\nFor example, to list issues from 'https://github.com/octocat/Hello-World':\n- owner = 'octocat' (the account/organization name)\n- repo = 'Hello-World' (the repository name)\n\nYou MUST provide both 'owner' and 'repo' - providing only 'repo' will fail."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/ListRepositoryIssuesResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "ListRepositoryIssuesResponseWrapper",
+  "$defs": {
+   "User": {
+    "type": "object",
+    "description": "GitHub user object.",
+    "title": "User",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the user.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the user.",
+      "title": "Url"
+     },
+     "type": {
+      "type": "string",
+      "description": "Type of account (User, Organization, Bot, etc.).",
+      "title": "Type"
+     },
+     "login": {
+      "type": "string",
+      "description": "Username of the user.",
+      "title": "Login"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Global node ID for the user.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the user's profile.",
+      "title": "Html Url"
+     },
+     "gists_url": {
+      "type": "string",
+      "description": "API URL template for the user's gists.",
+      "title": "Gists Url"
+     },
+     "repos_url": {
+      "type": "string",
+      "description": "API URL for the user's repositories.",
+      "title": "Repos Url"
+     },
+     "avatar_url": {
+      "type": "string",
+      "description": "URL to the user's avatar image.",
+      "title": "Avatar Url"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL template for the user's events.",
+      "title": "Events Url"
+     },
+     "site_admin": {
+      "type": "boolean",
+      "description": "Whether the user is a GitHub site administrator.",
+      "title": "Site Admin"
+     },
+     "gravatar_id": {
+      "type": "string",
+      "description": "Gravatar identifier.",
+      "title": "Gravatar Id"
+     },
+     "starred_url": {
+      "type": "string",
+      "description": "API URL template for repositories starred by the user.",
+      "title": "Starred Url"
+     },
+     "followers_url": {
+      "type": "string",
+      "description": "API URL for the user's followers.",
+      "title": "Followers Url"
+     },
+     "following_url": {
+      "type": "string",
+      "description": "API URL template for who the user is following.",
+      "title": "Following Url"
+     },
+     "organizations_url": {
+      "type": "string",
+      "description": "API URL for the user's organizations.",
+      "title": "Organizations Url"
+     },
+     "subscriptions_url": {
+      "type": "string",
+      "description": "API URL for the user's subscriptions.",
+      "title": "Subscriptions Url"
+     },
+     "received_events_url": {
+      "type": "string",
+      "description": "API URL for events received by the user.",
+      "title": "Received Events Url"
+     }
+    },
+    "required": [
+     "login",
+     "id",
+     "node_id",
+     "avatar_url",
+     "gravatar_id",
+     "url",
+     "html_url",
+     "followers_url",
+     "following_url",
+     "gists_url",
+     "starred_url",
+     "subscriptions_url",
+     "organizations_url",
+     "repos_url",
+     "events_url",
+     "received_events_url",
+     "type",
+     "site_admin"
+    ]
+   },
+   "Issue": {
+    "type": "object",
+    "description": "GitHub issue object.",
+    "title": "Issue",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the issue.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for this issue.",
+      "title": "Url"
+     },
+     "body": {
+      "type": "string",
+      "description": "Body text content of the issue (markdown format).",
+      "title": "Body"
+     },
+     "user": {
+      "description": "User who created the issue.",
+      "title": "User",
+      "$ref": "#/$defs/User"
+     },
+     "state": {
+      "type": "string",
+      "description": "Current state of the issue (open or closed).",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "Title of the issue.",
+      "title": "Title"
+     },
+     "labels": {
+      "type": "array",
+      "description": "Array of labels applied to the issue.",
+      "title": "Labels",
+      "items": {
+       "$ref": "#/$defs/Label"
+      }
+     },
+     "locked": {
+      "type": "boolean",
+      "description": "Whether the issue conversation is locked.",
+      "title": "Locked"
+     },
+     "number": {
+      "type": "integer",
+      "description": "Issue number within the repository.",
+      "title": "Number"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Global node ID for GraphQL queries.",
+      "title": "Node Id"
+     },
+     "assignee": {
+      "description": "User assigned to the issue (null if unassigned).",
+      "title": "Assignee",
+      "$ref": "#/$defs/User"
+     },
+     "comments": {
+      "type": "integer",
+      "description": "Number of comments on the issue.",
+      "title": "Comments"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for viewing the issue.",
+      "title": "Html Url"
+     },
+     "assignees": {
+      "type": "array",
+      "description": "Array of users assigned to the issue.",
+      "title": "Assignees",
+      "items": {
+       "$ref": "#/$defs/User"
+      }
+     },
+     "closed_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp when the issue was closed (null if open).",
+      "title": "Closed At"
+     },
+     "closed_by": {
+      "description": "User who closed the issue (null if open or closed by other means).",
+      "title": "Closed By",
+      "$ref": "#/$defs/User"
+     },
+     "milestone": {
+      "description": "Milestone associated with the issue (null if none).",
+      "title": "Milestone",
+      "$ref": "#/$defs/Milestone"
+     },
+     "reactions": {
+      "description": "Reactions to the issue.",
+      "title": "Reactions",
+      "$ref": "#/$defs/Reactions"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of issue creation.",
+      "title": "Created At"
+     },
+     "events_url": {
+      "type": "string",
+      "description": "API URL for the issue's events.",
+      "title": "Events Url"
+     },
+     "labels_url": {
+      "type": "string",
+      "description": "API URL template for the issue's labels.",
+      "title": "Labels Url"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of last issue update.",
+      "title": "Updated At"
+     },
+     "comments_url": {
+      "type": "string",
+      "description": "API URL for the issue's comments.",
+      "title": "Comments Url"
+     },
+     "pull_request": {
+      "description": "Present if this issue is a pull request. Contains URLs for the pull request.",
+      "title": "Pull Request",
+      "$ref": "#/$defs/PullRequest"
+     },
+     "state_reason": {
+      "type": "string",
+      "description": "Reason for the current state (completed, not_planned, reopened, or null).",
+      "title": "State Reason"
+     },
+     "repository_url": {
+      "type": "string",
+      "description": "API URL for the repository containing this issue.",
+      "title": "Repository Url"
+     },
+     "active_lock_reason": {
+      "type": "string",
+      "description": "Reason for locking the conversation (off-topic, too heated, resolved, spam, or null).",
+      "title": "Active Lock Reason"
+     },
+     "author_association": {
+      "type": "string",
+      "description": "Association between the issue author and the repository (COLLABORATOR, CONTRIBUTOR, FIRST_TIMER, FIRST_TIME_CONTRIBUTOR, MANNEQUIN, MEMBER, NONE, OWNER).",
+      "title": "Author Association"
+     },
+     "performed_via_github_app": {
+      "description": "GitHub App that performed the action (null if performed by a user).",
+      "title": "Performed Via Github App",
+      "$ref": "#/$defs/GitHubApp"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "url",
+     "repository_url",
+     "labels_url",
+     "comments_url",
+     "events_url",
+     "html_url",
+     "number",
+     "state",
+     "title",
+     "user",
+     "labels",
+     "assignees",
+     "locked",
+     "comments",
+     "created_at",
+     "updated_at",
+     "author_association"
+    ]
+   },
+   "Label": {
+    "type": "object",
+    "description": "GitHub label object.",
+    "title": "Label",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the label.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the label.",
+      "title": "Url"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the label.",
+      "title": "Name"
+     },
+     "color": {
+      "type": "string",
+      "description": "Hex color code for the label (without # prefix).",
+      "title": "Color"
+     },
+     "default": {
+      "type": "boolean",
+      "description": "Whether this is a default GitHub label.",
+      "title": "Default"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Global node ID for the label.",
+      "title": "Node Id"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the label.",
+      "title": "Description"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "url",
+     "name",
+     "color",
+     "default"
+    ]
+   },
+   "GitHubApp": {
+    "type": "object",
+    "description": "GitHub App object.",
+    "title": "GitHubApp",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the GitHub App.",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Display name of the GitHub App.",
+      "title": "Name"
+     },
+     "slug": {
+      "type": "string",
+      "description": "URL-friendly name of the app.",
+      "title": "Slug"
+     },
+     "owner": {
+      "description": "Owner of the GitHub App.",
+      "title": "Owner",
+      "$ref": "#/$defs/User"
+     },
+     "events": {
+      "type": "array",
+      "description": "Array of webhook event types the app subscribes to.",
+      "title": "Events",
+      "items": {
+       "type": "string"
+      }
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Global node ID for the GitHub App.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the app.",
+      "title": "Html Url"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of app creation.",
+      "title": "Created At"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of last app update.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the GitHub App.",
+      "title": "Description"
+     },
+     "permissions": {
+      "type": "object",
+      "description": "Permissions granted to the app (e.g., metadata: read, contents: write).",
+      "title": "Permissions",
+      "additionalProperties": true
+     },
+     "external_url": {
+      "type": "string",
+      "description": "External website URL for the app.",
+      "title": "External Url"
+     }
+    },
+    "required": [
+     "id",
+     "node_id",
+     "name",
+     "html_url",
+     "created_at",
+     "updated_at",
+     "owner"
+    ]
+   },
+   "Milestone": {
+    "type": "object",
+    "description": "GitHub milestone object.",
+    "title": "Milestone",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Unique identifier for the milestone.",
+      "title": "Id"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for the milestone.",
+      "title": "Url"
+     },
+     "state": {
+      "type": "string",
+      "description": "State of the milestone (open or closed).",
+      "title": "State"
+     },
+     "title": {
+      "type": "string",
+      "description": "Title of the milestone.",
+      "title": "Title"
+     },
+     "due_on": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of milestone due date (null if no due date).",
+      "title": "Due On"
+     },
+     "number": {
+      "type": "integer",
+      "description": "Milestone number within the repository.",
+      "title": "Number"
+     },
+     "creator": {
+      "description": "User who created the milestone.",
+      "title": "Creator",
+      "$ref": "#/$defs/User"
+     },
+     "node_id": {
+      "type": "string",
+      "description": "Global node ID for the milestone.",
+      "title": "Node Id"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the milestone.",
+      "title": "Html Url"
+     },
+     "closed_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp when milestone was closed (null if open).",
+      "title": "Closed At"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of milestone creation.",
+      "title": "Created At"
+     },
+     "labels_url": {
+      "type": "string",
+      "description": "API URL for labels associated with the milestone.",
+      "title": "Labels Url"
+     },
+     "updated_at": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of last milestone update.",
+      "title": "Updated At"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the milestone.",
+      "title": "Description"
+     },
+     "open_issues": {
+      "type": "integer",
+      "description": "Number of open issues in the milestone.",
+      "title": "Open Issues"
+     },
+     "closed_issues": {
+      "type": "integer",
+      "description": "Number of closed issues in the milestone.",
+      "title": "Closed Issues"
+     }
+    },
+    "required": [
+     "url",
+     "html_url",
+     "labels_url",
+     "id",
+     "node_id",
+     "number",
+     "state",
+     "title",
+     "creator",
+     "open_issues",
+     "closed_issues",
+     "created_at",
+     "updated_at"
+    ]
+   },
+   "Reactions": {
+    "type": "object",
+    "description": "Reactions to an issue.",
+    "title": "Reactions",
+    "properties": {
+     "+1": {
+      "type": "integer",
+      "description": "Count of thumbs up reactions.",
+      "title": "+1"
+     },
+     "-1": {
+      "type": "integer",
+      "description": "Count of thumbs down reactions.",
+      "title": " 1"
+     },
+     "url": {
+      "type": "string",
+      "description": "API URL for managing reactions on this issue.",
+      "title": "Url"
+     },
+     "eyes": {
+      "type": "integer",
+      "description": "Count of eyes reactions.",
+      "title": "Eyes"
+     },
+     "heart": {
+      "type": "integer",
+      "description": "Count of heart reactions.",
+      "title": "Heart"
+     },
+     "laugh": {
+      "type": "integer",
+      "description": "Count of laugh reactions.",
+      "title": "Laugh"
+     },
+     "hooray": {
+      "type": "integer",
+      "description": "Count of hooray/celebration reactions.",
+      "title": "Hooray"
+     },
+     "rocket": {
+      "type": "integer",
+      "description": "Count of rocket reactions.",
+      "title": "Rocket"
+     },
+     "confused": {
+      "type": "integer",
+      "description": "Count of confused reactions.",
+      "title": "Confused"
+     },
+     "total_count": {
+      "type": "integer",
+      "description": "Total count of all reactions combined.",
+      "title": "Total Count"
+     }
+    },
+    "required": [
+     "url",
+     "total_count",
+     "+1",
+     "-1",
+     "laugh",
+     "confused",
+     "heart",
+     "hooray",
+     "rocket",
+     "eyes"
+    ]
+   },
+   "PullRequest": {
+    "type": "object",
+    "description": "Pull request reference object.",
+    "title": "PullRequest",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "API URL for the pull request.",
+      "title": "Url"
+     },
+     "diff_url": {
+      "type": "string",
+      "description": "URL for the diff of the pull request.",
+      "title": "Diff Url"
+     },
+     "html_url": {
+      "type": "string",
+      "description": "GitHub web URL for the pull request.",
+      "title": "Html Url"
+     },
+     "patch_url": {
+      "type": "string",
+      "description": "URL for the patch file of the pull request.",
+      "title": "Patch Url"
+     }
+    },
+    "required": [
+     "url",
+     "html_url",
+     "diff_url",
+     "patch_url"
+    ]
+   },
+   "ListRepositoryIssuesResponse": {
+    "type": "object",
+    "description": "API response containing the list of repository issues from GitHub. Note: GitHub's REST API considers every pull request an issue, but not every issue is a pull request. Issues can be identified as pull requests by the presence of the pull_request key.",
+    "title": "ListRepositoryIssuesResponse",
+    "properties": {
+     "issues": {
+      "type": "array",
+      "description": "Array of issue objects from the repository.",
+      "title": "Issues",
+      "items": {
+       "$ref": "#/$defs/Issue"
+      }
+     }
+    },
+    "required": [
+     "issues"
+    ]
+   }
+  }
+ }
+}

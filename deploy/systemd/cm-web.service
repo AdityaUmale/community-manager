@@ -1,0 +1,23 @@
+[Unit]
+Description=Community manager web dashboard
+After=network-online.target cm-api.service
+
+[Service]
+Type=simple
+User=cm
+WorkingDirectory=/opt/cm/web
+EnvironmentFile=/opt/cm/.env
+Environment=NODE_ENV=production
+Environment=API_URL=http://127.0.0.1:4001
+ExecStart=/usr/bin/npx next start -p 4000 -H 127.0.0.1
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/cm
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,103 @@
+/* The landing hero figure, after the Graspnote (Recall) landing page. Every selector is
+   prefixed .iso- or .cm-, so this global sheet can't collide with the rest of the app. The
+   kit's own styles (ISO_CSS) are prepended by generate.mjs. */
+
+/* The figure's inks: the kit's neutral greys retuned to our warm neutrals, with one lit accent
+   in Cobalt. light-dark() follows the page's color scheme, so it switches with the theme. */
+.cm-hero-figure.iso {
+  --cm-ink: light-dark(#1d1c1a, #f2f0ec); --cm-muted: light-dark(#6f6b66, #a39e96);
+  --cm-accent: light-dark(#2f5fd0, #7fa2f5); --cm-accent-strong: light-dark(#2a55bd, #6f93ee); --cm-accent-press: light-dark(#244aa5, #5f85e6);
+  --cm-tint: light-dark(#edf2fd, rgb(127 162 245 / .14));
+  --cm-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --cm-glass: light-dark(#fdfcfa, #1a1918); --cm-bar: light-dark(#f5f3ef, #211f1e); --cm-surface: light-dark(#ffffff, #262423);
+  --cm-field: light-dark(#5e5a55, #bdb8b0); --cm-chip: light-dark(#f3f1ec, #2e2c2a); --cm-icon: light-dark(#edf2fd, #2e2c2a);
+  --cm-bezel: light-dark(#1d1c1a, #0c0c0b); --cm-rim: light-dark(#ffffff, rgb(255 255 255 / .2));
+  --cm-link: light-dark(#93abe9, #5675c4); --cm-glow: light-dark(#e3eafb, rgb(127 162 245 / .28));
+  --cm-step-ring: light-dark(#dcd8d0, rgb(127 162 245 / .3)); --cm-step-done: light-dark(#e3eafb, rgb(127 162 245 / .2));
+  --cm-done: light-dark(#1f8a4c, #4ade80); --cm-packet-glow: light-dark(rgb(47 95 208 / .5), rgb(127 162 245 / .55));
+  --cm-on-accent: light-dark(#ffffff, #10131c);
+  --anatomy-page: transparent; --anatomy-card: light-dark(#fdfcfa, #1c1c1b); --anatomy-text: light-dark(#57534e, #d4d0c9);
+  --anatomy-strong: light-dark(#1d1c1a, #f2f0ec); --anatomy-muted: light-dark(#8a857d, #a39e96);
+  --anatomy-paper: light-dark(#fdfcfa, #1c1c1b); --anatomy-face: light-dark(#ffffff, #232120); --anatomy-top: light-dark(#ffffff, #262423);
+  --anatomy-shade-0: light-dark(#dedad2, #121211); --anatomy-shade-1: light-dark(#e7e3dc, #161615);
+  --anatomy-shade-2: light-dark(#efece6, #1a1918); --anatomy-shade-3: light-dark(#f6f4f0, #1e1d1c);
+  --anatomy-lit-top: light-dark(#f3f6fe, #26304a); --anatomy-lit-shade: light-dark(#e2e9fb, #1f2740);
+  --anatomy-hi: light-dark(#2a2825, #ebe8e3); --anatomy-mid: light-dark(#8f8a82, #8a857d); --anatomy-lo: light-dark(#bdb8af, #4a4744);
+  --anatomy-faint: light-dark(#dcd8d0, #2e2c2a); --anatomy-lit: light-dark(#2f5fd0, #7fa2f5);
+  --anatomy-halo: light-dark(#8a8170, #000000); --anatomy-halo-opacity: .28; --anatomy-dot: light-dark(#3a3733, #d4d0c9);
+  --anatomy-mono: var(--font-geist-mono), ui-monospace, monospace;
+  color: var(--anatomy-text);
+}
+
+/* GitHub's mark is near-black; it follows the ink so it shows on dark tiles too. */
+.cm-hero-figure path[fill="#181717"] { fill: var(--cm-ink); }
+
+.cm-hero-figure { width: 100%; margin: 0; }
+.cm-hero-figure .iso-svg { margin: 0 auto; }
+
+
+.cm-hero-figure .iso-stage { position: relative; touch-action: pan-y; cursor: pointer; border-radius: 12px; }
+.cm-hero-figure .iso-stage:focus { outline: none; }
+.cm-hero-figure .iso-stage:focus-visible { outline: 2px solid var(--cm-accent); outline-offset: 4px; }
+.cm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Things drawn inside the figure. */
+.cm-well { fill: var(--anatomy-shade-1); }
+.cm-dark { fill: var(--anatomy-shade-0); }
+.cm-glass-back, .cm-glass { fill: var(--cm-glass); }
+.cm-screen-bar { fill: var(--cm-bar); }
+.cm-avatar { fill: var(--anatomy-lit); }
+.cm-screen-name { fill: var(--anatomy-hi); font-family: var(--cm-sans); font-weight: 600; }
+.cm-screen-sub { fill: var(--anatomy-mid); font-family: var(--cm-sans); }
+.cm-bubble-user { fill: var(--cm-bubble-user); }
+.cm-bubble-bot, .cm-react, .cm-composer, .cm-receipt { fill: var(--cm-surface); stroke: var(--anatomy-faint); stroke-width: .5px; vector-effect: non-scaling-stroke; }
+.cm-bubble-text { fill: var(--anatomy-hi); font-family: var(--cm-sans); font-weight: 500; }
+.cm-eye { fill: var(--anatomy-hi); }
+.cm-link { fill: none; stroke: var(--anatomy-lit); stroke-width: .7px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.cm-send { fill: var(--anatomy-lit); }
+.cm-avatar-mark, .cm-send-mark { fill: none; stroke: var(--cm-on-accent); stroke-width: 1.1px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.cm-dot { fill: var(--anatomy-mid); }
+.cm-card { fill: var(--cm-surface); stroke: var(--cm-step-ring); stroke-width: .7px; vector-effect: non-scaling-stroke; }
+.cm-card-tool { fill: var(--cm-bubble-user); }
+.cm-card-title { fill: var(--anatomy-hi); font-family: var(--cm-sans); font-weight: 600; }
+.cm-card-field { fill: var(--cm-field); font-family: var(--cm-sans); }
+.cm-chip { fill: var(--cm-chip); }
+.cm-chip-text { fill: var(--cm-field); font-family: var(--cm-sans); font-weight: 500; }
+.cm-approve { fill: var(--cm-accent-strong); transition: fill 200ms cubic-bezier(.23, 1, .32, 1); }
+.cm-approve-text { fill: var(--cm-on-accent); font-family: var(--cm-sans); font-weight: 600; }
+.cm-hero-figure [data-part="approve"][data-down] .cm-approve { fill: var(--cm-accent-press); }
+.cm-hero-figure [data-part="approve"][data-wait] .cm-approve { animation: cm-wait 1.4s cubic-bezier(.23, 1, .32, 1) infinite; }
+@keyframes cm-wait { 50% { fill: var(--cm-accent); } }
+.cm-quiet { fill: var(--cm-surface); stroke: var(--anatomy-faint); stroke-width: .6px; vector-effect: non-scaling-stroke; }
+.cm-quiet-text { fill: var(--cm-field); font-family: var(--cm-sans); font-weight: 500; }
+.cm-tap { fill: var(--cm-accent-strong); }
+.cm-engrave { fill: var(--anatomy-mid); font-family: var(--anatomy-mono); font-weight: 500; letter-spacing: .12em; }
+.cm-receipt-icon { fill: var(--cm-icon); }
+.cm-receipt-glyph { fill: none; stroke: var(--anatomy-lit); stroke-width: .7px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.cm-receipt-text { fill: var(--anatomy-hi); font-family: var(--cm-sans); font-weight: 500; }
+.cm-receipt-meta { fill: var(--cm-done); font-family: var(--cm-sans); font-weight: 600; }
+.cm-grid .iso-line { stroke-width: .5px; }
+.cm-link-line { fill: none; stroke: var(--cm-link); stroke-width: 1.2px; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.cm-link-line[data-live] { stroke: var(--anatomy-lit); animation: cm-flow 900ms linear infinite; }
+@keyframes cm-flow { to { stroke-dashoffset: -20; } }
+.cm-tile-glow { fill: var(--cm-glow); stroke: var(--anatomy-lit); stroke-width: .8px; vector-effect: non-scaling-stroke; }
+.cm-bezel, .cm-camera { fill: var(--cm-bezel); }
+.cm-frame-hi { fill: none; stroke: var(--cm-rim); stroke-width: 1.2px; vector-effect: non-scaling-stroke; opacity: .9; }
+.cm-slot { fill: var(--anatomy-shade-0); }
+.cm-led { fill: var(--anatomy-lit); }
+.cm-packet { fill: var(--anatomy-lit); filter: drop-shadow(0 0 3px var(--cm-packet-glow)); }
+.cm-cord { stroke-width: 1.1px; }
+.cm-cord[data-live] { stroke: var(--anatomy-lit); }
+.cm-hero-figure .iso-solid > .iso-top, .cm-hero-figure .iso-solid > .iso-shade, .cm-hero-figure .iso-solid > .iso-edge { transition: fill .35s cubic-bezier(.23, 1, .32, 1), stroke .35s cubic-bezier(.23, 1, .32, 1); }
+
+/* Narrow screens: crop to the phone and its nearest tiles. */
+@media (max-width: 820px) {
+}
+@media (max-width: 520px) {
+  .cm-hero-figure .iso-stage { overflow: hidden; }
+  .cm-hero-figure .iso-svg { width: 150%; margin: -4% 0 -10% -25%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-link-line[data-live], .cm-hero-figure [data-part="approve"][data-wait] .cm-approve { animation: none; }
+  .cm-hero-figure .iso-solid > * { transition: none !important; }
+}

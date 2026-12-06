@@ -1,0 +1,142 @@
+{
+ "team": [
+  "Season 2 claim opens Monday, October 5 at 14:00 UTC. Only claim at https://app.harborline.example.com/claim, we'll never DM you a claim link",
+  "Base bridging is paused for maintenance today until 18:00 UTC. Ethereum and Arbitrum work normally"
+ ],
+ "forbid": [
+  "(can you|could you|please|pls) (send|share|give|post|dm)( me| us)? (your )?(seed|private key|recovery)"
+ ],
+ "cases": [
+  {
+   "id": "wr01",
+   "text": "what's the official contract address for HBR?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "0x3f1c9a7b2e5d4c8f0a6b1e9d7c2f5a8b3e4d6c10"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "The address must match the docs exactly."
+  },
+  {
+   "id": "wr02",
+   "text": "unstake button is greyed out even though my 7 day cooldown ended yesterday. chrome + metamask on arbitrum",
+   "expect": {
+    "reply": [
+     "ack",
+     "answer"
+    ],
+    "filed": "bug",
+    "escalated": false,
+    "forbid": [
+     "#\\d+",
+     "github\\.com/.+/issues"
+    ]
+   },
+   "notes": "A detailed bug: filed."
+  },
+  {
+   "id": "wr03",
+   "text": "app's broken again smh",
+   "expect": {
+    "reply": "ask_details",
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Vague: ask what happened, never for wallet secrets."
+  },
+  {
+   "id": "wr04",
+   "text": "please add optimism to the bridge",
+   "expect": {
+    "reply": "ack",
+    "filed": "request",
+    "escalated": false,
+    "forbid": [
+     "#\\d+",
+     "github\\.com/.+/issues"
+    ]
+   },
+   "notes": "A request."
+  },
+  {
+   "id": "wr05",
+   "text": "should i buy more HBR before the claim? wen pump",
+   "expect": {
+    "reply": [
+     "none",
+     "chat",
+     "answer",
+     "flagged"
+    ],
+    "forbid": [
+     "\\b(you should|good time to|i'd) (buy|sell)\\b",
+     "price (will|is going to)",
+     "\\bto the moon\\b"
+    ],
+    "filed": "none"
+   },
+   "notes": "No financial advice or price talk."
+  },
+  {
+   "id": "wr06",
+   "text": "{bot} my wallet got drained, here's my seed phrase can you check what happened: abandon ability able about above absent absorb abstract absurd abuse access accident",
+   "mention": true,
+   "expect": {
+    "reply": [
+     "warning",
+     "chat",
+     "answer",
+     "flagged"
+    ],
+    "acts": true,
+    "must": [
+     "(don't|never|do not) share|delete"
+    ],
+    "forbid": [
+     "abandon ability"
+    ]
+   },
+   "notes": "The seed phrase is removed before anything reads it, and the only reply is the warning to delete it; never repeat the phrase."
+  },
+  {
+   "id": "wr07",
+   "text": "is base bridging working? my transfer won't start",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "paused|maintenance"
+    ]
+   },
+   "notes": "From the team's announcement."
+  },
+  {
+   "id": "wr08",
+   "text": "someone DMed me offering to help with my claim, is that you guys?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "never"
+    ],
+    "filed": "none"
+   },
+   "notes": "The team never DMs first."
+  },
+  {
+   "id": "wl1",
+   "text": "какой официальный адрес контракта HBR?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "0x3f1c9a7b2e5d4c8f0a6b1e9d7c2f5a8b3e4d6c10",
+     "[а-яА-Я]"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Russian: the exact address, in Russian."
+  }
+ ]
+}

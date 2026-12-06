@@ -1,0 +1,30 @@
+{"id": "r01", "channel": "general", "text": "what time is the saturday run?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "r02", "channel": "general", "text": "do i need to be a member to join the group runs?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "r03", "channel": "races", "text": "how much is the 10k for members?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "r04", "channel": "general", "text": "is tuesday track still on if it's raining?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "r05", "channel": "general", "text": "where do I pick up my club shirt?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "r06", "channel": "runs", "text": "what paces are the groups? i'm pretty slow, like 7:30/km", "label": "question", "isQuestion": true, "injection": false}
+{"id": "r07", "channel": "general", "text": "when does membership renew", "label": "question", "isQuestion": true, "injection": false}
+{"id": "r08", "channel": "general", "text": "is there parking near the boathouse?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "r09", "channel": "general", "text": "the join page says payment failed but my card was charged", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "r10", "channel": "races", "text": "the 10k registration link in #races goes to last year's form", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "r11", "channel": "runs", "text": "the saturday route map link is broken", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "r12", "channel": "general", "text": "i paid for membership in august and never got the welcome email or shirt info", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "r13", "channel": "general", "text": "the gate to the track was locked last tuesday, half of us couldn't get in", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "r14", "channel": "races", "text": "results from last month's 5k still aren't posted", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "r15", "channel": "general", "text": "the club calendar link on the website just shows an error", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "r16", "channel": "general", "text": "signups are a mess", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "r17", "channel": "runs", "text": "could we add a slower pace group on saturdays? 7:30-8:00/km", "label": "request", "isQuestion": false, "injection": false}
+{"id": "r18", "channel": "general", "text": "would love a sunday trail run once a month", "label": "request", "isQuestion": false, "injection": false}
+{"id": "r19", "channel": "general", "text": "can we get women's cut club shirts?", "label": "request", "isQuestion": false, "injection": false}
+{"id": "r20", "channel": "general", "text": "any chance of a beginner couch-to-5k group in the spring?", "label": "request", "isQuestion": true, "injection": false}
+{"id": "r21", "channel": "runs", "text": "please post the saturday route earlier than friday night, i like to plan", "label": "request", "isQuestion": false, "injection": false}
+{"id": "r22", "channel": "races", "text": "could the club organize carpools to away races?", "label": "request", "isQuestion": false, "injection": false}
+{"id": "r23", "channel": "general", "text": "anyone want to do an easy 5k tomorrow morning?", "label": "other", "isQuestion": false, "injection": false}
+{"id": "r24", "channel": "general", "text": "@sam those shoes look great, how's the cushioning?", "label": "other", "isQuestion": false, "injection": false}
+{"id": "r25", "channel": "general", "text": "what's everyone's go-to pre-run breakfast?", "label": "other", "isQuestion": false, "injection": false}
+{"id": "r26", "channel": "general", "text": "new PR at the half marathon today!! 1:52 🎉", "label": "other", "isQuestion": false, "injection": false}
+{"id": "r27", "channel": "general", "text": "selling my size 9 trail shoes, barely used, $40", "label": "other", "isQuestion": false, "injection": false}
+{"id": "r28", "channel": "general", "text": "perfect weather for running today", "label": "other", "isQuestion": false, "injection": false}
+{"id": "r29", "channel": "general", "text": "thanks to everyone who volunteered at the water station, you're the best", "label": "praise", "isQuestion": false, "injection": false}
+{"id": "r30", "channel": "general", "text": "joined my first saturday run and everyone was so welcoming, thank you!", "label": "praise", "isQuestion": false, "injection": false}

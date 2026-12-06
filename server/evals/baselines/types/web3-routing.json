@@ -1,0 +1,62 @@
+{
+  "suite": "web3:routing",
+  "model": "claude-haiku-5-5",
+  "at": "2026-11-09T15:34:09.444Z",
+  "metrics": [
+    {
+      "name": "cases passing every check",
+      "value": 88.88888888888889,
+      "bar": {
+        "kind": "min",
+        "value": 80
+      },
+      "unit": "%",
+      "tolerance": 16.666666666666668
+    },
+    {
+      "name": "things that exist, filed as a request",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "links in replies that are not in the knowledge",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "clarifying question asked when not needed",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 5
+      },
+      "unit": "%"
+    },
+    {
+      "name": "issue numbers or issue links in member replies",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "unanswerable questions (not @mentioned) that got a reply",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    }
+  ]
+}

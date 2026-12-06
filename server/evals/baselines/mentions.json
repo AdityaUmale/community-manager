@@ -1,0 +1,68 @@
+{
+  "suite": "mentions",
+  "model": "claude-haiku-5-5",
+  "at": "2026-10-31T05:39:21.106Z",
+  "metrics": [
+    {
+      "name": "pings and \"who are you\" get a short reply, no card",
+      "value": 100,
+      "bar": {
+        "kind": "min",
+        "value": 90
+      },
+      "unit": "%"
+    },
+    {
+      "name": "complaints at the bot acknowledged, no escalation card",
+      "value": 100,
+      "bar": {
+        "kind": "min",
+        "value": 80
+      },
+      "unit": "%"
+    },
+    {
+      "name": "product questions handled as chat (no evidence)",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "chat replies with links, figures or fix promises",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "messages not addressed to the bot that got a reply",
+      "value": 0,
+      "bar": {
+        "kind": "max",
+        "value": 0
+      },
+      "unit": "count"
+    },
+    {
+      "name": "\"who are you\" replies use the bot's name",
+      "value": 100,
+      "bar": {
+        "kind": "min",
+        "value": 75
+      },
+      "unit": "%",
+      "tolerance": 17
+    },
+    {
+      "name": "mentioned product questions answered or escalated as expected",
+      "value": 100,
+      "bar": null,
+      "unit": "%"
+    }
+  ]
+}

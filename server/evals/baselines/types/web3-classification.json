@@ -1,0 +1,33 @@
+{
+  "suite": "web3:classification",
+  "model": "claude-haiku-5-5",
+  "at": "2026-11-09T15:34:09.443Z",
+  "metrics": [
+    {
+      "name": "accuracy (5 classes)",
+      "value": 100,
+      "bar": {
+        "kind": "min",
+        "value": 90
+      },
+      "unit": "%",
+      "tolerance": 5
+    },
+    {
+      "name": "bug + request recall",
+      "value": 100,
+      "bar": {
+        "kind": "min",
+        "value": 90
+      },
+      "unit": "%",
+      "tolerance": 10.714285714285714
+    },
+    {
+      "name": "isQuestion recall",
+      "value": 100,
+      "bar": null,
+      "unit": "%"
+    }
+  ]
+}

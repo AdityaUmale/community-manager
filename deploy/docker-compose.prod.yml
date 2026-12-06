@@ -1,0 +1,56 @@
+# Production data services. The app (api, bot, worker, web) runs on the host
+# under systemd, as Graspnote does, so a deploy is `git pull && npm ci && build && restart`.
+#
+# Both data directories live on the LUKS-encrypted volume mounted at /mnt/cmdata
+# (docs/self-hosting.md, "Encrypted data volume"). `create_host_path: false` makes a
+# missing volume an error instead of an empty database on the root disk. Logs go to
+# the journal, which is on that volume too.
+name: cm
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: cm-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: cm
+    command: ["postgres", "-c", "shared_buffers=1GB", "-c", "effective_cache_size=3GB", "-c", "work_mem=16MB", "-c", "max_connections=100", "-c", "random_page_cost=1.1"]
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - type: bind
+        source: /mnt/cmdata/postgres
+        target: /var/lib/postgresql/data
+        bind:
+          create_host_path: false
+    logging:
+      driver: journald
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cm -d cm"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    container_name: cm-redis
+    restart: unless-stopped
+    # noeviction: BullMQ jobs are real work; an evicted job is a lost job. appendonly keeps the queue across restarts.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "400mb", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - type: bind
+        source: /mnt/cmdata/redis
+        target: /data
+        bind:
+          create_host_path: false
+    logging:
+      driver: journald
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 12

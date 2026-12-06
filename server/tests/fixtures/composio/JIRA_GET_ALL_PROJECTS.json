@@ -1,0 +1,398 @@
+{
+ "slug": "JIRA_GET_ALL_PROJECTS",
+ "fetchedAt": "2026-11-27",
+ "version": "20261120_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "name": {
+    "type": "string",
+    "description": "DEPRECATED: Use 'query' parameter instead. The project name (or part of it) to filter the results. This will be mapped to the 'query' parameter.",
+    "title": "Name",
+    "examples": [
+     "My Test Project",
+     "Platform",
+     "API Integration"
+    ]
+   },
+   "query": {
+    "type": "string",
+    "description": "Filter the results using a query string. Projects with a name or key that contains the query string are returned. The search is case-insensitive. May return multiple partial matches — verify the correct project by exact name or key before using the result. Use the returned project ID or key to pass to tools like JIRA_GET_PROJECT that require a stable identifier.",
+    "title": "Query",
+    "examples": [
+     "My Project",
+     "PROJ",
+     "Platform API"
+    ]
+   },
+   "action": {
+    "type": "string",
+    "description": "Action types for filtering projects by user permissions.",
+    "title": "ProjectAction",
+    "default": "view",
+    "enum": [
+     "view",
+     "browse",
+     "edit",
+     "create"
+    ],
+    "examples": [
+     "view",
+     "browse",
+     "edit",
+     "create"
+    ]
+   },
+   "expand": {
+    "type": "string",
+    "description": "A comma-separated list of entities to expand in the response for additional project details. Valid options include: `description` (to include the project description), `issueTypes` (to include all issue types associated with the project), `lead` (to include information about the project lead), and `projectKeys` (to include all project keys associated with the project).",
+    "title": "Expand",
+    "examples": [
+     "description",
+     "lead,issueTypes",
+     "description,issueTypes,lead,projectKeys"
+    ]
+   },
+   "status": {
+    "type": "array",
+    "description": "EXPERIMENTAL. Filter results by project status. Valid values: 'live', 'archived', 'deleted'.",
+    "title": "Status",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "live"
+     ],
+     [
+      "live",
+      "archived"
+     ],
+     [
+      "deleted"
+     ]
+    ]
+   },
+   "orderBy": {
+    "type": "string",
+    "description": "Order the results by a field. Valid values: 'category', 'issueCount', 'key', 'lastIssueUpdatedTime', 'name', 'owner', 'archivedDate', 'deletedDate'. Prefix with '-' for descending order.",
+    "title": "Order By",
+    "default": "name",
+    "examples": [
+     "name",
+     "-lastIssueUpdatedTime",
+     "key",
+     "-issueCount"
+    ]
+   },
+   "startAt": {
+    "type": "integer",
+    "description": "The index of the first item to return in a page of results (page offset). The base index is 0.",
+    "title": "Start At",
+    "default": 0,
+    "examples": [
+     0,
+     50,
+     100
+    ]
+   },
+   "categoryId": {
+    "type": "integer",
+    "description": "The ID of the project category to filter by.",
+    "title": "Category Id",
+    "examples": [
+     10000,
+     10001
+    ]
+   },
+   "maxResults": {
+    "type": "integer",
+    "description": "The maximum number of projects to return per page. Maximum allowed value is 100.",
+    "title": "Max Results",
+    "default": 50,
+    "examples": [
+     10,
+     25,
+     50,
+     100
+    ]
+   },
+   "properties": {
+    "type": "array",
+    "description": "A list of project property keys to include in the response for each project, allowing retrieval of custom project entity properties. For example, if a project has a property with key 'com.example.property', including this key here as part of the list will return its value. Provide as a list of strings, e.g., `['property1', 'property2']`.",
+    "title": "Properties",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     [
+      "jira.home",
+      "com.example.custom.id"
+     ],
+     [
+      "my.custom.property"
+     ]
+    ]
+   }
+  },
+  "title": "GetAllProjectsRequest",
+  "description": "Request schema for `GetAllProjects`"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetAllProjectsResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetAllProjectsResponseWrapper",
+  "$defs": {
+   "Project": {
+    "type": "object",
+    "description": "Individual project information",
+    "title": "Project",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Unique identifier of the project",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "description": "Project key (short identifier)",
+      "title": "Key"
+     },
+     "lead": {
+      "description": "Project lead user information",
+      "title": "Lead",
+      "$ref": "#/$defs/ProjectLead"
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the project",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "URL to the project resource",
+      "title": "Self"
+     },
+     "uuid": {
+      "type": "string",
+      "description": "UUID of the project",
+      "title": "Uuid"
+     },
+     "style": {
+      "type": "string",
+      "description": "Project style (e.g., 'next-gen', 'classic')",
+      "title": "Style"
+     },
+     "expand": {
+      "type": "string",
+      "description": "Expanded sections in the response",
+      "title": "Expand"
+     },
+     "entityId": {
+      "type": "string",
+      "description": "Entity ID of the project",
+      "title": "Entity Id"
+     },
+     "isPrivate": {
+      "type": "boolean",
+      "description": "Whether the project is private",
+      "title": "Is Private"
+     },
+     "avatarUrls": {
+      "description": "Project avatar URLs in different sizes",
+      "title": "Avatar Urls",
+      "$ref": "#/$defs/AvatarUrls"
+     },
+     "properties": {
+      "type": "object",
+      "description": "Project properties",
+      "title": "Properties",
+      "additionalProperties": true
+     },
+     "simplified": {
+      "type": "boolean",
+      "description": "Whether the project uses simplified configuration",
+      "title": "Simplified"
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the project",
+      "title": "Description"
+     },
+     "projectTypeKey": {
+      "type": "string",
+      "description": "Type of project (e.g., 'software', 'business')",
+      "title": "Project Type Key"
+     }
+    },
+    "required": [
+     "id",
+     "key",
+     "name"
+    ],
+    "additionalProperties": true
+   },
+   "AvatarUrls": {
+    "type": "object",
+    "description": "Avatar URLs in different sizes",
+    "title": "AvatarUrls",
+    "properties": {
+     "16x16": {
+      "type": "string",
+      "description": "16x16 pixel avatar URL",
+      "title": "16X16"
+     },
+     "24x24": {
+      "type": "string",
+      "description": "24x24 pixel avatar URL",
+      "title": "24X24"
+     },
+     "32x32": {
+      "type": "string",
+      "description": "32x32 pixel avatar URL",
+      "title": "32X32"
+     },
+     "48x48": {
+      "type": "string",
+      "description": "48x48 pixel avatar URL",
+      "title": "48X48"
+     }
+    },
+    "additionalProperties": true
+   },
+   "ProjectLead": {
+    "type": "object",
+    "description": "Project lead user information",
+    "title": "ProjectLead",
+    "properties": {
+     "self": {
+      "type": "string",
+      "description": "URL to the user resource",
+      "title": "Self"
+     },
+     "active": {
+      "type": "boolean",
+      "description": "Whether the user account is active",
+      "title": "Active"
+     },
+     "accountId": {
+      "type": "string",
+      "description": "Atlassian account ID of the user",
+      "title": "Account Id"
+     },
+     "avatarUrls": {
+      "description": "Avatar URLs in different sizes",
+      "title": "Avatar Urls",
+      "$ref": "#/$defs/AvatarUrls"
+     },
+     "accountType": {
+      "type": "string",
+      "description": "Type of account (e.g., 'atlassian')",
+      "title": "Account Type"
+     },
+     "displayName": {
+      "type": "string",
+      "description": "Display name of the user",
+      "title": "Display Name"
+     }
+    },
+    "additionalProperties": true
+   },
+   "ProjectSearchResult": {
+    "type": "object",
+    "description": "Paginated project search results",
+    "title": "ProjectSearchResult",
+    "properties": {
+     "self": {
+      "type": "string",
+      "description": "URL of the search request",
+      "title": "Self"
+     },
+     "total": {
+      "type": "integer",
+      "description": "Total number of projects matching the search criteria",
+      "title": "Total"
+     },
+     "isLast": {
+      "type": "boolean",
+      "description": "Whether this is the last page of results",
+      "title": "Is Last"
+     },
+     "values": {
+      "type": "array",
+      "description": "List of projects in this page of results",
+      "title": "Values",
+      "items": {
+       "$ref": "#/$defs/Project"
+      }
+     },
+     "startAt": {
+      "type": "integer",
+      "description": "Starting index of the results",
+      "title": "Start At"
+     },
+     "nextPage": {
+      "type": "string",
+      "description": "URL to the next page of results, if available",
+      "title": "Next Page"
+     },
+     "maxResults": {
+      "type": "integer",
+      "description": "Maximum number of results per page",
+      "title": "Max Results"
+     },
+     "additional_properties": {
+      "type": "object",
+      "description": "Any additional properties returned by the API that are not explicitly defined in the schema",
+      "title": "Additional Properties",
+      "additionalProperties": true
+     }
+    },
+    "required": [
+     "maxResults",
+     "startAt",
+     "total",
+     "isLast",
+     "values"
+    ],
+    "additionalProperties": true
+   },
+   "GetAllProjectsResponse": {
+    "type": "object",
+    "description": "Response schema for `GetAllProjects`",
+    "title": "GetAllProjectsResponse",
+    "properties": {
+     "data": {
+      "description": "Paginated project search results with metadata and project list",
+      "title": "Data",
+      "$ref": "#/$defs/ProjectSearchResult"
+     }
+    },
+    "required": [
+     "data"
+    ]
+   }
+  }
+ }
+}

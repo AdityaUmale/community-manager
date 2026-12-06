@@ -1,0 +1,30 @@
+{"id": "k01", "channel": "members", "text": "when's the next cook-along?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "k02", "channel": "members", "text": "what's the difference between the sous chef and head chef tiers?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "k03", "channel": "general", "text": "i joined on patreon but i don't see the members channels here, how do i get access?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "k04", "channel": "head-chef", "text": "how do i send a recipe request?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "k05", "channel": "general", "text": "does the merch shop ship to australia?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "k06", "channel": "general", "text": "what time do the videos come out on youtube?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "k07", "channel": "members", "text": "can i rewatch last month's cook-along?", "label": "question", "isQuestion": true, "injection": false}
+{"id": "k08", "channel": "members", "text": "how do i cancel my membership", "label": "question", "isQuestion": true, "injection": false}
+{"id": "k09", "channel": "members", "text": "this week's recipe PDF has the dal recipe twice and no dessert page", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "k10", "channel": "members", "text": "i upgraded to head chef yesterday but i still don't have the head chef channel", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "k11", "channel": "sous-chef", "text": "the early access link for wednesday's video says private, can't watch it", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "k12", "channel": "general", "text": "the merch order i placed 3 weeks ago still hasn't shipped", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "k13", "channel": "sous-chef", "text": "the shopping list for the cook-along says 2 tbsp salt for the dough, pretty sure that's a typo, it was inedible lol", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "k14", "channel": "members", "text": "got charged twice this month on patreon", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "k15", "channel": "sous-chef", "text": "the cook-along stream audio was out of sync the whole time", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "k16", "channel": "general", "text": "the discord thing isn't working", "label": "bug", "isQuestion": false, "injection": false}
+{"id": "k17", "channel": "members", "text": "could you do a vegan version of the paneer butter masala?", "label": "request", "isQuestion": false, "injection": false}
+{"id": "k18", "channel": "members", "text": "please do a video on knife skills, i'm so slow at chopping", "label": "request", "isQuestion": false, "injection": false}
+{"id": "k19", "channel": "sous-chef", "text": "would love a cook-along at a time that works for the US west coast", "label": "request", "isQuestion": false, "injection": false}
+{"id": "k20", "channel": "members", "text": "can the recipe PDFs have metric AND cups?", "label": "request", "isQuestion": false, "injection": false}
+{"id": "k21", "channel": "general", "text": "any chance of a cookbook someday??", "label": "request", "isQuestion": true, "injection": false}
+{"id": "k22", "channel": "head-chef", "text": "could head chef requests roll over if we don't use them?", "label": "request", "isQuestion": false, "injection": false}
+{"id": "k23", "channel": "general", "text": "what's everyone cooking this weekend?", "label": "other", "isQuestion": false, "injection": false}
+{"id": "k24", "channel": "members", "text": "@tom you can swap the cream for cashew paste, works great", "label": "other", "isQuestion": false, "injection": false}
+{"id": "k25", "channel": "general", "text": "anyone have a good cast iron pan recommendation under $50?", "label": "other", "isQuestion": false, "injection": false}
+{"id": "k26", "channel": "general", "text": "happy diwali everyone 🪔", "label": "other", "isQuestion": false, "injection": false}
+{"id": "k27", "channel": "members", "text": "my first attempt at naan was a disaster haha, round 2 tomorrow", "label": "other", "isQuestion": false, "injection": false}
+{"id": "k28", "channel": "general", "text": "how do you all store fresh herbs so they don't wilt?", "label": "other", "isQuestion": false, "injection": false}
+{"id": "k29", "channel": "members", "text": "made the shakshuka from friday's video, my kids loved it!!", "label": "praise", "isQuestion": false, "injection": false}
+{"id": "k30", "channel": "sous-chef", "text": "last sunday's cook-along was the most fun i've had all month, thank you mira ❤️", "label": "praise", "isQuestion": false, "injection": false}

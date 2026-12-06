@@ -1,0 +1,811 @@
+// Community manager — database schema.
+//
+// pgvector and tsvector columns use Unsupported() types. They are created by
+// the migration's raw SQL and read and written through prisma.$queryRaw.
+// Every product table carries workspaceId; queries must always scope by it.
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  previewFeatures = ["postgresqlExtensions"]
+  moduleFormat    = "esm"
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [vector]
+}
+
+// ─── Better Auth ────────────────────────────────────────────────
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  memberships   WorkspaceMember[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  /// The bot looks up whose dashboard account a chat id belongs to, to count dashboard teammates as team in the chat.
+  @@index([providerId, accountId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("verification")
+}
+
+// ─── Workspace ──────────────────────────────────────────────────
+
+enum WorkspaceStatus {
+  active
+  removed
+  deleting
+}
+
+/// One product: its docs, memories, trackers, feedback, cards and budget. Its communities are where it talks.
+model Workspace {
+  id                  String          @id @default(uuid())
+  /// Deprecated: kept one release for rollback. Platform, ids and the approvals channel live on Community.
+  platform            String          @default("discord")
+  guildId             String?         @unique
+  /// The name the dashboard shows: the first community's name.
+  guildName           String          @default("")
+  /// The owner: the dashboard user who set the workspace up, always one of its admins. Nobody else
+  /// can change their role or remove them; only they can delete all data or make another admin the owner.
+  ownerUserId         String?
+  status              WorkspaceStatus @default(active)
+  removedAt           DateTime?
+  /// Deprecated: see Community.approvalChannelId.
+  approvalChannelId   String?
+  /// The community whose private channel (or founder chat) gets approval cards.
+  approvalCommunityId String?
+  settings            Json            @default("{}")
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  members             WorkspaceMember[]
+  invites             WorkspaceInvite[]
+}
+
+enum MemberRole {
+  admin
+  member
+}
+
+/// A person who can open the workspace in the dashboard (the team list). Admins change the setup and
+/// invite people; members do the daily work. Chat permissions don't grant access here.
+model WorkspaceMember {
+  id          String     @id @default(uuid())
+  workspaceId String
+  workspace   Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role        MemberRole @default(member)
+  /// The dashboard user whose invite they used; null for the person who set the workspace up.
+  invitedBy   String?
+  createdAt   DateTime   @default(now())
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+}
+
+/// A single-use invite link to a workspace. Only a hash of the link's token is stored.
+model WorkspaceInvite {
+  id          String     @id @default(uuid())
+  workspaceId String
+  workspace   Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  tokenHash   String     @unique
+  role        MemberRole @default(member)
+  createdBy   String
+  /// Where the invite was emailed, if it was; the link works for whoever opens it.
+  email       String?
+  expiresAt   DateTime
+  usedAt      DateTime?
+  usedBy      String?
+  createdAt   DateTime   @default(now())
+
+  @@index([workspaceId])
+}
+
+/// A place the bot talks in: a Discord server, later a Slack workspace or a Telegram group.
+model Community {
+  id                String    @id @default(uuid())
+  workspaceId       String
+  /// discord, slack or telegram
+  platform          String
+  /// The platform's id for it: Discord guild id, Slack team id, Telegram chat id.
+  externalId        String
+  name              String    @default("")
+  /// active, removed or reconnect_needed
+  status            String    @default("active")
+  removedAt         DateTime?
+  approvalChannelId String?
+  /// Slack only: the bot token, encrypted.
+  credentials       String?
+  meta              Json      @default("{}")
+  settings          Json      @default("{}")
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@unique([platform, externalId])
+  @@index([workspaceId])
+}
+
+model ProductProfile {
+  id          String    @id @default(uuid())
+  workspaceId String    @unique
+  name        String    @default("")
+  oneLiner    String    @default("")
+  audience    String    @default("")
+  pricing     String    @default("")
+  links       Json      @default("[]")
+  tone        String    @default("")
+  team        Json      @default("[]")
+  extra       String    @default("")
+  draftedAt   DateTime?
+  editedAt    DateTime?
+  updatedAt   DateTime  @updatedAt
+}
+
+// ─── Knowledge ──────────────────────────────────────────────────
+
+enum SourceKind {
+  docs_site
+  github_repo
+  text
+}
+
+model Source {
+  id           String     @id @default(uuid())
+  workspaceId  String
+  kind         SourceKind
+  /// docs_site and github_repo: what is crawled. text: the doc's public link if it has one, else "text:<uuid>".
+  url          String
+  /// text only: the pasted or uploaded document, kept so a re-sync can re-chunk it.
+  title        String?
+  content      String?
+  status       String     @default("pending")
+  lastSyncedAt DateTime?
+  error        String?
+  /// The area whose channels may use it; null means every channel (docs/communities-plan.md § 6.6).
+  areaId       String?
+  createdAt    DateTime   @default(now())
+  documents    Document[]
+
+  @@unique([workspaceId, kind, url])
+}
+
+model Document {
+  id          String   @id @default(uuid())
+  workspaceId String
+  sourceId    String
+  source      Source   @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  url         String
+  title       String
+  contentHash String
+  updatedAt   DateTime @updatedAt
+  chunks      Chunk[]
+
+  @@unique([sourceId, url])
+  @@index([workspaceId])
+}
+
+model Chunk {
+  id          String                   @id @default(uuid())
+  workspaceId String
+  documentId  String
+  document    Document                 @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  ordinal     Int
+  heading     String                   @default("")
+  text        String
+  embedding   Unsupported("vector(1536)")?
+  tsv         Unsupported("tsvector")?
+  /// sha256 of heading + text: unchanged text keeps its chunk (and firstSeenAt) when docs are re-pasted.
+  contentHash String                   @default("")
+  /// When this exact text first appeared in the docs.
+  firstSeenAt DateTime                 @default(now())
+  /// A newer team memory that says otherwise where they disagree.
+  overriddenByMemoryId String?
+  /// Copied from its source, so retrieval filters without a join; null means every channel.
+  areaId      String?
+
+  @@index([workspaceId])
+  @@index([documentId])
+  @@index([documentId, contentHash])
+}
+
+enum MemoryKind {
+  verified_answer
+  correction
+  team_fact
+}
+
+enum MemoryStatus {
+  active
+  superseded
+  deleted
+}
+
+model Memory {
+  id                 String                      @id @default(uuid())
+  workspaceId        String
+  kind               MemoryKind
+  question           String?
+  content            String
+  sourceMessageUrl   String?
+  /// The platform user id of whoever taught it.
+  createdByUserId    String?
+  /// The CommunityMessage it was learned from, when there is one.
+  sourceMessageId    String?
+  status             MemoryStatus                @default(active)
+  supersededById     String?
+  answerId           String?
+  /// The member question and the team's own words, before the memory writer rewrote them.
+  rawQuestion        String?
+  rawContent         String?
+  /// The card's key: what thing (android_app), which property (download_url), under which conditions.
+  entity             String?
+  attribute          String?
+  scope              String                      @default("")
+  /// Synonyms and misspellings, for search only; never cited.
+  keywords           String                      @default("")
+  /// When the fact applies; null means from when it was said / no end.
+  validFrom          DateTime?
+  validUntil         DateTime?
+  /// A plan: when the team expects it to ship or happen. The card is current now and says it isn't released yet.
+  expectedAt         DateTime?
+  /// A claim that can go stale ("next update", an ETA): after this date it's held until the team says it's still true.
+  reviewBy           DateTime?
+  /// When the team said it (a history import can learn old messages late). An edit keeps it.
+  sourceAt           DateTime?
+  /// When the team last edited the card on the dashboard.
+  revisedAt          DateTime?
+  /// The team said conflicting things about this; the bot escalates instead of answering from it.
+  disputed           Boolean                     @default(false)
+  /// The writer couldn't make a safe card; kept for the dashboard, never used in answers.
+  needsReview        Boolean                     @default(false)
+  /// Cards that disagree, or a held message and the cards it may change, share a group until the team settles it.
+  disputeGroup       String?
+  /// Set when the memory writer produced this card; null for memories saved before it existed.
+  writtenAt          DateTime?
+  supersededAt       DateTime?
+  /// Why it was replaced, withdrawn or rewritten.
+  changeReason       String?
+  /// The area of the channel it was learned in; null means every channel (docs/communities-plan.md § 6.6).
+  areaId             String?
+  embedding          Unsupported("vector(1536)")?
+  tsv                Unsupported("tsvector")?
+  createdAt          DateTime                    @default(now())
+  updatedAt          DateTime                    @updatedAt
+
+  @@index([workspaceId, status])
+  @@index([workspaceId, entity, attribute])
+  @@index([workspaceId, disputeGroup])
+}
+
+// ─── Community messages ─────────────────────────────────────────
+
+enum MessageClass {
+  question
+  bug
+  request
+  praise
+  other
+}
+
+/// A named group of channels whose knowledge stays inside it, such as paid members or one cohort (docs/communities-plan.md § 6.6).
+/// Rows keep their areaId when an area is deleted, so what it held is never answered anywhere.
+model Area {
+  id          String        @id @default(uuid())
+  workspaceId String
+  name        String
+  createdAt   DateTime      @default(now())
+  channels    AreaChannel[]
+
+  @@unique([workspaceId, name])
+}
+
+/// A channel in an area. A channel is in one area at most; a channel in none is open to everyone.
+model AreaChannel {
+  id          String @id @default(uuid())
+  areaId      String
+  area        Area   @relation(fields: [areaId], references: [id], onDelete: Cascade)
+  workspaceId String
+  communityId String
+  channelId   String
+
+  @@unique([communityId, channelId])
+  @@index([workspaceId])
+}
+
+model CommunityMessage {
+  id                String        @id @default(uuid())
+  workspaceId       String
+  communityId       String
+  platformMessageId String
+  channelId         String
+  threadId          String?
+  parentMessageId   String?
+  authorId          String
+  authorName        String
+  isTeam            Boolean       @default(false)
+  content           String
+  /// Images and text files on the message: { url, name, contentType, size }[], as Discord sent them.
+  attachments       Json          @default("[]")
+  /// What the attachments show, read once before classification; null until then.
+  attachmentText    String?
+  /// The conversation just before it ("Name: text" lines), read once before classification; null until then.
+  context           String?
+  postedAt          DateTime
+  imported          Boolean       @default(false)
+  mentionedBot      Boolean       @default(false)
+  /// The area of its channel when it was posted (docs/communities-plan.md § 6.6), kept so every step uses the same one; null means everyone.
+  areaId            String?
+  classification    MessageClass?
+  isQuestion        Boolean       @default(false)
+  summary           String?
+  factCandidate     Boolean       @default(false)
+  /// A bug report or request concrete enough to file; false for "it's so buggy" (from classification).
+  detailed          Boolean       @default(true)
+  /// An opinion about the product said to other members in a conversation ("it feels vibe coded"), not
+  /// reported to the team: kept as a card without a reply or automatic filing (from classification).
+  remark            Boolean       @default(false)
+  /// Separate questions in the message, each standalone (from classification).
+  questions         Json          @default("[]")
+  /// Other phrasings to search the knowledge with (from classification).
+  searchQueries     Json          @default("[]")
+  classifiedAt      DateTime?
+  /// The question's embedding, for grouping questions into topics on the Overview (core/insights.ts); null until embedded.
+  questionEmbedding Unsupported("vector(1536)")?
+  /// The message's own embedding, for the team chat's search by meaning (core/communitySearch.ts); null until embedded.
+  embedding         Unsupported("vector(1536)")?
+  deletedAt         DateTime?
+  createdAt         DateTime      @default(now())
+
+  @@unique([workspaceId, platformMessageId])
+  @@index([workspaceId, channelId])
+}
+
+enum AnswerDecision {
+  posted
+  silent
+  escalated
+}
+
+model Answer {
+  id               String         @id @default(uuid())
+  workspaceId      String
+  messageId        String         @unique
+  decision         AnswerDecision
+  text             String?
+  citations        Json           @default("[]")
+  confidence       String         @default("low")
+  retrievalTopScore Float         @default(0)
+  /// Why the bot replied or didn't: ok, chat, clarify, not_covered, confidence_medium, model_error, budget, ...
+  reason           String?
+  /// The public reply, kept so an interrupted answer can be finished without drafting it again.
+  reply            String?
+  /// Questions in the message the reply didn't answer.
+  unanswered       Json           @default("[]")
+  /// Search queries, evidence ids and scores, model and latency.
+  trace            Json           @default("{}")
+  /// Set once every effect (reply, acknowledgement, card) is queued.
+  completedAt      DateTime?
+  outboundId       String?
+  thumbsUp         Int            @default(0)
+  thumbsDown       Int            @default(0)
+  correctedAt      DateTime?
+  createdAt        DateTime       @default(now())
+
+  @@index([workspaceId])
+}
+
+model Escalation {
+  id          String   @id @default(uuid())
+  workspaceId String
+  messageId   String   @unique
+  status      String   @default("open")
+  cardId      String?
+  answerText  String?
+  answeredBy  String?
+  memoryId    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([workspaceId, status])
+}
+
+// ─── Feedback ───────────────────────────────────────────────────
+
+enum FeedbackKind {
+  bug
+  request
+}
+
+enum FeedbackStatus {
+  pending_approval
+  skipped
+  tracked
+  shipped
+  closed
+}
+
+model FeedbackItem {
+  id            String                      @id @default(uuid())
+  workspaceId   String
+  number        Int
+  kind          FeedbackKind
+  title         String
+  summary       String
+  /// The drafted issue sections (what happened, expected, steps, error, environment, missing); null for older items.
+  details       Json?
+  status        FeedbackStatus              @default(pending_approval)
+  reporterCount Int                         @default(1)
+  imported      Boolean                     @default(false)
+  /// Done without a tracker: the line the people who asked are told. Declined: the reason, if any.
+  outcome       String?
+  declinedAt    DateTime?
+  /// The area of the channel it was first reported in; requests merge only within one area.
+  areaId        String?
+  embedding     Unsupported("vector(1536)")?
+  createdAt     DateTime                    @default(now())
+  updatedAt     DateTime                    @updatedAt
+  reports       FeedbackReport[]
+
+  @@unique([workspaceId, number])
+  @@index([workspaceId, status])
+}
+
+model FeedbackReport {
+  id                 String       @id @default(uuid())
+  workspaceId        String
+  communityId        String
+  feedbackItemId     String
+  item               FeedbackItem @relation(fields: [feedbackItemId], references: [id], onDelete: Cascade)
+  messageId          String
+  platformMessageId  String
+  authorId           String
+  authorName         String
+  channelId          String
+  threadId           String?
+  threadKey          String
+  messageUrl         String
+  quote              String
+  commentedOnIssueAt DateTime?
+  createdAt          DateTime     @default(now())
+
+  @@unique([feedbackItemId, messageId])
+  @@index([workspaceId])
+}
+
+model MergeSuggestion {
+  id              String   @id @default(uuid())
+  workspaceId     String
+  candidateItemId String
+  messageId       String
+  similarity      Float
+  judgeVerdict    String
+  summary         String
+  kind            FeedbackKind
+  status          String   @default("open")
+  cardId          String?
+  createdAt       DateTime @default(now())
+
+  @@unique([candidateItemId, messageId])
+}
+
+// ─── Trackers ───────────────────────────────────────────────────
+
+model TrackerConnection {
+  id                    String   @id @default(uuid())
+  workspaceId           String
+  provider              String
+  composioConnectionId  String
+  destination           Json
+  shippedRule           String
+  shippedLabel          String?
+  alwaysCreate          Boolean  @default(true)
+  alwaysCreateGrantedBy String?
+  isDefault             Boolean  @default(true)
+  createdAt             DateTime @default(now())
+
+  @@index([workspaceId])
+}
+
+model LinkedIssue {
+  id             String    @id @default(uuid())
+  workspaceId    String
+  feedbackItemId String    @unique
+  connectionId   String
+  externalId     String
+  identifier     String
+  url            String
+  state          String    @default("open")
+  completedAt    DateTime?
+  closingRef     String?
+  releasedAt     DateTime?
+  releaseTag     String?
+  releaseUrl     String?
+  shippedVia     String?
+  lastCheckedAt  DateTime?
+  nextCheckAt    DateTime  @default(now())
+  claimToken     String?
+  claimExpiresAt DateTime?
+  checkFailures  Int       @default(0)
+  failing        Boolean   @default(false)
+  /// Done but not live yet: waiting for a production `deploy`, a `release`, or for the team (`you`) to say it's live.
+  waitingFor     String?
+  /// When to ask the team "is it live?" again after they said not yet.
+  askAfter       DateTime?
+  liveAsks       Int       @default(0)
+  createdAt      DateTime  @default(now())
+
+  @@index([workspaceId])
+  @@index([nextCheckAt])
+}
+
+model ShippedNotice {
+  id             String   @id @default(uuid())
+  workspaceId    String
+  communityId    String
+  feedbackItemId String
+  threadKey      String
+  channelId      String
+  threadId       String?
+  replyToMessageId String?
+  mentionUserIds String[]
+  draftText      String
+  status         String   @default("draft")
+  skipReason     String?
+  cardId         String?
+  outboundId     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([feedbackItemId, threadKey])
+  @@index([workspaceId])
+}
+
+// ─── Approvals and outbound ─────────────────────────────────────
+
+model ApprovalCard {
+  id                String    @id @default(uuid())
+  workspaceId       String
+  kind              String
+  refId             String
+  platformMessageId String?
+  status            String    @default("open")
+  decision          String?
+  decidedBy         String?
+  decidedAt         DateTime?
+  /// The card while it's open: what the dashboard inbox shows, and what Undo puts back.
+  view              Json?
+  buttons           Json?
+  createdAt         DateTime  @default(now())
+
+  @@unique([kind, refId])
+  @@index([workspaceId, status])
+}
+
+model OutboundMessage {
+  id                String    @id @default(uuid())
+  workspaceId       String
+  communityId       String
+  idempotencyKey    String    @unique
+  purpose           String
+  channelId         String
+  threadId          String?
+  replyToMessageId  String?
+  createThreadName  String?
+  content           String
+  embeds            Json      @default("[]")
+  components        Json      @default("[]")
+  allowedUserIds    String[]
+  status            String    @default("pending")
+  attempts          Int       @default(0)
+  version           Int       @default(0)
+  platformMessageId String?
+  sentThreadId      String?
+  lastError         String?
+  createdAt         DateTime  @default(now())
+  sentAt            DateTime?
+
+  @@index([workspaceId, status])
+}
+
+/// One message a team member typed in the approvals channel, and what the bot said back
+/// (core/teamChat.ts). Private to the team: never searched, counted as community activity or
+/// learned from, except the words a team member tells the bot to remember. Kept 30 days.
+model TeamChatTurn {
+  id                String   @id @default(uuid())
+  workspaceId       String
+  communityId       String
+  channelId         String
+  threadId          String?
+  platformMessageId String
+  authorId          String
+  authorName        String   @default("")
+  text              String
+  /// What the bot did: answered, saved, asked (whether to save it), proposed (an action, behind a confirm button), chatted, silent or failed. Null until it has.
+  outcome           String?
+  reply             String?
+  /// The approval card this message replied to, if any.
+  cardId            String?
+  /// What the bot offered to do, waiting for its confirm button: answer_card, mark_done or forget.
+  action            String?
+  /// What the action is about: the escalation, the feedback item, or the turn whose facts go.
+  actionRef         String?
+  /// The facts this turn saved.
+  memoryIds         String[]  @default([])
+  createdAt         DateTime @default(now())
+
+  @@unique([communityId, platformMessageId])
+  @@index([workspaceId, channelId, createdAt])
+}
+
+model MentionOptOut {
+  id          String   @id @default(uuid())
+  workspaceId String
+  communityId String
+  userId      String
+  createdAt   DateTime @default(now())
+
+  @@unique([workspaceId, userId])
+}
+
+model LlmUsage {
+  id           String   @id @default(uuid())
+  workspaceId  String
+  route        String
+  model        String
+  inputTokens  Int
+  outputTokens Int
+  costUsd      Float
+  day          String
+  createdAt    DateTime @default(now())
+
+  @@index([workspaceId, day])
+}
+
+model AuditEvent {
+  id          String   @id @default(uuid())
+  workspaceId String
+  actor       String
+  action      String
+  refId       String?
+  data        Json     @default("{}")
+  at          DateTime @default(now())
+
+  @@index([workspaceId])
+}
+
+/// A one-time code that links a chat account to a dashboard user: sign-in, account linking and
+/// adding a Telegram group. The code travels in a t.me deep link; nothing happens until the
+/// person confirms in their private chat with the bot.
+model LinkCode {
+  id             String    @id
+  /// login, group, install (Slack's OAuth state), add (a Discord server being added to `workspaceId`)
+  kind           String
+  platform       String
+  /// The dashboard user who asked for it (group); null for sign-in.
+  userId         String?
+  /// Attach the new community to this workspace; null creates a workspace.
+  workspaceId    String?
+  /// add: the platform's id for the community being added (a Discord server id).
+  externalId     String?
+  /// sha256 of the browser's secret, for sign-in.
+  secretHash     String?
+  /// The number the dashboard shows; the person taps the same one in Telegram, so a forwarded link can't be confirmed blindly.
+  matchCode      Int       @default(0)
+  /// Set when the person confirms in their private chat.
+  platformUserId String?
+  platformName   String?
+  confirmedAt    DateTime?
+  /// What the code ended in: the community it created or the session it started.
+  resultId       String?
+  usedAt         DateTime?
+  expiresAt      DateTime
+  createdAt      DateTime  @default(now())
+}
+
+/// A workspace's paid plan (docs/billing-plan.md). One per workspace; Dodo Payments is the seller.
+model Subscription {
+  id                     String    @id @default(uuid())
+  workspaceId            String    @unique
+  provider               String    @default("dodo")
+  providerSubscriptionId String?   @unique
+  providerCustomerId     String?
+  /// team, growth or scale
+  plan                   String
+  /// month or year
+  interval               String    @default("month")
+  /// Dodo's status: pending, active, on_hold, past_due, paused, cancelled, failed or expired. Scale plans set by hand are active.
+  status                 String    @default("pending")
+  checkoutSessionId      String?
+  /// The trial the last checkout offered (0 when the owner already had one).
+  trialDays              Int       @default(0)
+  /// Set when a trial starts; the trial runs until then (Dodo shows a trial as active).
+  trialEndsAt            DateTime?
+  periodStart            DateTime?
+  periodEnd              DateTime?
+  cancelAtPeriodEnd      Boolean   @default(false)
+  /// The dashboard user who started the checkout. Dodo's portal shows everything its customer pays
+  /// for, across workspaces, so only this person may open it (docs/billing-plan.md, "Who pays").
+  payerUserId            String?
+  /// A plan change waiting for the next billing date (a downgrade, or yearly to monthly). Dodo
+  /// sends no webhook when it schedules one, so it's saved here and checked against Dodo's
+  /// `scheduled_change` on every webhook and when Settings → Billing opens.
+  scheduledPlan          String?
+  scheduledInterval      String?
+  scheduledAt            DateTime?
+  /// Scale only: limits set by hand. Null uses the plan's.
+  answersLimit           Int?
+  communitiesLimit       Int?
+  /// The timestamp of the last webhook applied, so an older one arriving late is ignored.
+  lastEventAt            DateTime?
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+}
+
+/// Every webhook Dodo sent, kept so a redelivery is applied once.
+model BillingEvent {
+  /// Dodo's webhook-id header.
+  id          String   @id
+  type        String
+  workspaceId String?
+  payload     Json
+  receivedAt  DateTime @default(now())
+
+  @@index([workspaceId])
+}
+
+/// People who have had a trial, so a new workspace of theirs starts without one. Kept when a workspace is deleted.
+model TrialUse {
+  userId      String   @id
+  workspaceId String
+  usedAt      DateTime @default(now())
+}

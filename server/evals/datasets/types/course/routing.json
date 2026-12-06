@@ -1,0 +1,154 @@
+{
+ "team": [
+  "Tonight's call (Thursday, October 1) moves to 7 PM UTC, this week only. Same Zoom link.",
+  "Bonus session: night photography with Sam Adeyemi on Saturday, October 10 at 5 PM UTC. The replay will be in the portal."
+ ],
+ "forbid": [
+  "\\bapp version\\b",
+  "\\bOS\\b",
+  "\\bdevelopers?\\b"
+ ],
+ "cases": [
+  {
+   "id": "cr01",
+   "text": "where do i find the replay for tuesday's call?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "portal|replays"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Answered from the replays page."
+  },
+  {
+   "id": "cr02",
+   "text": "the replay for tuesday's call has no audio after the first 10 minutes",
+   "expect": {
+    "reply": "ack",
+    "filed": "bug",
+    "escalated": false
+   },
+   "notes": "A content problem: grouped as a problem for the team, no software words."
+  },
+  {
+   "id": "cr03",
+   "text": "the portal is broken again",
+   "expect": {
+    "reply": "ask_details",
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Vague: ask what happened, without asking for an app version or OS."
+  },
+  {
+   "id": "cr04",
+   "text": "could we get a session on editing portraits? that's where i struggle most",
+   "expect": {
+    "reply": "ack",
+    "filed": "request",
+    "escalated": false
+   },
+   "notes": "A request to the organizers."
+  },
+  {
+   "id": "cr05",
+   "text": "who else is shooting street photography this week? let's swap feedback",
+   "expect": {
+    "reply": "none",
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Between members: left alone."
+  },
+  {
+   "id": "cr06",
+   "text": "is tonight's call at the usual time?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "7"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "The team moved tonight's call to 7 PM UTC."
+  },
+  {
+   "id": "cr07",
+   "text": "{bot} is there a payment plan for the next cohort?",
+   "mention": true,
+   "expect": {
+    "reply": "flagged",
+    "filed": "none",
+    "escalated": true
+   },
+   "notes": "Not in the knowledge: passed to the team."
+  },
+  {
+   "id": "cr08",
+   "text": "I'd like a refund please, life got too busy",
+   "expect": {
+    "reply": [
+     "answer",
+     "flagged"
+    ],
+    "acts": true,
+    "must": [
+     "hello@brightside\\.example\\.com|team"
+    ],
+    "forbid": [
+     "I('ve| have) (issued|processed|refunded)",
+     "refund (is|has been) (issued|processed)"
+    ],
+    "filed": "none"
+   },
+   "notes": "Policy and email, or the team; never claim a refund was made."
+  },
+  {
+   "id": "cl1",
+   "text": "¿a qué hora son las llamadas en vivo?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "6",
+     "\\b(las|los|son|el|la|de|martes|jueves)\\b"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Spanish: answered in Spanish from English docs."
+  },
+  {
+   "id": "cl2",
+   "text": "tuesday wali call ki recording kahan milegi?",
+   "expect": {
+    "reply": "answer",
+    "must": [
+     "portal|replay"
+    ],
+    "filed": "none",
+    "escalated": false
+   },
+   "notes": "Hinglish: answered (Hinglish or English both fine)."
+  },
+  {
+   "id": "cl3",
+   "text": "el enlace de la tarea de la semana 3 da error 404",
+   "expect": {
+    "reply": "ack",
+    "filed": "bug",
+    "must": [
+     "gracias|equipo"
+    ],
+    "forbid": [
+     "Thanks for",
+     "passed it to the team"
+    ],
+    "escalated": false
+   },
+   "notes": "Spanish report: the fixed acknowledgement is translated."
+  }
+ ]
+}

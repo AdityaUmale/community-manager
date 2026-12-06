@@ -1,0 +1,7 @@
+[Unit]
+Description=Community manager nightly Postgres backup
+RequiresMountsFor=/mnt/cmdata
+
+[Service]
+Type=oneshot
+ExecStart=/opt/cm/deploy/backup-db.sh

@@ -1,0 +1,91 @@
+{
+ "slug": "ASANA_CREATE_TASK_COMMENT",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_01",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "text": {
+    "type": "string",
+    "description": "The plain text content of the comment to be posted on the task. HTML or rich text is not supported via this field.",
+    "title": "Text",
+    "examples": [
+     "This is a comment on the task"
+    ]
+   },
+   "task_id": {
+    "type": "string",
+    "description": "The globally unique identifier (GID) of the Asana task to which the comment will be added.",
+    "title": "Task Id",
+    "examples": [
+     "1234567890"
+    ]
+   }
+  },
+  "required": [
+   "task_id",
+   "text"
+  ],
+  "title": "CreateTaskCommentRequest"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/CreateTaskCommentResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "CreateTaskCommentResponseWrapper",
+  "$defs": {
+   "CreateTaskCommentResponse": {
+    "type": "object",
+    "title": "CreateTaskCommentResponse",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "The globally unique identifier (GID) of the newly created comment (story).",
+      "title": "Gid"
+     },
+     "text": {
+      "type": "string",
+      "description": "The plain text content of the comment that was successfully posted.",
+      "title": "Text"
+     },
+     "created_at": {
+      "type": "string",
+      "description": "The Coordinated Universal Time (UTC) timestamp indicating when the comment (story) was created on the server.",
+      "title": "Created At"
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "The resource type of the created entity. For a comment, this will be 'story'.",
+      "title": "Resource Type"
+     }
+    },
+    "required": [
+     "gid",
+     "resource_type",
+     "created_at",
+     "text"
+    ]
+   }
+  }
+ }
+}

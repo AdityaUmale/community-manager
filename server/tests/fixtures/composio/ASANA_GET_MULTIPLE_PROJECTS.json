@@ -1,0 +1,314 @@
+{
+ "slug": "ASANA_GET_MULTIPLE_PROJECTS",
+ "fetchedAt": "2026-11-27",
+ "version": "20261116_01",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "team": {
+    "type": "string",
+    "description": "GID of the team to filter projects by. Either workspace OR team is REQUIRED. GIDs are numeric strings (digits only, e.g., '1205029116228052').",
+    "title": "Team",
+    "examples": [
+     "1205029116228052"
+    ]
+   },
+   "limit": {
+    "type": "integer",
+    "description": "Number of projects to return per page (1-100).",
+    "title": "Limit",
+    "examples": [
+     "20",
+     "50"
+    ]
+   },
+   "offset": {
+    "type": "string",
+    "description": "Pagination offset token (JWT format) from a previous response's `next_page.offset` field. IMPORTANT: Use the COMPLETE token exactly as returned - tokens are long strings (~150-200 characters) with three base64 sections separated by dots (header.payload.signature). Do NOT truncate or modify the token.",
+    "title": "Offset",
+    "examples": [
+     "eyJ...example.token..."
+    ]
+   },
+   "archived": {
+    "type": "boolean",
+    "description": "Filter projects by archived status: `True` for archived only, `False` for unarchived only.",
+    "title": "Archived",
+    "examples": [
+     "false",
+     "true"
+    ]
+   },
+   "workspace": {
+    "type": "string",
+    "description": "GID of the workspace or organization to filter projects by. Either workspace OR team is REQUIRED. GIDs are numeric strings (digits only, e.g., '1205029116228052'). To find your workspace GID, call GET /workspaces.",
+    "title": "Workspace",
+    "examples": [
+     "1205029116228052"
+    ]
+   },
+   "opt_fields": {
+    "type": "array",
+    "description": "Array of optional properties to include for richer project details, as the default response is compact. This is an array, not a comma-separated string. See `OptFieldsEnm0` for available fields.",
+    "title": "Opt Fields",
+    "items": {
+     "type": "string",
+     "title": "OptFieldsEnm0",
+     "enum": [
+      "archived",
+      "color",
+      "gid",
+      "resource_type",
+      "completed",
+      "completed_at",
+      "completed_by",
+      "completed_by.name",
+      "created_at",
+      "created_from_template",
+      "created_from_template.name",
+      "current_status",
+      "current_status.author",
+      "current_status.author.name",
+      "current_status.color",
+      "current_status.created_at",
+      "current_status.created_by",
+      "current_status.created_by.name",
+      "current_status.html_text",
+      "current_status.modified_at",
+      "current_status.text",
+      "current_status.title",
+      "current_status_update",
+      "current_status_update.resource_subtype",
+      "current_status_update.title",
+      "custom_field_settings",
+      "custom_field_settings.custom_field",
+      "custom_field_settings.custom_field.asana_created_field",
+      "custom_field_settings.custom_field.created_by",
+      "custom_field_settings.custom_field.created_by.name",
+      "custom_field_settings.custom_field.currency_code",
+      "custom_field_settings.custom_field.custom_label",
+      "custom_field_settings.custom_field.custom_label_position",
+      "custom_field_settings.custom_field.date_value",
+      "custom_field_settings.custom_field.date_value.date",
+      "custom_field_settings.custom_field.date_value.date_time",
+      "custom_field_settings.custom_field.description",
+      "custom_field_settings.custom_field.display_value",
+      "custom_field_settings.custom_field.enabled",
+      "custom_field_settings.custom_field.enum_options",
+      "custom_field_settings.custom_field.enum_options.color",
+      "custom_field_settings.custom_field.enum_options.enabled",
+      "custom_field_settings.custom_field.enum_options.name",
+      "custom_field_settings.custom_field.enum_value",
+      "custom_field_settings.custom_field.enum_value.color",
+      "custom_field_settings.custom_field.enum_value.enabled",
+      "custom_field_settings.custom_field.enum_value.name",
+      "custom_field_settings.custom_field.format",
+      "custom_field_settings.custom_field.has_notifications_enabled",
+      "custom_field_settings.custom_field.id_prefix",
+      "custom_field_settings.custom_field.is_formula_field",
+      "custom_field_settings.custom_field.is_global_to_workspace",
+      "custom_field_settings.custom_field.is_value_read_only",
+      "custom_field_settings.custom_field.multi_enum_values",
+      "custom_field_settings.custom_field.multi_enum_values.color",
+      "custom_field_settings.custom_field.multi_enum_values.enabled",
+      "custom_field_settings.custom_field.multi_enum_values.name",
+      "custom_field_settings.custom_field.name",
+      "custom_field_settings.custom_field.number_value",
+      "custom_field_settings.custom_field.people_value",
+      "custom_field_settings.custom_field.people_value.name",
+      "custom_field_settings.custom_field.precision",
+      "custom_field_settings.custom_field.representation_type",
+      "custom_field_settings.custom_field.resource_subtype",
+      "custom_field_settings.custom_field.text_value",
+      "custom_field_settings.custom_field.type",
+      "custom_field_settings.is_important",
+      "custom_field_settings.parent",
+      "custom_field_settings.parent.name",
+      "custom_field_settings.project",
+      "custom_field_settings.project.name",
+      "custom_fields",
+      "custom_fields.date_value",
+      "custom_fields.date_value.date",
+      "custom_fields.date_value.date_time",
+      "custom_fields.display_value",
+      "custom_fields.enabled",
+      "custom_fields.enum_options",
+      "custom_fields.enum_options.color",
+      "custom_fields.enum_options.enabled",
+      "custom_fields.enum_options.name",
+      "custom_fields.enum_value",
+      "custom_fields.enum_value.color",
+      "custom_fields.enum_value.enabled",
+      "custom_fields.enum_value.name",
+      "custom_fields.id_prefix",
+      "custom_fields.is_formula_field",
+      "custom_fields.multi_enum_values",
+      "custom_fields.multi_enum_values.color",
+      "custom_fields.multi_enum_values.enabled",
+      "custom_fields.multi_enum_values.name",
+      "custom_fields.name",
+      "custom_fields.number_value",
+      "custom_fields.representation_type",
+      "custom_fields.resource_subtype",
+      "custom_fields.text_value",
+      "custom_fields.type",
+      "default_access_level",
+      "default_view",
+      "due_date",
+      "due_on",
+      "followers",
+      "followers.name",
+      "html_notes",
+      "icon",
+      "members",
+      "members.name",
+      "minimum_access_level_for_customization",
+      "minimum_access_level_for_sharing",
+      "modified_at",
+      "name",
+      "notes",
+      "offset",
+      "owner",
+      "path",
+      "permalink_url",
+      "privacy_setting",
+      "project_brief",
+      "public",
+      "start_on",
+      "team",
+      "team.name",
+      "uri",
+      "workspace",
+      "workspace.name"
+     ]
+    },
+    "examples": [
+     "name,archived,color",
+     "custom_fields,due_date,followers,workspace"
+    ]
+   },
+   "opt_pretty": {
+    "type": "boolean",
+    "description": "Return JSON in a 'pretty' format (indented, line breaks). For debugging only due to increased response size/time.",
+    "title": "Opt Pretty",
+    "examples": [
+     "false",
+     "true"
+    ]
+   }
+  },
+  "title": "GetMultipleProjectsRequest",
+  "description": "Request schema for `GetMultipleProjects`"
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetMultipleProjectsResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetMultipleProjectsResponseWrapper",
+  "$defs": {
+   "Datum": {
+    "type": "object",
+    "title": "Datum",
+    "properties": {
+     "gid": {
+      "type": "string",
+      "description": "Globally unique identifier of the project.",
+      "title": "Gid",
+      "examples": [
+       "12345"
+      ]
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the project.",
+      "title": "Name",
+      "examples": [
+       "Stuff to buy",
+       "Q1 Marketing Campaign"
+      ]
+     },
+     "resource_type": {
+      "type": "string",
+      "description": "Base type of this resource, typically 'project'.",
+      "title": "Resource Type",
+      "examples": [
+       "project"
+      ]
+     }
+    }
+   },
+   "NextPage": {
+    "type": "object",
+    "title": "NextPage",
+    "properties": {
+     "uri": {
+      "type": "string",
+      "description": "Full URI with query parameters for the next page.",
+      "title": "Uri",
+      "minLength": 1,
+      "format": "uri",
+      "examples": [
+       "https://app.asana.com/api/1.0/projects?limit=2&offset=eyJ...example.token..."
+      ]
+     },
+     "path": {
+      "type": "string",
+      "description": "Relative path with query parameters for the next page.",
+      "title": "Path",
+      "examples": [
+       "/projects?limit=2&offset=eyJ...example.token..."
+      ]
+     },
+     "offset": {
+      "type": "string",
+      "description": "Complete JWT offset token for the next page of results; expires after a period. Use this exact value in subsequent requests.",
+      "title": "Offset",
+      "examples": [
+       "eyJ...example.token..."
+      ]
+     }
+    }
+   },
+   "GetMultipleProjectsResponse": {
+    "type": "object",
+    "description": "Response schema for `GetMultipleProjects`",
+    "title": "GetMultipleProjectsResponse",
+    "properties": {
+     "data": {
+      "type": "array",
+      "description": "List of compact project records.",
+      "title": "Data",
+      "items": {
+       "$ref": "#/$defs/Datum"
+      }
+     },
+     "next_page": {
+      "description": "Pagination information for the next page. Present only if `limit` was provided and more results exist; `null` otherwise.",
+      "title": "Next Page",
+      "$ref": "#/$defs/NextPage"
+     }
+    }
+   }
+  }
+ }
+}

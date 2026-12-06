@@ -1,0 +1,1544 @@
+{
+ "slug": "JIRA_GET_ISSUE",
+ "fetchedAt": "2026-11-27",
+ "version": "20261120_00",
+ "isDeprecated": false,
+ "inputParameters": {
+  "type": "object",
+  "properties": {
+   "expand": {
+    "type": "string",
+    "description": "A comma-separated list of entities to include with the issue. To retrieve update history, include 'changelog' in this list (e.g., 'changelog'). Other common expansions include 'renderedFields' (HTML content), 'transitions' (available workflows), and 'operations' (available actions).",
+    "title": "Expand",
+    "examples": [
+     "renderedFields,names,schema,transitions,operations,editmeta,changelog",
+     "changelog",
+     "renderedFields"
+    ]
+   },
+   "fields": {
+    "type": "array",
+    "description": "A list of field names or IDs to return for the issue. If omitted or empty, a default set of fields (often all fields or all navigable fields) is returned. For specific fields, provide a list like `[\"summary\", \"status\"]`.",
+    "title": "Fields",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     "[\"summary\", \"description\", \"status\"]",
+     "[\"assignee\", \"reporter\", \"customfield_10001\"]"
+    ]
+   },
+   "fail_fast": {
+    "type": "boolean",
+    "description": "Whether Jira should return immediately after the first issue-related error. Defaults to false.",
+    "title": "Fail Fast",
+    "examples": [
+     "true",
+     "false"
+    ]
+   },
+   "properties": {
+    "type": "array",
+    "description": "A list of issue property keys to include in the response. Issue properties are extra key-value data attached to an issue, often by apps. Example: `[\"jira.meta.data\", \"com.example.custom.info\"]`.",
+    "title": "Properties",
+    "items": {
+     "type": "string"
+    },
+    "examples": [
+     "[\"jira.issue.tools.v1.attachmentHandles\", \"com.atlassian.jira.plugin.devstatus.phasetracking\"]",
+     "[\"my.custom.property\"]"
+    ]
+   },
+   "fields_by_keys": {
+    "type": "boolean",
+    "description": "If true, the strings in the `fields` parameter are interpreted as field keys (e.g., 'summary') instead of field IDs (e.g., 'customfield_10000'). Default is false (uses field IDs).",
+    "title": "Fields By Keys",
+    "examples": [
+     "false",
+     "true"
+    ]
+   },
+   "update_history": {
+    "type": "boolean",
+    "description": "Controls whether viewing the issue adds it to the user's 'Recently viewed' list. This does not control inclusion of update history in the response. To include update history, use the 'expand' parameter with 'changelog'.",
+    "title": "Update History",
+    "examples": [
+     "true",
+     "false"
+    ]
+   },
+   "issue_id_or_key": {
+    "type": "string",
+    "description": "The ID (e.g., '10000') or key (e.g., 'PROJ-123') of the Jira issue to retrieve.",
+    "title": "Issue Id Or Key",
+    "examples": [
+     "PROJ-123",
+     "10000"
+    ]
+   }
+  },
+  "required": [
+   "issue_id_or_key"
+  ],
+  "title": "GetIssueRequest",
+  "description": "Request model for the JIRA_GET_ISSUE action."
+ },
+ "outputParameters": {
+  "type": "object",
+  "properties": {
+   "data": {
+    "description": "Data from the action execution",
+    "title": "Data",
+    "$ref": "#/$defs/GetIssueResponse"
+   },
+   "error": {
+    "type": "string",
+    "description": "Error if any occurred during the execution of the action",
+    "title": "Error"
+   },
+   "successful": {
+    "type": "boolean",
+    "description": "Whether or not the action execution was successful or not",
+    "title": "Successful"
+   }
+  },
+  "required": [
+   "data",
+   "successful"
+  ],
+  "title": "GetIssueResponseWrapper",
+  "$defs": {
+   "ADFMark": {
+    "type": "object",
+    "description": "A mark (inline formatting) in an ADF node.",
+    "title": "ADFMark",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Mark type (strong, em, underline, strike, code, link, etc.)",
+      "title": "Type"
+     },
+     "attrs": {
+      "description": "Mark-specific attributes (e.g., href for links)",
+      "title": "Attrs",
+      "$ref": "#/$defs/ADFMarkAttrs"
+     }
+    },
+    "required": [
+     "type"
+    ],
+    "additionalProperties": true
+   },
+   "ADFNode": {
+    "type": "object",
+    "description": "A node in an Atlassian Document Format (ADF) document.\n\nADF is a hierarchical JSON format used by Jira for rich text fields.\nNodes can be block-level (paragraph, heading, list) or inline (text, emoji, mention).\n\nProvides full type safety for first-level nodes. See ADFContentNode docstring\nfor details on the Mercury schema generator limitation preventing full recursion.",
+    "title": "ADFNode",
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "Text content (for text nodes)",
+      "title": "Text"
+     },
+     "type": {
+      "type": "string",
+      "description": "Node type (doc, paragraph, text, heading, bulletList, orderedList, listItem, codeBlock, blockquote, rule, table, tableRow, tableCell, tableHeader, media, mediaGroup, mediaSingle, hardBreak, mention, emoji, date, status, inlineCard, panel, expand, etc.)",
+      "title": "Type"
+     },
+     "attrs": {
+      "description": "Node-specific attributes (e.g., level for headings, language for codeBlocks)",
+      "title": "Attrs",
+      "$ref": "#/$defs/ADFNodeAttrs"
+     },
+     "marks": {
+      "type": "array",
+      "description": "Inline formatting marks (strong, em, link, etc.)",
+      "title": "Marks",
+      "items": {
+       "$ref": "#/$defs/ADFMark"
+      }
+     },
+     "content": {
+      "type": "array",
+      "description": "Child nodes (for block and container nodes). Each node has 'type', optional 'content', 'text', 'marks', and 'attrs'.",
+      "title": "Content",
+      "items": {
+       "$ref": "#/$defs/ADFContentNode"
+      }
+     }
+    },
+    "required": [
+     "type"
+    ],
+    "additionalProperties": true
+   },
+   "UserField": {
+    "type": "object",
+    "description": "User information returned in issue fields.",
+    "title": "UserField",
+    "properties": {
+     "self": {
+      "type": "string",
+      "description": "API URL for user",
+      "title": "Self"
+     },
+     "active": {
+      "type": "boolean",
+      "description": "Whether user is active",
+      "title": "Active"
+     },
+     "timeZone": {
+      "type": "string",
+      "description": "User's timezone",
+      "title": "Time Zone"
+     },
+     "accountId": {
+      "type": "string",
+      "description": "Atlassian account ID",
+      "title": "Account Id"
+     },
+     "avatarUrls": {
+      "description": "User avatar URLs",
+      "title": "Avatar Urls",
+      "$ref": "#/$defs/AvatarUrls"
+     },
+     "accountType": {
+      "type": "string",
+      "description": "Account type (atlassian, app)",
+      "title": "Account Type"
+     },
+     "displayName": {
+      "type": "string",
+      "description": "User's display name",
+      "title": "Display Name"
+     },
+     "emailAddress": {
+      "type": "string",
+      "description": "User's email address",
+      "title": "Email Address"
+     }
+    },
+    "additionalProperties": true
+   },
+   "AvatarUrls": {
+    "type": "object",
+    "description": "Avatar URLs in various sizes.",
+    "title": "AvatarUrls",
+    "properties": {
+     "16x16": {
+      "type": "string",
+      "description": "16x16 pixel avatar",
+      "title": "16X16"
+     },
+     "24x24": {
+      "type": "string",
+      "description": "24x24 pixel avatar",
+      "title": "24X24"
+     },
+     "32x32": {
+      "type": "string",
+      "description": "32x32 pixel avatar",
+      "title": "32X32"
+     },
+     "48x48": {
+      "type": "string",
+      "description": "48x48 pixel avatar",
+      "title": "48X48"
+     }
+    },
+    "additionalProperties": true
+   },
+   "VotesField": {
+    "type": "object",
+    "description": "Vote information.",
+    "title": "VotesField",
+    "properties": {
+     "self": {
+      "type": "string",
+      "description": "API URL for votes",
+      "title": "Self"
+     },
+     "votes": {
+      "type": "integer",
+      "description": "Number of votes",
+      "title": "Votes"
+     },
+     "hasVoted": {
+      "type": "boolean",
+      "description": "Whether current user has voted",
+      "title": "Has Voted"
+     }
+    },
+    "additionalProperties": true
+   },
+   "ADFDocument": {
+    "type": "object",
+    "description": "Root Atlassian Document Format (ADF) document.\n\nUsed for rich text fields in Jira like description, environment, and comment body.",
+    "title": "ADFDocument",
+    "properties": {
+     "type": {
+      "type": "string",
+      "description": "Document type, always 'doc' for root",
+      "title": "Type",
+      "default": "doc"
+     },
+     "content": {
+      "type": "array",
+      "description": "Top-level block nodes in the document",
+      "title": "Content",
+      "items": {
+       "$ref": "#/$defs/ADFNode"
+      }
+     },
+     "version": {
+      "type": "integer",
+      "description": "ADF version, currently always 1",
+      "title": "Version",
+      "default": 1
+     }
+    },
+    "additionalProperties": true
+   },
+   "CommentItem": {
+    "type": "object",
+    "description": "Individual comment.",
+    "title": "CommentItem",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Comment ID",
+      "title": "Id"
+     },
+     "body": {
+      "description": "Comment body in ADF format",
+      "title": "Body",
+      "$ref": "#/$defs/ADFDocument"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for comment",
+      "title": "Self"
+     },
+     "author": {
+      "description": "Comment author",
+      "title": "Author",
+      "$ref": "#/$defs/UserField"
+     },
+     "created": {
+      "type": "string",
+      "description": "Creation timestamp",
+      "title": "Created"
+     },
+     "updated": {
+      "type": "string",
+      "description": "Last update timestamp",
+      "title": "Updated"
+     },
+     "updateAuthor": {
+      "description": "Last update author",
+      "title": "Update Author",
+      "$ref": "#/$defs/UserField"
+     }
+    },
+    "additionalProperties": true
+   },
+   "IssueFields": {
+    "type": "object",
+    "description": "Typed representation of standard Jira issue fields.",
+    "title": "IssueFields",
+    "properties": {
+     "votes": {
+      "description": "Vote information",
+      "title": "Votes",
+      "$ref": "#/$defs/VotesField"
+     },
+     "labels": {
+      "type": "array",
+      "description": "Issue labels",
+      "title": "Labels",
+      "items": {
+       "type": "string"
+      }
+     },
+     "status": {
+      "description": "Current issue status",
+      "title": "Status",
+      "$ref": "#/$defs/StatusField"
+     },
+     "comment": {
+      "description": "Comments container",
+      "title": "Comment",
+      "$ref": "#/$defs/CommentField"
+     },
+     "created": {
+      "type": "string",
+      "description": "Creation timestamp (ISO format)",
+      "title": "Created"
+     },
+     "creator": {
+      "description": "User who created the issue",
+      "title": "Creator",
+      "$ref": "#/$defs/UserField"
+     },
+     "duedate": {
+      "type": "string",
+      "description": "Due date (YYYY-MM-DD format)",
+      "title": "Duedate"
+     },
+     "project": {
+      "description": "Project information",
+      "title": "Project",
+      "$ref": "#/$defs/ProjectField"
+     },
+     "summary": {
+      "type": "string",
+      "description": "Issue summary/title",
+      "title": "Summary"
+     },
+     "updated": {
+      "type": "string",
+      "description": "Last update timestamp (ISO format)",
+      "title": "Updated"
+     },
+     "watches": {
+      "description": "Watch information",
+      "title": "Watches",
+      "$ref": "#/$defs/WatchesField"
+     },
+     "worklog": {
+      "description": "Work log container",
+      "title": "Worklog",
+      "$ref": "#/$defs/WorklogField"
+     },
+     "assignee": {
+      "description": "User assigned to the issue",
+      "title": "Assignee",
+      "$ref": "#/$defs/UserField"
+     },
+     "priority": {
+      "description": "Issue priority level",
+      "title": "Priority",
+      "$ref": "#/$defs/PriorityField"
+     },
+     "progress": {
+      "description": "Progress tracking",
+      "title": "Progress",
+      "$ref": "#/$defs/ProgressField"
+     },
+     "reporter": {
+      "description": "User who reported the issue",
+      "title": "Reporter",
+      "$ref": "#/$defs/UserField"
+     },
+     "security": {
+      "description": "Security level",
+      "title": "Security",
+      "$ref": "#/$defs/SecurityLevelField"
+     },
+     "subtasks": {
+      "type": "array",
+      "description": "List of subtasks",
+      "title": "Subtasks",
+      "items": {
+       "$ref": "#/$defs/SubtaskField"
+      }
+     },
+     "versions": {
+      "type": "array",
+      "description": "Affects versions",
+      "title": "Versions",
+      "items": {
+       "$ref": "#/$defs/VersionField"
+      }
+     },
+     "issuetype": {
+      "description": "Issue type (Bug, Task, Story, etc.)",
+      "title": "Issuetype",
+      "$ref": "#/$defs/IssueTypeField"
+     },
+     "timespent": {
+      "type": "integer",
+      "description": "Time spent in seconds",
+      "title": "Timespent"
+     },
+     "workratio": {
+      "type": "integer",
+      "description": "Work ratio percentage",
+      "title": "Workratio"
+     },
+     "attachment": {
+      "type": "array",
+      "description": "File attachments",
+      "title": "Attachment",
+      "items": {
+       "$ref": "#/$defs/AttachmentField"
+      }
+     },
+     "components": {
+      "type": "array",
+      "description": "Project components",
+      "title": "Components",
+      "items": {
+       "$ref": "#/$defs/ComponentField"
+      }
+     },
+     "issuelinks": {
+      "type": "array",
+      "description": "Linked issues",
+      "title": "Issuelinks",
+      "items": {
+       "$ref": "#/$defs/IssueLinkField"
+      }
+     },
+     "lastViewed": {
+      "type": "string",
+      "description": "Last viewed timestamp (ISO format)",
+      "title": "Last Viewed"
+     },
+     "resolution": {
+      "description": "Issue resolution (e.g., Fixed, Won't Fix)",
+      "title": "Resolution",
+      "$ref": "#/$defs/ResolutionField"
+     },
+     "description": {
+      "description": "Issue description in Atlassian Document Format (ADF)",
+      "title": "Description",
+      "$ref": "#/$defs/ADFDocument"
+     },
+     "environment": {
+      "description": "Environment details in ADF format",
+      "title": "Environment",
+      "$ref": "#/$defs/ADFDocument"
+     },
+     "fixVersions": {
+      "type": "array",
+      "description": "Fix versions",
+      "title": "Fix Versions",
+      "items": {
+       "$ref": "#/$defs/VersionField"
+      }
+     },
+     "timeestimate": {
+      "type": "integer",
+      "description": "Remaining estimate in seconds",
+      "title": "Timeestimate"
+     },
+     "timetracking": {
+      "description": "Time tracking details",
+      "title": "Timetracking",
+      "$ref": "#/$defs/TimeTrackingField"
+     },
+     "resolutiondate": {
+      "type": "string",
+      "description": "Resolution timestamp (ISO format)",
+      "title": "Resolutiondate"
+     },
+     "statusCategory": {
+      "description": "Status category (To Do, In Progress, Done)",
+      "title": "Status Category",
+      "$ref": "#/$defs/StatusCategoryField"
+     },
+     "aggregateprogress": {
+      "description": "Aggregate progress including subtasks",
+      "title": "Aggregateprogress",
+      "$ref": "#/$defs/ProgressField"
+     },
+     "aggregatetimespent": {
+      "type": "integer",
+      "description": "Aggregate time spent including subtasks",
+      "title": "Aggregatetimespent"
+     },
+     "timeoriginalestimate": {
+      "type": "integer",
+      "description": "Original time estimate in seconds",
+      "title": "Timeoriginalestimate"
+     },
+     "aggregatetimeestimate": {
+      "type": "integer",
+      "description": "Aggregate remaining estimate including subtasks",
+      "title": "Aggregatetimeestimate"
+     },
+     "statuscategorychangedate": {
+      "type": "string",
+      "description": "Status category change timestamp (ISO format)",
+      "title": "Statuscategorychangedate"
+     },
+     "aggregatetimeoriginalestimate": {
+      "type": "integer",
+      "description": "Aggregate original estimate including subtasks",
+      "title": "Aggregatetimeoriginalestimate"
+     }
+    },
+    "additionalProperties": true
+   },
+   "StatusField": {
+    "type": "object",
+    "description": "Status information.",
+    "title": "StatusField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Status ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Status name",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for status",
+      "title": "Self"
+     },
+     "iconUrl": {
+      "type": "string",
+      "description": "Status icon URL",
+      "title": "Icon Url"
+     },
+     "description": {
+      "type": "string",
+      "description": "Status description",
+      "title": "Description"
+     },
+     "statusCategory": {
+      "description": "Status category",
+      "title": "Status Category",
+      "$ref": "#/$defs/StatusCategoryField"
+     }
+    },
+    "additionalProperties": true
+   },
+   "WorklogItem": {
+    "type": "object",
+    "description": "Individual worklog entry.",
+    "title": "WorklogItem",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Worklog ID",
+      "title": "Id"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for worklog",
+      "title": "Self"
+     },
+     "author": {
+      "description": "Worklog author",
+      "title": "Author",
+      "$ref": "#/$defs/UserField"
+     },
+     "comment": {
+      "description": "Worklog comment in ADF format",
+      "title": "Comment",
+      "$ref": "#/$defs/ADFDocument"
+     },
+     "created": {
+      "type": "string",
+      "description": "Creation timestamp",
+      "title": "Created"
+     },
+     "started": {
+      "type": "string",
+      "description": "Work start timestamp",
+      "title": "Started"
+     },
+     "updated": {
+      "type": "string",
+      "description": "Last update timestamp",
+      "title": "Updated"
+     },
+     "timeSpent": {
+      "type": "string",
+      "description": "Time spent (e.g., '3h')",
+      "title": "Time Spent"
+     },
+     "updateAuthor": {
+      "description": "Last update author",
+      "title": "Update Author",
+      "$ref": "#/$defs/UserField"
+     },
+     "timeSpentSeconds": {
+      "type": "integer",
+      "description": "Time spent in seconds",
+      "title": "Time Spent Seconds"
+     }
+    },
+    "additionalProperties": true
+   },
+   "ADFMarkAttrs": {
+    "type": "object",
+    "description": "Attributes for ADF marks (inline formatting).\n\nCommon attributes include href/title for links, color for textColor, etc.",
+    "title": "ADFMarkAttrs",
+    "properties": {
+     "href": {
+      "type": "string",
+      "description": "URL for link marks",
+      "title": "Href"
+     },
+     "type": {
+      "type": "string",
+      "description": "Subsup type (sub or sup)",
+      "title": "Type"
+     },
+     "color": {
+      "type": "string",
+      "description": "Color code for textColor marks",
+      "title": "Color"
+     },
+     "title": {
+      "type": "string",
+      "description": "Title for link marks",
+      "title": "Title"
+     }
+    },
+    "additionalProperties": true
+   },
+   "ADFNodeAttrs": {
+    "type": "object",
+    "description": "Attributes for ADF nodes.\n\nDifferent node types have different attributes. Common ones are included here.",
+    "title": "ADFNodeAttrs",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "ID for mention, emoji, or media nodes",
+      "title": "Id"
+     },
+     "alt": {
+      "type": "string",
+      "description": "Alt text for media",
+      "title": "Alt"
+     },
+     "url": {
+      "type": "string",
+      "description": "URL for inline cards",
+      "title": "Url"
+     },
+     "color": {
+      "type": "string",
+      "description": "Color for status nodes",
+      "title": "Color"
+     },
+     "level": {
+      "type": "integer",
+      "description": "Heading level (1-6)",
+      "title": "Level"
+     },
+     "order": {
+      "type": "integer",
+      "description": "Starting order number for ordered lists",
+      "title": "Order"
+     },
+     "style": {
+      "type": "string",
+      "description": "Style attribute",
+      "title": "Style"
+     },
+     "title": {
+      "type": "string",
+      "description": "Title for expand or panel nodes",
+      "title": "Title"
+     },
+     "width": {
+      "type": "number",
+      "description": "Width for media/table cells (can be fractional)",
+      "title": "Width"
+     },
+     "height": {
+      "type": "number",
+      "description": "Height for media nodes (can be fractional)",
+      "title": "Height"
+     },
+     "layout": {
+      "type": "string",
+      "description": "Layout for media or tables",
+      "title": "Layout"
+     },
+     "localId": {
+      "type": "string",
+      "description": "Local ID for status nodes",
+      "title": "Local Id"
+     },
+     "language": {
+      "type": "string",
+      "description": "Programming language for code blocks",
+      "title": "Language"
+     },
+     "panelType": {
+      "type": "string",
+      "description": "Panel type (info, note, warning, error, success)",
+      "title": "Panel Type"
+     },
+     "shortName": {
+      "type": "string",
+      "description": "Short name for emoji (e.g., ':smile:')",
+      "title": "Short Name"
+     },
+     "timestamp": {
+      "type": "string",
+      "description": "Timestamp for date nodes",
+      "title": "Timestamp"
+     },
+     "collection": {
+      "type": "string",
+      "description": "Media collection ID",
+      "title": "Collection"
+     },
+     "accessLevel": {
+      "type": "string",
+      "description": "Access level for mentions",
+      "title": "Access Level"
+     },
+     "isNumberColumnEnabled": {
+      "type": "boolean",
+      "description": "Enable row numbers in tables",
+      "title": "Is Number Column Enabled"
+     }
+    },
+    "additionalProperties": true
+   },
+   "CommentField": {
+    "type": "object",
+    "description": "Comments container.",
+    "title": "CommentField",
+    "properties": {
+     "self": {
+      "type": "string",
+      "description": "API URL for comments",
+      "title": "Self"
+     },
+     "total": {
+      "type": "integer",
+      "description": "Total number of comments",
+      "title": "Total"
+     },
+     "startAt": {
+      "type": "integer",
+      "description": "Starting index",
+      "title": "Start At"
+     },
+     "comments": {
+      "type": "array",
+      "description": "List of comments",
+      "title": "Comments",
+      "items": {
+       "$ref": "#/$defs/CommentItem"
+      }
+     },
+     "maxResults": {
+      "type": "integer",
+      "description": "Max results returned",
+      "title": "Max Results"
+     }
+    },
+    "additionalProperties": true
+   },
+   "ProjectField": {
+    "type": "object",
+    "description": "Project information.",
+    "title": "ProjectField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Project ID",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "description": "Project key",
+      "title": "Key"
+     },
+     "name": {
+      "type": "string",
+      "description": "Project name",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for project",
+      "title": "Self"
+     },
+     "avatarUrls": {
+      "description": "Project avatar URLs",
+      "title": "Avatar Urls",
+      "$ref": "#/$defs/AvatarUrls"
+     },
+     "simplified": {
+      "type": "boolean",
+      "description": "Whether simplified project",
+      "title": "Simplified"
+     },
+     "projectTypeKey": {
+      "type": "string",
+      "description": "Project type (software, business)",
+      "title": "Project Type Key"
+     }
+    },
+    "additionalProperties": true
+   },
+   "SubtaskField": {
+    "type": "object",
+    "description": "Subtask information.",
+    "title": "SubtaskField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Subtask issue ID",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "description": "Subtask issue key",
+      "title": "Key"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for subtask",
+      "title": "Self"
+     },
+     "fields": {
+      "description": "Subtask fields (summary, status, issuetype, priority)",
+      "title": "Fields",
+      "$ref": "#/$defs/SubtaskFieldsContent"
+     }
+    },
+    "additionalProperties": true
+   },
+   "VersionField": {
+    "type": "object",
+    "description": "Version information.",
+    "title": "VersionField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Version ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Version name",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for version",
+      "title": "Self"
+     },
+     "archived": {
+      "type": "boolean",
+      "description": "Whether version is archived",
+      "title": "Archived"
+     },
+     "released": {
+      "type": "boolean",
+      "description": "Whether version is released",
+      "title": "Released"
+     },
+     "releaseDate": {
+      "type": "string",
+      "description": "Release date",
+      "title": "Release Date"
+     }
+    },
+    "additionalProperties": true
+   },
+   "WatchesField": {
+    "type": "object",
+    "description": "Watch information.",
+    "title": "WatchesField",
+    "properties": {
+     "self": {
+      "type": "string",
+      "description": "API URL for watches",
+      "title": "Self"
+     },
+     "isWatching": {
+      "type": "boolean",
+      "description": "Whether current user is watching",
+      "title": "Is Watching"
+     },
+     "watchCount": {
+      "type": "integer",
+      "description": "Number of watchers",
+      "title": "Watch Count"
+     }
+    },
+    "additionalProperties": true
+   },
+   "WorklogField": {
+    "type": "object",
+    "description": "Worklog container.",
+    "title": "WorklogField",
+    "properties": {
+     "total": {
+      "type": "integer",
+      "description": "Total number of worklogs",
+      "title": "Total"
+     },
+     "startAt": {
+      "type": "integer",
+      "description": "Starting index",
+      "title": "Start At"
+     },
+     "worklogs": {
+      "type": "array",
+      "description": "List of worklogs",
+      "title": "Worklogs",
+      "items": {
+       "$ref": "#/$defs/WorklogItem"
+      }
+     },
+     "maxResults": {
+      "type": "integer",
+      "description": "Max results returned",
+      "title": "Max Results"
+     }
+    },
+    "additionalProperties": true
+   },
+   "PriorityField": {
+    "type": "object",
+    "description": "Priority information.",
+    "title": "PriorityField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Priority ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Priority name",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for priority",
+      "title": "Self"
+     },
+     "iconUrl": {
+      "type": "string",
+      "description": "Priority icon URL",
+      "title": "Icon Url"
+     }
+    },
+    "additionalProperties": true
+   },
+   "ProgressField": {
+    "type": "object",
+    "description": "Progress tracking information.",
+    "title": "ProgressField",
+    "properties": {
+     "total": {
+      "type": "integer",
+      "description": "Total in seconds",
+      "title": "Total"
+     },
+     "percent": {
+      "type": "integer",
+      "description": "Percentage complete",
+      "title": "Percent"
+     },
+     "progress": {
+      "type": "integer",
+      "description": "Progress in seconds",
+      "title": "Progress"
+     }
+    },
+    "additionalProperties": true
+   },
+   "ADFContentNode": {
+    "type": "object",
+    "description": "A deeply nested content node in an ADF structure (level 2+).\n\nIMPORTANT: The official Atlassian ADF specification defines content as a fully\nrecursive structure where nodes can contain other nodes indefinitely. However,\nMercury's jsonref-based schema generator raises 'ValueError: Circular reference\ndetected' when processing true recursive types. This is a verified infrastructure\nlimitation.\n\nAs a workaround, this implementation provides full type safety for the first two\nlevels of nesting, with level 2+ content represented as Dict[str, Any]. All nested\ncontent nodes follow the same ADF node structure (type, content, text, marks, attrs).",
+    "title": "ADFContentNode",
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "Text content (for text nodes)",
+      "title": "Text"
+     },
+     "type": {
+      "type": "string",
+      "description": "Node type (text, paragraph, heading, listItem, etc.)",
+      "title": "Type"
+     },
+     "attrs": {
+      "description": "Node-specific attributes (e.g., level for headings, language for codeBlocks)",
+      "title": "Attrs",
+      "$ref": "#/$defs/ADFNodeAttrs"
+     },
+     "marks": {
+      "type": "array",
+      "description": "Inline formatting marks (strong, em, link, etc.)",
+      "title": "Marks",
+      "items": {
+       "$ref": "#/$defs/ADFMark"
+      }
+     },
+     "content": {
+      "type": "array",
+      "description": "Nested child nodes at level 2+. Each node has 'type', optional 'content', 'text', 'marks', and 'attrs' following the ADF node structure.",
+      "title": "Content",
+      "items": {
+       "type": "object",
+       "additionalProperties": true
+      }
+     }
+    },
+    "required": [
+     "type"
+    ],
+    "additionalProperties": true
+   },
+   "ComponentField": {
+    "type": "object",
+    "description": "Component information.",
+    "title": "ComponentField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Component ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Component name",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for component",
+      "title": "Self"
+     },
+     "description": {
+      "type": "string",
+      "description": "Component description",
+      "title": "Description"
+     }
+    },
+    "additionalProperties": true
+   },
+   "IssueLinkField": {
+    "type": "object",
+    "description": "Issue link information.",
+    "title": "IssueLinkField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Link ID",
+      "title": "Id"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for issue link",
+      "title": "Self"
+     },
+     "type": {
+      "description": "Link type",
+      "title": "Type",
+      "$ref": "#/$defs/IssueLinkTypeField"
+     },
+     "inwardIssue": {
+      "description": "Inward linked issue",
+      "title": "Inward Issue",
+      "$ref": "#/$defs/LinkedIssueField"
+     },
+     "outwardIssue": {
+      "description": "Outward linked issue",
+      "title": "Outward Issue",
+      "$ref": "#/$defs/LinkedIssueField"
+     }
+    },
+    "additionalProperties": true
+   },
+   "IssueTypeField": {
+    "type": "object",
+    "description": "Issue type information.",
+    "title": "IssueTypeField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Issue type ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Issue type name",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for issue type",
+      "title": "Self"
+     },
+     "iconUrl": {
+      "type": "string",
+      "description": "Issue type icon URL",
+      "title": "Icon Url"
+     },
+     "subtask": {
+      "type": "boolean",
+      "description": "Whether this is a subtask type",
+      "title": "Subtask"
+     },
+     "avatarId": {
+      "type": "integer",
+      "description": "Avatar ID",
+      "title": "Avatar Id"
+     },
+     "description": {
+      "type": "string",
+      "description": "Issue type description",
+      "title": "Description"
+     },
+     "hierarchyLevel": {
+      "type": "integer",
+      "description": "Hierarchy level (0=standard, -1=subtask)",
+      "title": "Hierarchy Level"
+     }
+    },
+    "additionalProperties": true
+   },
+   "AttachmentField": {
+    "type": "object",
+    "description": "Attachment information.",
+    "title": "AttachmentField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Attachment ID",
+      "title": "Id"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for attachment",
+      "title": "Self"
+     },
+     "size": {
+      "type": "integer",
+      "description": "File size in bytes",
+      "title": "Size"
+     },
+     "author": {
+      "description": "Author who uploaded",
+      "title": "Author",
+      "$ref": "#/$defs/UserField"
+     },
+     "content": {
+      "type": "string",
+      "description": "Download URL",
+      "title": "Content"
+     },
+     "created": {
+      "type": "string",
+      "description": "Creation timestamp",
+      "title": "Created"
+     },
+     "filename": {
+      "type": "string",
+      "description": "File name",
+      "title": "Filename"
+     },
+     "mimeType": {
+      "type": "string",
+      "description": "MIME type",
+      "title": "Mime Type"
+     },
+     "thumbnail": {
+      "type": "string",
+      "description": "Thumbnail URL",
+      "title": "Thumbnail"
+     }
+    },
+    "additionalProperties": true
+   },
+   "ResolutionField": {
+    "type": "object",
+    "description": "Resolution information.",
+    "title": "ResolutionField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Resolution ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Resolution name",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for resolution",
+      "title": "Self"
+     },
+     "description": {
+      "type": "string",
+      "description": "Resolution description",
+      "title": "Description"
+     }
+    },
+    "additionalProperties": true
+   },
+   "GetIssueResponse": {
+    "type": "object",
+    "description": "Response model for get issue that returns all fields from Jira API.",
+    "title": "GetIssueResponse",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Issue ID",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "description": "Issue key (e.g., 'PROJ-123')",
+      "title": "Key"
+     },
+     "self": {
+      "type": "string",
+      "description": "URL of the issue",
+      "title": "Self"
+     },
+     "expand": {
+      "type": "string",
+      "description": "Expand options that were applied",
+      "title": "Expand"
+     },
+     "fields": {
+      "description": "Issue fields including summary, description, assignee, reporter, status, priority, attachments, comments, worklogs, votes, watchers, subtasks, issuelinks, and custom fields. Custom fields (customfield_*) are included as extra attributes.",
+      "title": "Fields",
+      "$ref": "#/$defs/IssueFields"
+     },
+     "browser_url": {
+      "type": "string",
+      "description": "URL to view the issue in Jira web interface",
+      "title": "Browser Url"
+     }
+    },
+    "required": [
+     "id",
+     "key",
+     "fields"
+    ],
+    "additionalProperties": true
+   },
+   "LinkedIssueField": {
+    "type": "object",
+    "description": "Linked issue summary.",
+    "title": "LinkedIssueField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Issue ID",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "description": "Issue key",
+      "title": "Key"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for issue",
+      "title": "Self"
+     },
+     "fields": {
+      "description": "Issue fields (usually summary, status, priority, issuetype)",
+      "title": "Fields",
+      "$ref": "#/$defs/LinkedIssueFieldsContent"
+     }
+    },
+    "additionalProperties": true
+   },
+   "TimeTrackingField": {
+    "type": "object",
+    "description": "Time tracking information.",
+    "title": "TimeTrackingField",
+    "properties": {
+     "timeSpent": {
+      "type": "string",
+      "description": "Time spent (e.g., '1d')",
+      "title": "Time Spent"
+     },
+     "originalEstimate": {
+      "type": "string",
+      "description": "Original estimate (e.g., '2d')",
+      "title": "Original Estimate"
+     },
+     "timeSpentSeconds": {
+      "type": "integer",
+      "description": "Time spent in seconds",
+      "title": "Time Spent Seconds"
+     },
+     "remainingEstimate": {
+      "type": "string",
+      "description": "Remaining estimate (e.g., '1d')",
+      "title": "Remaining Estimate"
+     },
+     "originalEstimateSeconds": {
+      "type": "integer",
+      "description": "Original estimate in seconds",
+      "title": "Original Estimate Seconds"
+     },
+     "remainingEstimateSeconds": {
+      "type": "integer",
+      "description": "Remaining estimate in seconds",
+      "title": "Remaining Estimate Seconds"
+     }
+    },
+    "additionalProperties": true
+   },
+   "IssueLinkTypeField": {
+    "type": "object",
+    "description": "Issue link type.",
+    "title": "IssueLinkTypeField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Link type ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Link type name",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for link type",
+      "title": "Self"
+     },
+     "inward": {
+      "type": "string",
+      "description": "Inward description",
+      "title": "Inward"
+     },
+     "outward": {
+      "type": "string",
+      "description": "Outward description",
+      "title": "Outward"
+     }
+    },
+    "additionalProperties": true
+   },
+   "SecurityLevelField": {
+    "type": "object",
+    "description": "Security level information for an issue.",
+    "title": "SecurityLevelField",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Security level ID",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Security level name",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for the security level",
+      "title": "Self"
+     },
+     "description": {
+      "type": "string",
+      "description": "Security level description",
+      "title": "Description"
+     }
+    },
+    "additionalProperties": true
+   },
+   "StatusCategoryField": {
+    "type": "object",
+    "description": "Status category information.",
+    "title": "StatusCategoryField",
+    "properties": {
+     "id": {
+      "type": "integer",
+      "description": "Status category ID",
+      "title": "Id"
+     },
+     "key": {
+      "type": "string",
+      "description": "Status category key",
+      "title": "Key"
+     },
+     "name": {
+      "type": "string",
+      "description": "Category name (To Do, In Progress, Done)",
+      "title": "Name"
+     },
+     "self": {
+      "type": "string",
+      "description": "API URL for status category",
+      "title": "Self"
+     },
+     "colorName": {
+      "type": "string",
+      "description": "Color name for the category",
+      "title": "Color Name"
+     }
+    },
+    "additionalProperties": true
+   },
+   "SubtaskFieldsContent": {
+    "type": "object",
+    "description": "Common fields returned for subtasks (summary, status, issuetype, priority).",
+    "title": "SubtaskFieldsContent",
+    "properties": {
+     "status": {
+      "description": "Subtask status",
+      "title": "Status",
+      "$ref": "#/$defs/StatusField"
+     },
+     "summary": {
+      "type": "string",
+      "description": "Subtask summary/title",
+      "title": "Summary"
+     },
+     "priority": {
+      "description": "Subtask priority",
+      "title": "Priority",
+      "$ref": "#/$defs/PriorityField"
+     },
+     "issuetype": {
+      "description": "Subtask issue type",
+      "title": "Issuetype",
+      "$ref": "#/$defs/IssueTypeField"
+     }
+    },
+    "additionalProperties": true
+   },
+   "LinkedIssueFieldsContent": {
+    "type": "object",
+    "description": "Common fields returned for linked issues (summary, status, priority, issuetype).",
+    "title": "LinkedIssueFieldsContent",
+    "properties": {
+     "status": {
+      "description": "Linked issue status",
+      "title": "Status",
+      "$ref": "#/$defs/StatusField"
+     },
+     "summary": {
+      "type": "string",
+      "description": "Linked issue summary/title",
+      "title": "Summary"
+     },
+     "priority": {
+      "description": "Linked issue priority",
+      "title": "Priority",
+      "$ref": "#/$defs/PriorityField"
+     },
+     "issuetype": {
+      "description": "Linked issue type",
+      "title": "Issuetype",
+      "$ref": "#/$defs/IssueTypeField"
+     }
+    },
+    "additionalProperties": true
+   }
+  }
+ }
+}

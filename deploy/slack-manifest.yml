@@ -1,0 +1,74 @@
+# The Slack app (docs/platforms-plan.md § 7). Create it at https://api.slack.com/apps →
+# Create New App → From a manifest, after replacing every APP_URL with the dashboard's public
+# https address (production: https://folktender.com; locally: a tunnel to :4000).
+# Then copy Client ID, Client Secret and Signing Secret into .env as SLACK_CLIENT_ID,
+# SLACK_CLIENT_SECRET and SLACK_SIGNING_SECRET. Keep the bot scopes in step with
+# SLACK_BOT_SCOPES in server/src/adapters/slack/install.ts.
+display_information:
+  name: Folktender
+  description: Answers your community from your docs and files bug reports and requests as issues.
+  background_color: "#1f2937"
+features:
+  bot_user:
+    display_name: Folktender
+    always_online: true
+  slash_commands:
+    - command: /cm-optout
+      url: APP_URL/api/hooks/slack/commands
+      description: Stop (or resume) being mentioned when something you reported ships
+      should_escape: true
+    - command: /cm-remember
+      url: APP_URL/api/hooks/slack/commands
+      description: "Team only: teach the bot a fact about the product"
+      usage_hint: "[the fact, in one sentence]"
+      should_escape: true
+    - command: /cm-shipped
+      url: APP_URL/api/hooks/slack/commands
+      description: "Team only: mark a feedback item as shipped"
+      usage_hint: "[item number, e.g. 12]"
+      should_escape: true
+    - command: /cm-status
+      url: APP_URL/api/hooks/slack/commands
+      description: "Team only: what the bot is tracking"
+      should_escape: true
+oauth_config:
+  redirect_urls:
+    # "Add to Slack", and Sign in with Slack.
+    - APP_URL/api/slack/oauth/callback
+    - APP_URL/api/auth/callback/slack
+  scopes:
+    user:
+      - openid
+      - email
+      - profile
+    bot:
+      - channels:history
+      - channels:read
+      - channels:join
+      - groups:history
+      - groups:read
+      - groups:write
+      - chat:write
+      - commands
+      - reactions:read
+      - reactions:write
+      - users:read
+      - files:read
+      - team:read
+settings:
+  event_subscriptions:
+    request_url: APP_URL/api/hooks/slack/events
+    bot_events:
+      - message.channels
+      - message.groups
+      - reaction_added
+      - reaction_removed
+      - member_joined_channel
+      - app_uninstalled
+      - tokens_revoked
+  interactivity:
+    is_enabled: true
+    request_url: APP_URL/api/hooks/slack/interactions
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
