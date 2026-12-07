@@ -17,6 +17,7 @@ const columns = [
     title: 'Company',
     links: [
       { label: 'Plans and prices', href: '/pricing' },
+      { label: 'Guides', href: '/guides' },
       { label: 'Privacy', href: '/privacy' },
       { label: 'Terms', href: '/terms' },
       { label: 'Refunds', href: '/refunds' },
