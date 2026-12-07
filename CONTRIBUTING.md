@@ -7,7 +7,7 @@ Thanks for helping. You don't need to sign a CLA or anything else: by opening a 
 - **Report a bug.** Open an issue with the bug report template. Include what you did, what you expected and what happened.
 - **Suggest a feature.** Open an issue with the feature request template. Describe the problem before the solution.
 - **Fix something.** Issues labeled `good first issue` are a good place to start. For anything bigger than a small fix, open an issue first so that we can agree on the approach before you spend time on it.
-- **Ask or discuss.** Questions, ideas and setup help go in the [Folktender Discord](https://discord.gg/hz9mcy5dS).
+- **Ask or discuss.** Questions, ideas and setup help go in the [Folktender Discord](https://discord.gg/CNPdkP3EjK).
 - **Improve the docs.** Typos, unclear steps and missing setup details are all worth a pull request.
 
 To report a security problem, don't open an issue. Follow [`SECURITY.md`](SECURITY.md) instead.

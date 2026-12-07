@@ -8,7 +8,7 @@ export const brand = {
   /** The public repository. The AGPL asks a hosted copy to offer its source; keep this pointing at yours. */
   sourceUrl: 'https://github.com/AdityaUmale/folktender',
   /** The Folktender community on Discord, linked from the landing nav and footer. */
-  communityUrl: 'https://discord.gg/hz9mcy5dS',
+  communityUrl: 'https://discord.gg/CNPdkP3EjK',
 } as const;
 
 /** Where approval cards go on each platform, for sentences like "the same cards are in …". */

@@ -13,13 +13,13 @@
   <a href="https://folktender.com">Website</a> ·
   <a href="docs/self-hosting.md">Self-hosting</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
-  <a href="https://discord.gg/hz9mcy5dS">Discord</a> ·
+  <a href="https://discord.gg/CNPdkP3EjK">Discord</a> ·
   <a href="SECURITY.md">Security</a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0"></a>
-  <a href="https://discord.gg/hz9mcy5dS"><img src="https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Join the Folktender Discord"></a>
+  <a href="https://discord.gg/CNPdkP3EjK"><img src="https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white" alt="Join the Folktender Discord"></a>
   <a href="https://github.com/AdityaUmale/folktender/actions/workflows/ci.yml"><img src="https://github.com/AdityaUmale/folktender/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
 </p>
 
@@ -88,7 +88,7 @@ No. It replies to questions and to messages addressed to it, and gives each repo
 Contributions are welcome, and you don't need to sign anything. Small, focused fixes are the most likely to be merged. For a new feature, open an issue first so that we can agree on it before you build it.
 
 - Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before you open a pull request.
-- Ask questions and talk about ideas on [Discord](https://discord.gg/hz9mcy5dS).
+- Ask questions and talk about ideas on [Discord](https://discord.gg/CNPdkP3EjK).
 - Build from source with the [development guide](docs/development.md).
 - Follow the [code of conduct](CODE_OF_CONDUCT.md).
 - To report a security problem, don't open an issue. Follow [`SECURITY.md`](SECURITY.md) instead.
