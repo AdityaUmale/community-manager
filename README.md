@@ -50,10 +50,6 @@ Ask the bot in your team chat what members asked most this week. Open the dashbo
 - **Follow every report to "shipped".** Each report keeps its full story, from the first message in your community to the reply that told everyone it was fixed. Status follows your issue tracker on its own.
 - **Know what your community asks about most.** Overview groups the same questions into topics and ranks issues by how many people reported them.
 
-<p align="center">
-  <img src="docs/images/dashboard-inbox.png" alt="The Folktender dashboard's Inbox: a member's bug report from Telegram, ready to become an issue in Linear" width="900">
-</p>
-
 ## Questions founders ask first
 
 **Will my community feel like it's run by a robot?**
