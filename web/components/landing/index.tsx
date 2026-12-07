@@ -13,13 +13,14 @@ import { StructuredData } from './structured-data';
 /**
  * The public page, from the website repo (community-manager-website). It uses Tailwind's default
  * type scale (`landing-type`) instead of the app's dense one. `notices` are sign-in errors and
- * similar messages; they show under the nav. Signing in is on /sign-in.
+ * similar messages; they show under the nav. `stars` is the repository's GitHub star count for
+ * the nav (`githubStars()`), fetched on the server. Signing in is on /sign-in.
  */
-export function Landing({ notices }: { notices?: ReactNode }) {
+export function Landing({ notices, stars }: { notices?: ReactNode; stars?: number | null }) {
   return (
     <div className="landing-type">
       <StructuredData />
-      <SiteNav />
+      <SiteNav stars={stars ?? null} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero notices={notices} />
         <HowItWorks />

@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { brand } from '@/lib/brand';
+import { formatStars } from '@/lib/github-stars';
 import { cn } from '@/lib/utils';
 import { BrandMark } from './brand-mark';
 
@@ -15,6 +16,32 @@ const links = [
 
 /** The same pressable key as the hero's "Start your 7-day free trial" (`tactile` in globals.css). */
 const ctaClass = 'tactile items-center justify-center text-sm font-medium tracking-wide whitespace-nowrap';
+
+/** GitHub's mark (Octicons), which lucide-react doesn't ship. */
+function GitHubMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+    </svg>
+  );
+}
+
+/** The repository on GitHub, with its star count when there is one. */
+function GitHubButton({ stars }: { stars: number | null }) {
+  const label = stars === null ? `${brand.productName} on GitHub` : `${brand.productName} on GitHub, ${stars} ${stars === 1 ? 'star' : 'stars'}`;
+  return (
+    <a
+      href={brand.sourceUrl}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      className="inline-flex h-8 shrink-0 items-center gap-2 rounded-full border border-border px-2.5 text-sm text-fg-3 transition-colors duration-150 hover:text-fg md:px-3"
+    >
+      <GitHubMark className="size-[15px]" />
+      {stars !== null && <span className="hidden font-medium text-fg tabular-nums min-[390px]:inline">{formatStars(stars)}</span>}
+    </a>
+  );
+}
 
 function useScrolled(threshold = 10) {
   const [scrolled, setScrolled] = useState(false);
@@ -59,7 +86,7 @@ function useActiveSection() {
  * narrows into a bordered, blurred bar. A pill slides under the section you're reading. On phones
  * the menu opens as a sheet from the bottom.
  */
-export function SiteNav() {
+export function SiteNav({ stars }: { stars: number | null }) {
   const scrolled = useScrolled();
   const active = useActiveSection();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -133,7 +160,8 @@ export function SiteNav() {
             />
           </ul>
 
-          <div className="flex shrink-0 items-center gap-1 md:gap-3">
+          <div className="flex shrink-0 items-center gap-2 md:gap-3">
+            <GitHubButton stars={stars} />
             <a href="/sign-in" className="hidden h-8 items-center px-2 text-sm font-medium text-fg-3 transition-colors duration-150 hover:text-fg lg:inline-flex">
               Sign in
             </a>
