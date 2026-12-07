@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Ask a question
+    url: https://discord.gg/hz9mcy5dS
+    about: Questions, ideas and help with self-hosting go in the Folktender Discord.
   - name: Report a security vulnerability
     url: https://github.com/AdityaUmale/folktender/security/advisories/new
     about: Report security problems privately, not in a public issue.

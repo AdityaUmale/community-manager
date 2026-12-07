@@ -11,6 +11,7 @@ const columns = [
       { label: 'Pricing', href: '#pricing' },
       { label: 'FAQ', href: '#faq' },
       { label: 'Source code', href: brand.sourceUrl },
+      { label: 'Discord', href: brand.communityUrl },
     ],
   },
   {
