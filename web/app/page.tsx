@@ -4,7 +4,6 @@ import { Suspense } from 'react';
 import { Home } from '@/components/home';
 import { Landing } from '@/components/landing';
 import { UrlNotices } from '@/components/url-notices';
-import { githubStars } from '@/lib/github-stars';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
@@ -22,7 +21,6 @@ export default async function Page() {
   if (!hasSession && !process.env.NEXT_PUBLIC_TEST_DISCORD_ID && !process.env.NEXT_PUBLIC_TEST_USER_ID) {
     return (
       <Landing
-        stars={await githubStars()}
         notices={
           <Suspense>
             <UrlNotices />

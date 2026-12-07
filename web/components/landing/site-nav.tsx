@@ -4,7 +4,6 @@ import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { brand } from '@/lib/brand';
-import { formatStars } from '@/lib/github-stars';
 import { cn } from '@/lib/utils';
 import { BrandMark } from './brand-mark';
 
@@ -26,19 +25,17 @@ function GitHubMark({ className }: { className?: string }) {
   );
 }
 
-/** The repository on GitHub, with its star count when there is one. */
-function GitHubButton({ stars }: { stars: number | null }) {
-  const label = stars === null ? `${brand.productName} on GitHub` : `${brand.productName} on GitHub, ${stars} ${stars === 1 ? 'star' : 'stars'}`;
+/** The repository on GitHub. */
+function GitHubButton() {
   return (
     <a
       href={brand.sourceUrl}
       target="_blank"
       rel="noreferrer"
-      aria-label={label}
-      className="inline-flex h-8 shrink-0 items-center gap-2 rounded-full border border-border px-2.5 text-sm text-fg-3 transition-colors duration-150 hover:text-fg md:px-3"
+      aria-label={`${brand.productName} on GitHub`}
+      className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border text-fg-3 transition-colors duration-150 hover:text-fg"
     >
       <GitHubMark className="size-[15px]" />
-      {stars !== null && <span className="hidden font-medium text-fg tabular-nums min-[390px]:inline">{formatStars(stars)}</span>}
     </a>
   );
 }
@@ -86,7 +83,7 @@ function useActiveSection() {
  * narrows into a bordered, blurred bar. A pill slides under the section you're reading. On phones
  * the menu opens as a sheet from the bottom.
  */
-export function SiteNav({ stars }: { stars: number | null }) {
+export function SiteNav() {
   const scrolled = useScrolled();
   const active = useActiveSection();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -161,7 +158,7 @@ export function SiteNav({ stars }: { stars: number | null }) {
           </ul>
 
           <div className="flex shrink-0 items-center gap-2 md:gap-3">
-            <GitHubButton stars={stars} />
+            <GitHubButton />
             <a href="/sign-in" className="hidden h-8 items-center px-2 text-sm font-medium text-fg-3 transition-colors duration-150 hover:text-fg lg:inline-flex">
               Sign in
             </a>
