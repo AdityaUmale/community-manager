@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/dashboard-inbox.png" alt="The Folktender dashboard's Inbox: a member's bug report from Telegram, ready to become an issue in Linear" width="900">
+  <a href="https://folktender.com"><img src="docs/images/landing.png" alt="The Folktender landing page: the 24/7 community manager that's always there for your members" width="900"></a>
 </p>
 
 ## Your team can't be online all day. Your members are.
@@ -47,6 +47,10 @@ Ask the bot in your team chat what members asked most this week. Open the dashbo
 - **Teach it once.** What you fix becomes a fact it uses next time. Add what the team knows but never wrote down, and see which docs it reads.
 - **Follow every report to "shipped".** Each report keeps its full story, from the first message in your community to the reply that told everyone it was fixed. Status follows your issue tracker on its own.
 - **Know what your community asks about most.** Overview groups the same questions into topics and ranks issues by how many people reported them.
+
+<p align="center">
+  <img src="docs/images/dashboard-inbox.png" alt="The Folktender dashboard's Inbox: a member's bug report from Telegram, ready to become an issue in Linear" width="900">
+</p>
 
 ## Questions founders ask first
 
