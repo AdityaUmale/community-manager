@@ -130,7 +130,7 @@ export default function DiscordBugReportsToGitHubPage() {
         With GitHub connected, the bot waits until the fix is live. A merge isn’t enough: it waits for a production deploy or a release on GitHub. If GitHub can’t tell, it asks you. Then it drafts an “It shipped” reply in each reporter’s thread.
       </p>
       <p>
-        Those replies wait for your OK in the Inbox. If you trust them, turn on posting without asking under <strong>“It shipped” replies</strong> in Settings.
+        Those replies wait for your OK in the Inbox. If you trust them, turn on posting without asking under <strong>“It shipped” replies</strong> in Settings. More on this in <Link href="/guides/tell-discord-members-when-bug-is-fixed">how to tell Discord members when their bug is fixed</Link>.
       </p>
 
       <h2>Which way should you pick?</h2>
