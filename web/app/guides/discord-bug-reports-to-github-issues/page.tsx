@@ -140,6 +140,9 @@ export default function DiscordBugReportsToGitHubPage() {
         in every day, and you want reporters told when the fix ships.
       </p>
       <p>Folktender can also file to Linear, Jira, GitLab, Asana or ClickUp, and works the same way in Slack and Telegram.</p>
+      <p>
+        Comparing bots for answering questions too? Here’s our side-by-side list of <Link href="/guides/best-discord-bots-answer-questions-from-docs">Discord bots that answer questions from your docs</Link>.
+      </p>
 
       <h2>What does Folktender cost?</h2>
       <p>
